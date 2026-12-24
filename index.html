@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="legacy">光学 従来</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
@@ -13,6 +13,29 @@ precision mediump float;
 #endif
 varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun,airTint,skyZenith,skyGlow;uniform float skyWarm;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface,paintWall,nightKind,foliage,lightMode,lightTime,optical;
 uniform vec3 photoMean;
+uniform float filmicMode,exposure;
+// Extended sRGB transfer: the upper branch deliberately permits values > 1
+// until display mapping. Alpha, UVs and material weights remain linear scalars.
+vec3 srgbLinear(vec3 v){
+ v=max(v,0.);
+ return mix(v/12.92,pow((v+.055)/1.055,vec3(2.4)),step(vec3(.04045),v));
+}
+vec3 linearSrgb(vec3 v){
+ v=max(v,0.);
+ return mix(v*12.92,1.055*pow(v,vec3(1./2.4))-.055,step(vec3(.0031308),v));
+}
+vec3 workColor(vec3 c){if(filmicMode<.5)return c;return srgbLinear(c);}
+vec3 toDisplay(vec3 c){
+ if(filmicMode<.5)return c;
+ vec3 x=max(c,0.)*exposure;
+ // Neutral shoulder: retain diffuse midtones and the hue of painted signs,
+ // compress only the bright end, with a smooth derivative at the knee.
+ float peak=max(x.r,max(x.g,x.b)),knee=.48;
+ float rolled=min(peak,knee)+(1.-knee)*(1.-exp(-max(0.,peak-knee)/(1.-knee)));
+ x*=rolled/max(peak,.00001);
+ return linearSrgb(x);
+}
+
 // Three main lamp states; failing tubes dip briefly and asynchronously, never strobe.
 float lampLevel(float mode){
  if(mode<1.5)return 1.;
@@ -54,7 +77,7 @@ void main(){
    float a=(1.-smoothstep(.17,1.,length(p*.94)))*.54*vC.r;
    if(vehicleSurface>3.5&&vehicleSurface<4.5)a=(1.-smoothstep(.24,1.,length(max(p-.10,0.))))*.48*vC.r;
    if(vehicleSurface>4.5)a=smoothstep(0.,.09,vUV.x)*(1.-smoothstep(.91,1.,vUV.x))*smoothstep(.03,.91,vUV.y)*smoothstep(0.,.055,1.-vUV.y)*.29*vC.r;
-   gl_FragColor=vec4(mix(vec3(.035,.047,.064),vec3(.027,.030,.035),1.-daylight),a*(1.-smoothstep(45.,125.,distanceToEye)));return;
+   gl_FragColor=vec4(toDisplay(workColor(mix(vec3(.035,.047,.064),vec3(.027,.030,.035),1.-daylight))),a*(1.-smoothstep(45.,125.,distanceToEye)));return;
  }
  // Stucco carries normalized face coordinates separately from metric grain.
  // The roof/base masks therefore occur once per wall, not once per texture tile.
@@ -135,15 +158,15 @@ void main(){
   float stain=.24*runoff+.23*patchy+.12*splash;
   base*=vec3(1.-stain,1.-stain*1.035,1.-stain*1.075);
  }
-float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49))*under;float intensity=lampLevel(lightMode);vec3 color=base*shade*airTint+base*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
+float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49))*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+filmicMode*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
  // Cool shadow tint: keep surface pigments, only tint unlit/recessed faces.
  float coolAO=clamp((1.-d)*.55+(1.-under)*.60+wall*low*.10,0.,1.)*daylight*(1.-cloud*.30);
- color*=mix(vec3(1.),mix(vec3(.89,.95,1.025),vec3(.97,.97,1.),skyWarm),coolAO);
+ color*=workColor(mix(vec3(1.),mix(vec3(.89,.95,1.025),vec3(.97,.97,1.),skyWarm),coolAO));
  float dark=(1.-smoothstep(.16,.74,daylight));
  // Interior light through glass, never an emitting canvas awning.
  if(nightKind>6.5){
   // Warm reflector glass is visible in daylight but only glows at dusk/night.
-  color=mix(color,vec3(1.24,1.10,.86),dark*.94);
+  color=mix(color,workColor(vec3(1.24,1.10,.86)),dark*.94);
  }else if(nightKind>4.5){
   // A row of matching external floodlights. The board itself is not a lightbox.
   vec2 u=clamp(vUV,0.,1.);
@@ -152,7 +175,7 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
   float width=mix(.52,.19,u.y);
   float pool=exp(-pow(dH/width,2.0))*(.43+.57*pow(u.y,.65));
   float nearTop=exp(-pow(dH/.18,2.0))*smoothstep(.78,1.,u.y);
-  color+=base*vec3(1.0,.91,.75)*dark*(.12+pool*1.02+nearTop*.27);
+  color+=workColor(base*vec3(1.0,.91,.75))*dark*(.12+pool*1.02+nearTop*.27);
  }else if(nightKind>.5&&nightKind<1.5){
   vec2 u=fract(vUV);
   float pane=smoothstep(.025,.055,min(u.x,1.-u.x))*smoothstep(.035,.065,min(u.y,1.-u.y));
@@ -160,18 +183,18 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
   float local= rnd(vec2(floor((vP.z+.7)/3.),floor(vP.x*.4)));
   vec3 glow=mix(vec3(1.,.29,.19),vec3(1.,.89,.67),local);
   float trans=.47+.46*dot(surface,vec3(.24,.65,.11));
-  color=mix(color,glow*trans*intensity,dark*pane*(.73+.25*local));
+  color=mix(color,workColor(glow*trans*intensity),dark*pane*(.73+.25*local));
  }else if((nightKind>1.5&&nightKind<2.5)||nightKind>3.5){
   vec2 u=fract(vUV);
   float pane=smoothstep(.045,.075,min(u.x,1.-u.x))*smoothstep(.04,.07,min(u.y,1.-u.y));
   pane*=smoothstep(.025,.043,abs(u.x-.50))*smoothstep(.018,.038,abs(u.y-.50));
   float key=step(3.5,nightKind);
   vec3 glow=mix(vec3(.98,.68,.38),vec3(.76,.86,.91),key);
-  color=mix(color,glow*.78*intensity,dark*pane);
+  color=mix(color,workColor(glow*.78*intensity),dark*pane);
  }else if(nightKind>2.5&&nightKind<3.5){
   vec2 u=fract(vUV);
   float panel=step(.43,u.y)*step(.055,u.x)*step(u.x,.95);
-  color+=surface*vec3(.55,.66,.72)*dark*panel;
+  color+=workColor(surface*vec3(.55,.66,.72))*dark*panel;
  }
  // Nearby lit shopfronts tint the pavement and opposite wall; bounded to the alley.
  float rawX=vP.x+.00012*pow(max(0.,-vP.z-20.),2.);
@@ -179,10 +202,10 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  float lit=mix(.32,1.,rnd(vec2(cell,21.)));float shopState=rnd(vec2(cell,74.));lit*=lampLevel(shopState<.08?3.+floor(rnd(vec2(cell,31.))*3.):shopState<.40?2.:1.);
  float spill=(1.-smoothstep(.3,3.4,min(abs(rawX+3.),abs(rawX-3.))))*(1.-smoothstep(.1,3.0,vP.y));
  float strip=step(8.2,abs(vP.z-7.))*(1.-smoothstep(155.,188.,abs(vP.z)));
- color+=base*vec3(.63,.38,.22)*dark*spill*lit*strip*.57;
+ color+=workColor(base*vec3(.63,.38,.22))*dark*spill*lit*strip*.57;
  
  float stationLit=smoothstep(2.60,3.30,vP.x)*(1.-smoothstep(9.90,10.60,vP.x))*smoothstep(18.25,19.05,vP.z)*(1.-smoothstep(31.3,31.85,vP.z))*(1.-smoothstep(4.72,4.92,vP.y));
- color+=base*vec3(.28,.30,.27)*stationLit;
+ color+=workColor(base*vec3(.28,.30,.27))*stationLit;
  // Local station-platform fluorescent light, not a whole-city ambient boost.
  float onPlatform=(1.-smoothstep(.65,2.65,abs(vP.x-6.55)))*
    smoothstep(21.6,23.0,vP.z)*(1.-smoothstep(166.0,167.8,vP.z))*
@@ -190,7 +213,7 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  float roofed=1.-smoothstep(42.2,46.2,vP.z);
  float lampNear=1.-smoothstep(.25,6.5,abs(mod(vP.z-49.22+6.,12.)-6.));
  float pool=mix(.27+.55*lampNear,.92,roofed);
- color+=base*vec3(.60,.65,.57)*onPlatform*pool*(.24+.76*dark);
+ color+=workColor(base*vec3(.60,.65,.57))*onPlatform*pool*(.24+.76*dark);
 
  if(vehicleSurface>0.5&&vehicleSurface<2.5){
  vec3 N=normalize(vN),V=normalize(cam-vP),R=reflect(-V,N);
@@ -201,8 +224,8 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  skyPart*=smoothstep(-.13,.47,R.y-(skyline-.5)*.34);
  vec3 env=mix(vec3(.11,.12,.12),mix(sky,skyZenith,smoothstep(.0,.8,R.y)),skyPart);
  float strength=vehicleSurface>1.5?.46:.17;
- color=mix(color,env,strength*(.55+.45*fresnel)*(.38+.62*daylight));
- color+=sky*gloss*(vehicleSurface>1.5?.24:.13)*daylight*(1.-cloud*.65);
+ color=mix(color,workColor(env),strength*(.55+.45*fresnel)*(.38+.62*daylight));
+ color+=workColor(sky)*gloss*(vehicleSurface>1.5?.24:.13)*daylight*(1.-cloud*.65);
  }
  // Low-frequency reflected surroundings, not a mirror or a repeating map.
  if(optical>.5&&optical<4.5&&vehicleSurface<.5){
@@ -214,23 +237,23 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
   float strength=optical>3.5?.065:optical>2.5?.13:.22;
   vec2 u=fract(vUV);
   float pane=optical>1.5&&optical<3.5?smoothstep(.025,.075,min(u.x,1.-u.x))*smoothstep(.025,.075,min(u.y,1.-u.y))*smoothstep(.017,.037,abs(u.x-.5)):1.;
-  color=mix(color,env,strength*(.45+.55*f)*pane*mix(.10,1.,daylight));
-  if(optical>3.5)color+=sky*pow(max(dot(reflect(-sun,N),V),0.),24.)*.08*daylight*(1.-cloud*.8);
+  color=mix(color,workColor(env),strength*(.45+.55*f)*pane*mix(.10,1.,daylight));
+  if(optical>3.5)color+=workColor(sky)*pow(max(dot(reflect(-sun,N),V),0.),24.)*.08*daylight*(1.-cloud*.8);
  }
- if(emissive<0.)color=base*1.18*intensity;float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float lampZone=rnd(vec2(floor((vP.x+21.)/24.),step(7.,vP.z)));streetGlow*=lampZone<.22?.65:1.;float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=vec3(.035,.044,.055)*(1.-daylight)+base*vec3(.42,.33,.18)*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15&&optical>4.5){
+ if(emissive<0.)color=workColor(base*1.18*intensity);float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float lampZone=rnd(vec2(floor((vP.x+21.)/24.),step(7.,vP.z)));streetGlow*=lampZone<.22?.65:1.;float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=workColor(vec3(.035,.044,.055))*(1.-daylight)+workColor(base*vec3(.42,.33,.18))*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15&&optical>4.5){
   vec3 V=normalize(cam-vP);
   float gloss=pow(1.-clamp(V.y,0.,1.),2.);
   float patchWet=smoothNoise(plan*.44+vec2(17.3,5.4));
   float film=wet*(.48+.52*patchWet);
-  color=mix(color,color*.63+mix(sky,skyZenith,.32)*(.05+.17*gloss),film*.85);
-  color+=vec3(.66,.36,.15)*dark*film*(max(streetGlow,crossGlow)*.13+spill*lit*strip*.16)*(.35+.65*gloss);
+  color=mix(color,color*workColor(vec3(.63))+workColor(mix(sky,skyZenith,.32)*(.05+.17*gloss)),film*.85);
+  color+=workColor(vec3(.66,.36,.15))*dark*film*(max(streetGlow,crossGlow)*.13+spill*lit*strip*.16)*(.35+.65*gloss);
  }float dist=length(vP-cam);float fog=max(1.-exp(-dist*(.0055+cloud*.0025)),smoothstep(115.,240.,dist));vec3 sight=normalize(vP-cam);
  float elevation=smoothstep(-.035,.64,sight.y);
  float glow=pow(max(dot(normalize(vec3(sight.x,.0001,sight.z)),normalize(vec3(sun.x,.0001,sun.z))),0.),4.);
  vec3 air=mix(sky,skyZenith,elevation)+skyGlow*skyWarm*glow*(1.-elevation);
- color=mix(color,clamp(air,0.,1.),fog);gl_FragColor=vec4(color,1.);}`;
+ color=mix(color,workColor(clamp(air,0.,1.)),fog);gl_FragColor=vec4(toDisplay(color),1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
-const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 
 // One depth-free sky triangle. World-space rays keep the horizon and solar
 // direction stationary as the observer looks around, even on a mobile screen.
@@ -241,6 +264,29 @@ varying vec2 screenPos;
 uniform vec3 forward,right,up,horizon,zenith,glowColor,sunDirection;
 uniform vec2 lens;
 uniform float warmth,cloudCover,skyDay;
+uniform float filmicMode,exposure;
+// Extended sRGB transfer: the upper branch deliberately permits values > 1
+// until display mapping. Alpha, UVs and material weights remain linear scalars.
+vec3 srgbLinear(vec3 v){
+ v=max(v,0.);
+ return mix(v/12.92,pow((v+.055)/1.055,vec3(2.4)),step(vec3(.04045),v));
+}
+vec3 linearSrgb(vec3 v){
+ v=max(v,0.);
+ return mix(v*12.92,1.055*pow(v,vec3(1./2.4))-.055,step(vec3(.0031308),v));
+}
+vec3 workColor(vec3 c){if(filmicMode<.5)return c;return srgbLinear(c);}
+vec3 toDisplay(vec3 c){
+ if(filmicMode<.5)return c;
+ vec3 x=max(c,0.)*exposure;
+ // Neutral shoulder: retain diffuse midtones and the hue of painted signs,
+ // compress only the bright end, with a smooth derivative at the knee.
+ float peak=max(x.r,max(x.g,x.b)),knee=.48;
+ float rolled=min(peak,knee)+(1.-knee)*(1.-exp(-max(0.,peak-knee)/(1.-knee)));
+ x*=rolled/max(peak,.00001);
+ return linearSrgb(x);
+}
+
 float hashSky(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float noiseSky(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hashSky(i),hashSky(i+vec2(1,0)),f.x),mix(hashSky(i+vec2(0,1)),hashSky(i+1.),f.x),f.y);}
 void main(){
@@ -256,22 +302,22 @@ void main(){
  c=mix(c,gray*(.82+.26*nCloud),over*(.65+.30*smoothstep(.25,.66,nCloud))*smoothstep(-.12,.10,r.y));
  // Tiny sub-byte noise prevents 8-bit banding without a moving texture.
  float n=fract(dot(mod(gl_FragCoord.xy,vec2(53.,59.)),vec2(.75487766,.56984029)))-.5;
- gl_FragColor=vec4(clamp(c+n*.0025,0.,1.),1.);
+ gl_FragColor=vec4(clamp(toDisplay(workColor(c))+n*.0025,0.,1.),1.);
 }`;
 const skyProgram=gl.createProgram();
 gl.attachShader(skyProgram,shader(gl.VERTEX_SHADER,skyVert));gl.attachShader(skyProgram,shader(gl.FRAGMENT_SHADER,skyFrag));gl.linkProgram(skyProgram);
 if(!gl.getProgramParameter(skyProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(skyProgram));
 const skyAttr=gl.getAttribLocation(skyProgram,'skyPosition'),su={};
-for(let name of ['forward','right','up','horizon','zenith','glowColor','sunDirection','lens','warmth','cloudCover','skyDay'])su[name]=gl.getUniformLocation(skyProgram,name);
+for(let name of ['forward','right','up','horizon','zenith','glowColor','sunDirection','lens','warmth','cloudCover','skyDay','filmicMode','exposure'])su[name]=gl.getUniformLocation(skyProgram,name);
 const skyBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-function drawSky(state,yaw,pitch,aspect){
+function drawSky(state,yaw,pitch,aspect,filmic,exposure){
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),fov=Math.tan(Math.PI/6.10);
  gl.useProgram(skyProgram);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffer);
  gl.enableVertexAttribArray(skyAttr);gl.vertexAttribPointer(skyAttr,2,gl.FLOAT,false,0,0);
  gl.uniform3f(su.forward,sy*cp,sp,-cy*cp);gl.uniform3f(su.right,cy,0,sy);gl.uniform3f(su.up,-sy*sp,cp,cy*sp);
  gl.uniform2f(su.lens,fov*aspect,fov);
  gl.uniform3fv(su.horizon,state.horizon);gl.uniform3fv(su.zenith,state.zenith);gl.uniform3fv(su.glowColor,state.glow);
- gl.uniform3fv(su.sunDirection,state.sun);gl.uniform1f(su.warmth,state.warm);gl.uniform1f(su.cloudCover,state.cloud||0);gl.uniform1f(su.skyDay,state.light);
+ gl.uniform3fv(su.sunDirection,state.sun);gl.uniform1f(su.warmth,state.warm);gl.uniform1f(su.cloudCover,state.cloud||0);gl.uniform1f(su.skyDay,state.light);gl.uniform1f(su.filmicMode,filmic);gl.uniform1f(su.exposure,exposure);
  gl.drawArrays(gl.TRIANGLES,0,3);
  gl.disableVertexAttribArray(skyAttr);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);
 }
@@ -1637,7 +1683,7 @@ for(let z=-143;z<145;z+=9.2){if(z>-9&&z<23)continue;for(let x of [RIVER_W-1.45,R
 
 // Sparse pavement details and grates at the gutter.
 for(let x=-90;x<49;x+=8.3){if(junction(x)||x>=RIVER_W&&x<=RIVER_E)continue;for(let z of [CURB_NEAR+.24,CURB_FAR-.24]){ground(x,z,.38,.31,plain,[.26,.27,.25],.042);for(let j=0;j<5;j++)ground(x-.14+j*.07,z,.018,.27,plain,[.64,.64,.58],.045);}}
-for(let x of [-85,-71,-60,-22,-13,8,21,38])ground(x,ri(3.4,10.3),.65,.64,plain,[.34,.35,.32],.04);
+for(let x of [-85,-71,-60,-22,-13,8,21,38])ri(3.4,10.3);
 for(let z of [CURB_NEAR-.23,CURB_FAR+.23]){
  for(let x=MAIN_W;x<MAIN_E;x+=2.15){
   if([x,x+1.075,x+2.15].some(t=>inGap(t)||t>=1.7&&t<=11.6||t>=RIVER_W-1&&t<=RIVER_E+1))continue;
@@ -2168,6 +2214,77 @@ const gasSetupStats=[];{
   }
  }
  seed=oldSeed;
+}
+// Original municipal/utility ironwork, following the narrow street network.
+const streetUtilityStats={manholes:0,meters:0,drains:0,repairs:0};
+{
+ const R=plantRandom(19960317);
+ const lidMats=[0,1,2].map(kind=>texture(256,256,(c,w,h)=>{
+  c.fillStyle='#44443e';c.fillRect(0,0,w,h);
+  const ring=(r,col,lw)=>{c.beginPath();c.arc(128,128,r,0,Math.PI*2);c.strokeStyle=col;c.lineWidth=lw;c.stroke();};
+  c.fillStyle=kind===1?'#4b4a41':'#494946';c.beginPath();c.arc(128,128,126,0,Math.PI*2);c.fill();
+  for(let i=0;i<1500;i++){const a=R()*6.283,r=Math.sqrt(R())*123,x=128+Math.cos(a)*r,y=128+Math.sin(a)*r;c.fillStyle=R()<.47?'rgba(21,20,18,.15)':'rgba(147,139,121,.10)';c.fillRect(x,y,1+R()*4,1+R()*3);}
+  ring(124,'#292a27',6);ring(117,'#79766a',2.4);ring(108,'#30312e',3.5);ring(102,'#64645d',2);
+  if(kind===0||kind===2){
+   for(let rr of [37,59,80,96]){let n=Math.floor(rr*.45);for(let j=0;j<n;j++){let a=j/n*6.283+(rr%2)*.09;c.save();c.translate(128+rr*Math.cos(a),128+rr*Math.sin(a));c.rotate(a);c.fillStyle='#2c2d2b';c.fillRect(-5,-4,9,8);c.fillStyle='#6e6d63';c.fillRect(-4,-3,6,4);c.restore();}}
+  }else{for(let yy=-80;yy<=80;yy+=16)for(let xx=-80;xx<=80;xx+=16){if(Math.hypot(xx,yy)>95)continue;c.save();c.translate(128+xx,128+yy);c.rotate(Math.PI/4);c.fillStyle='#292b28';c.fillRect(-5,-5,10,10);c.fillStyle='#777366';c.fillRect(-4,-4,7,6);c.restore();}}
+  c.fillStyle='#343632';c.fillRect(113,73,30,13);c.fillRect(113,170,30,13);
+  c.textAlign='center';c.font='bold 18px sans-serif';c.fillStyle='#939085';c.fillText(kind===2?'雨水':'下水',128,134);
+  c.font='10px sans-serif';c.fillText('横浜',128,151);
+  // Irregular water stains and compacted dirt in recesses; leave raised iron polished.
+  for(let j=0;j<13;j++){const a=R()*6.283,r=R()*102,x=128+Math.cos(a)*r,y=128+Math.sin(a)*r;c.fillStyle='rgba(33,28,20,.11)';c.beginPath();c.ellipse(x,y,5+R()*16,3+R()*8,a,0,6.283);c.fill();}
+  for(let j=0;j<21;j++){const a=R()*6.283,r=106+R()*13;c.fillStyle='rgba(151,143,119,.22)';c.beginPath();c.arc(128+Math.cos(a)*r,128+Math.sin(a)*r,.7+R()*1.7,0,6.283);c.fill();}
+  for(let i=0;i<19;i++){let a=R()*6.283,r=95+R()*28;c.fillStyle='rgba(110,70,39,.26)';c.beginPath();c.ellipse(128+Math.cos(a)*r,128+Math.sin(a)*r,2+7*R(),2+3*R(),a,0,6.283);c.fill();}
+ }));
+ const meter=texture(128,128,(c,w,h)=>{
+  c.fillStyle='#65665f';c.fillRect(0,0,w,h);c.strokeStyle='#343733';c.lineWidth=7;c.strokeRect(4,4,w-8,h-8);
+  c.strokeStyle='#89887c';c.lineWidth=2;c.strokeRect(12,12,w-24,h-24);
+  for(let j=0;j<9;j++){c.fillStyle='#414640';c.fillRect(17,19+j*10,94,5);c.fillStyle='#797b70';c.fillRect(17,19+j*10,94,1);}
+  c.fillStyle='#545a51';c.fillRect(28,49,72,29);c.fillStyle='#b0b1a1';c.font='bold 14px sans-serif';c.textAlign='center';c.fillText('量水器',64,68);
+  for(let j=0;j<140;j++){c.fillStyle='rgba(64,42,23,.14)';c.fillRect(R()*128,R()*128,2+R()*6,1+R()*4);}
+ });
+ meter.dirt=.34;meter.optical=4;
+ const grate=texture(128,64,(c,w,h)=>{
+  c.fillStyle='#30302b';c.fillRect(0,0,w,h);c.strokeStyle='#777368';c.lineWidth=5;c.strokeRect(3,3,w-6,h-6);
+  for(let j=0;j<12;j++){c.fillStyle='#222321';c.fillRect(9+j*9,9,5,46);c.fillStyle='#76766d';c.fillRect(14+j*9,9,2,46);}
+  for(let j=0;j<110;j++){c.fillStyle='rgba(131,91,48,.18)';c.fillRect(R()*128,R()*64,2+R()*5,1+R()*3);}
+ });
+ grate.dirt=.42;grate.optical=4;for(const m of lidMats){m.dirt=.31;m.optical=4;}
+ const repair=texture(128,128,(c,w,h)=>{
+  c.fillStyle='#484945';c.fillRect(0,0,w,h);for(let j=0;j<900;j++){c.fillStyle=R()<.55?'rgba(20,21,21,.14)':'rgba(124,120,112,.12)';c.fillRect(R()*128,R()*128,1+R()*4,1+R()*4);}
+  c.strokeStyle='#30332e';c.lineWidth=2;c.strokeRect(1,1,126,126);
+ });
+ // UVs of a disc are explicitly radial; no square background or alpha-cut road decal.
+ function disk(m,x,z,r,y,angle,col){for(let j=0;j<36;j++){
+  let a=j*Math.PI/18,b=(j+1)*Math.PI/18;
+  for(let t of [-1,a,b]){const origin=t<0,u=origin?0:Math.cos(t),v=origin?0:Math.sin(t),xx=u*Math.cos(angle)-v*Math.sin(angle),zz=u*Math.sin(angle)+v*Math.cos(angle);m.v.push(x+r*xx,y,z+r*zz,0,1,0,.5+u*.499,.5+v*.499,...col);}
+ }}
+ // One full UV chart per cover. Ground's metre tiling would crop these markings.
+ function utilityRect(x,z,w,d,m,col,y,angle=0){
+  const c=Math.cos(angle),a=Math.sin(angle),pt=(u,v)=>[x+u*c-v*a,y,z+u*a+v*c];
+  quad(m,pt(-w/2,d/2),pt(w/2,d/2),pt(w/2,-d/2),pt(-w/2,-d/2),[0,1,0],col);
+ }
+ function cover(x,z,r,y,i){
+  const a=R()*Math.PI*2,c=.87+R()*.13;
+  disk(plain,x,z,r+.028,y-.001,a,[.26,.27,.25]);disk(lidMats[i%3],x,z,r,y,a,[c,c,c]);streetUtilityStats.manholes++;
+ }
+ function free(x,z,r){return !collision.some(b=>x+r>b[0]&&x-r<b[1]&&z+r>b[2]&&z-r<b[3]);}
+ for(const [a,b] of [[-151,-4],[18,150]]){
+  for(let z=a+3+R()*5;z<b;z+=10+R()*12){
+   const x=-.74+R()*1.30;if(free(x,z,.38)&&!isRiverPass(z,.6)){cover(x,z,.29+R()*.075,.020,Math.floor(R()*3));}
+  }
+  for(let z=a+R()*3;z<b;z+=5+R()*9){
+   const x=-2.48;if(free(x,z,.23)){utilityRect(x,z,.31,.39,meter,[.88,.88,.86],.065,(R()-.5)*.07);streetUtilityStats.meters++;}
+   const dx=R()<.7?-2.05:1.18;
+   if(free(dx,z+.68,.24)&&!isRiverPass(z+.68,.55)){utilityRect(dx,z+.68,.30,.48,grate,[.91,.90,.87],.022);streetUtilityStats.drains++;}
+   const px=-.80+R()*.80,pz=z+1.9;
+   if(R()<.35&&free(px,pz,.55)){utilityRect(px,pz,.48+R()*.5,.34+R()*.65,repair,[.87,.86,.82],.015,(R()-.5)*.18);streetUtilityStats.repairs++;}
+  }
+ }
+ // Replace the visual role of the former square road blocks with properly shaped covers.
+ for(let x of [-85,-71,-60,-22,-13,8,21,38])if(!(x>=RIVER_W&&x<=RIVER_E)){
+  const z=3.3+R()*6.7;if(!junction(x)&&free(x,z,.38))cover(x,z,.32,.046,Math.floor(R()*3));
+ }
 }
 // Phase 3.4 correction: the river-facing flank (x>11) remains an ordinary streetscape.
 // The opposite alley's mixed frontage is generated by streetSide()
@@ -2709,11 +2826,13 @@ function atmosphere(hour,cloud=0){
  let sun=[nx,Math.max(.04,sunH),.45],len=Math.hypot(...sun);sun=sun.map(v=>v/len);
  return {horizon,zenith,glow,warm,tint,sun,light,cloud};
 }
+const renderStyle=document.querySelector('#renderStyle');renderStyle.onchange=()=>renderStyle.blur();
 let time=document.querySelector('#time'), weather=document.querySelector('#weather'),clock=document.querySelector('#clock'), cycleStart=performance.now(), cycleH=15;time.onchange=()=>{cycleStart=performance.now();cycleH=15;time.blur()};weather.onchange=()=>weather.blur();function getHour(){if(time.value==='day')return 14.5;if(time.value==='night')return 21.5;if(time.value==='dusk')return (17.10+(performance.now()-cycleStart)/75000)%24;if(time.value==='dawn')return (4.65+(performance.now()-cycleStart)/75000)%24;if(time.value==='cycle')return (cycleH+(performance.now()-cycleStart)/30000)%24;let t=new Date(Date.now()+9*3600000);return t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600}
 let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(5500000/Math.max(1,innerWidth*innerHeight))),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
 let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=inspectionOnly?0:(keys.has('w')?1:0)-(keys.has('s')?1:0),s=inspectionOnly?0:(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk||cornerApron(ox,zz)?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
 let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.85:1;cl+=(cloudy-cl)*dt*1.15;wet+=((w==='rain'?1:0)-wet)*dt*.3;const air=atmosphere(hour,cl),sky=air.horizon,sun=air.sun,light=air.light;
-gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawSky(air,yaw,pitch,cv.width/cv.height);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.skyZenith,air.zenith);gl.uniform3fv(U.skyGlow,air.glow);gl.uniform1f(U.skyWarm,air.warm);gl.uniform3fv(U.airTint,air.tint);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.lightTime,(now*.001)%600);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
+const filmic=renderStyle.value==="legacy"?0:1,exposure=1.04+.12*(1.-light)+cl*.025;
+gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawSky(air,yaw,pitch,cv.width/cv.height,filmic,exposure);gl.uniform1f(U.filmicMode,filmic);gl.uniform1f(U.exposure,exposure);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.skyZenith,air.zenith);gl.uniform3fv(U.skyGlow,air.glow);gl.uniform1f(U.skyWarm,air.warm);gl.uniform3fv(U.airTint,air.tint);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.lightTime,(now*.001)%600);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
 pose(0,0,0);for(let m of batches)if(m!==contactMat&&m!==recessMat)drawMesh(m);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawMesh(contactMat);drawMesh(recessMat);gl.depthMask(true);gl.disable(gl.BLEND);drawTraffic(x,z,hour);drawRail(x,z,hour);
 ctx.clearRect(0,0,rc.width,rc.height);if(wet>.05&&!(x>1.8&&x<11.5)){ctx.strokeStyle='rgba(205,220,235,'+(.26*wet)+')';ctx.lineWidth=.65;ctx.beginPath();for(let d of drops){d[1]=(d[1]+dt*d[2]*.85)%1;d[0]=(d[0]+dt*.07)%1;let xx=d[0]*rc.width,yy=d[1]*rc.height;ctx.moveTo(xx,yy);ctx.lineTo(xx-3,yy+12*d[2])}ctx.stroke()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
