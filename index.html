@@ -1747,7 +1747,8 @@ let dragging=false,px=0,py=0;cv.onpointerdown=e=>{dragging=true;px=e.clientX;py=
 // The rendered city extends beyond the stage. Invisible boundaries constrain walking only.
 function walkRegion(ox,z){
  if(z< -154.8||z>14.98)return false;
- if(z>=-.45)return ox>=-2.79&&ox<=16.02;
+ // Extend the avenue toward Hatsunecho only, to the slot hall's outer end.
+ if(z>=-.45)return ox>=SLOT_X-4.8&&ox<=16.02;
  return (ox>=-2.72&&ox<=1.49)||(ox>=11.70&&ox<=15.98);
 }
 function allowed(x,z){z=unmapZ(z);let ox=x-bend(z);
