@@ -83,7 +83,7 @@ faceX(RIVER_W+.68,.77,-.37,.40,.32,bridgeName,[1,1,1],1);
 const CURB_NEAR=2.04,CURB_FAR=11.96,FOOT_Y=.13,MAIN_W=-190,MAIN_E=128;
 const JX=-39,JW=-48,JE=-30,JFW=-50.7,JFE=-27.3;
 const RJW=28.0,RJE=33.0,RJFW=26.0,RJFE=35.0;
-const crossGaps=[[-55,-50.8],[-27.2,-23.0],[22.1,26.0],[68.5,72.5]],alleyMouth=[-3.25,1.72];
+const crossGaps=[[-55.0,-50.8],[-27.2,-23.0],[22.1,26.0],[33.7,37.2],[68.5,72.5]],alleyMouth=[-3.25,1.72];
 function junction(x){return (x>JFW&&x<JFE)||(x>RJFW&&x<RJFE)}
 function inGap(x){return junction(x)||crossGaps.some(([a,b])=>x>=a&&x<=b)||x>=alleyMouth[0]&&x<=alleyMouth[1]}
 function walkSlab(x,z,w,d){box(x,0,z,w,FOOT_Y,d,concrete,[.78,.76,.7],Math.max(1,w/1.4),Math.max(1,d/1.4));
@@ -100,7 +100,7 @@ for(let [a,b] of [[-112,-.44],[14.44,116]]){
 }
 // Ota-kitabashi: a narrow street runs alongside the river bank, crossing before the bridge.
 for(let z=-145;z<145;z+=2){if(z>=-2&&z<16)continue;walkSlab(RJFW+1,z+1,2,2);walkSlab(RJE+.95,z+1,1.9,2);box(RJW,0,z+1,.12,.14,2,concrete,[.83,.81,.75]);}
-for(let z of [-2.8,16.8]){for(let x=RJW+.25;x<RJE-.15;x+=.7)ground(x,z,.32,2.25,plain,[.87,.86,.80],.045);}
+
 for(let z=-140;z<140;z+=5){if(z>-7&&z<20)continue;ground((RJW+RJE)/2,z,.08,2.4,plain,[.80,.79,.73],.037);}
 // Four broad corner wedges (chamfered geometry avoids a false square curb in the junction).
 for(let [x,dx] of [[JFW,-1],[JFE,1]])for(let [z,dz] of [[2.04,-1],[11.96,1]]){
@@ -116,20 +116,46 @@ function median(a,b){if(b-a<.3)return;box((a+b)/2,0,7,b-a,.12,MED_W,concrete,[.6
   for(let j=0;j<8;j++){let t=j/8,u=(j+1)/8;let f=t=>.49+.21*Math.sin(Math.PI*2*t);beam([x+(end-x)*t,f(t),7],[x+(end-x)*u,f(u),7],.031,plain,[.85,.84,.77]);beam([x+(end-x)*t,.98-f(t),7],[x+(end-x)*u,.98-f(u),7],.031,plain,[.85,.84,.77]);}
   if(rand()<.6)for(let j=0;j<5;j++)beam([x+ri(.1,.4),.17,7+ri(-.26,.26)],[x+ri(.1,.45),ri(.25,.39),7+ri(-.28,.28)],.018,plain,[.35,.4,.18]);
  }}
-median(MAIN_W,-55.3);median(-22.7,-3.6);median(2.0,21.8);median(73,MAIN_E);
+median(MAIN_W,-56.8);median(-21.5,-3.6);median(2.0,19.6);median(74,MAIN_E);
 for(let x=MAIN_W;x<MAIN_E;x+=3){
  if([x,x+1.5,x+3].some(t=>junction(t)||crossGaps.some(([a,b])=>t>=a&&t<=b)))continue;
  for(let z of [4.45,9.55])ground(x+1.1,z,1.7,.08,plain,[.8,.81,.76],.037);
  for(let z of [6.56,7.44])ground(x+1.5,z,3.01,.075,plain,[.86,.86,.79],.038);
 }
-for(let [a,b] of crossGaps)for(let x=a+.35;x<b-.25;x+=.8)
- ground(x,7,.40,CURB_FAR-CURB_NEAR-.12,plain,[.85,.84,.79],.045);
-ground(RIVER_MID,7,RIVER_E-RIVER_W,.11,plain,[.85,.83,.76],.041);
-// Cross markings on the north-south road: stop lines and zebra stripes.
-for(let z of [-4.0,18.4]){
- for(let x=JW+.38;x<JE-.25;x+=.85)ground(x,z,.43,3.2,plain,[.85,.84,.79],.045);
- ground(JX,z+(z<0?-2.5:2.5),JE-JW-.5,.17,plain,[.85,.84,.79],.046);
+// Zebra bars must be parallel to the VEHICLE travel direction.
+// Main road runs along x, so the individual bars run along x and repeat across z.
+for(let [a,b] of crossGaps){
+ for(let z=CURB_NEAR+.26;z<CURB_FAR-.17;z+=.53)
+  ground((a+b)/2,z,b-a,.30,plain,[.88,.87,.81],.052);
 }
+// Stop lines cover only the approaching half of the carriageway and sit before each zebra.
+const W_HAT=-56.05,E_HAT=-22.0,N_HAT=-7.0,S_HAT=21.4,W_RIVER=21.05,E_RIVER=38.25;
+const STOP_NEAR_Z=(CURB_NEAR+6.52)/2,STOP_FAR_Z=(7.48+CURB_FAR)/2;
+for(let x of [W_HAT,W_RIVER])ground(x,STOP_NEAR_Z,.16,6.52-CURB_NEAR,plain,[.92,.91,.85],.055);
+for(let x of [E_HAT,E_RIVER])ground(x,STOP_FAR_Z,.16,CURB_FAR-7.48,plain,[.92,.91,.85],.055);
+ground(RIVER_MID,7,RIVER_E-RIVER_W,.11,plain,[.85,.83,.76],.041);
+// Four crosswalks at Hatsunecho: these two span the crossing street.
+for(let z of [-4.0,18.4]){
+ for(let x=JW+.27;x<JE-.16;x+=.68)ground(x,z,.40,3.2,plain,[.88,.87,.81],.052);
+}
+ground((JX+JE)/2,N_HAT,JE-JX-.45,.17,plain,[.92,.91,.85],.055);
+ground((JW+JX)/2,S_HAT,JX-JW-.45,.17,plain,[.92,.91,.85],.055);
+// Small riverside-road crossings are shorter, at the north and south corners.
+for(let z of [-2.8,16.8]){for(let x=RJW+.24;x<RJE-.15;x+=.64)ground(x,z,.38,2.25,plain,[.88,.87,.81],.052);}
+ground((RJW+RJE)/2,-4.7,RJE-RJW-.35,.13,plain,[.9,.89,.82],.055);
+ground((RJW+RJE)/2,18.65,RJE-RJW-.35,.13,plain,[.9,.89,.82],.055);
+// Lane-direction arrows ahead of the initial intersection; simple, 1990s-style road paint.
+function arrowMark(x,z,dx,dz,turn=0){
+ const u=[dx,dz],v=[-dz,dx],y=.048,col=[.86,.86,.8];
+ const pt=(l,w)=>[x+u[0]*l+v[0]*w,y,z+u[1]*l+v[1]*w];
+ quad(plain,pt(-1.9,-.105),pt(.75,-.105),pt(.75,.105),pt(-1.9,.105),[0,1,0],col);
+ quad(plain,pt(.65,-.43),pt(1.45,0),pt(.65,.43),pt(.65,.43),[0,1,0],col);
+ if(turn){let T=turn*.57;quad(plain,pt(-.35,0),pt(.02,0),pt(.29,T),pt(-.02,T),[0,1,0],col);}
+}
+for(let z of [3.28,5.48])arrowMark(-65.5,z,1,0,z<4?.8:0);
+for(let z of [8.52,10.72])arrowMark(-14.5,z,-1,0,z>9?.8:0);
+arrowMark(-34.5,-17,0,1);arrowMark(-43.5,31,0,-1);
+
 for(let z=-110;z<115;z+=4){if(z>-7&&z<22)continue;
  for(let x of [JX-4.5,JX,JX+4.5])ground(x,z,.10,x===JX?4.01:2.1,plain,[.82,.82,.76],.036);
 }
@@ -295,8 +321,13 @@ for(let z of [-27,-44,-64,-85,40,58,78,99]){
  building(-57.3,z,12.5,14,h,0);building(-19.7,z,14.5,14,ri(9,17),0);
 }
 // The shallow city block between the viaduct and the riverside road.
-building(20.2,-7.45,9.8,13.6,11.1,1);building(19.1,21.3,12.2,12.2,12.5,-1);
+building(19.3,-7.45,8.0,13.6,11.1,1);building(19.1,21.3,12.2,12.2,12.5,-1);
 for(let z of [-25,-45,-67,-90,42,62,84,104])building(20.3,z,10.9,17.4,ri(9.2,16.8),0);
+// Triangular corner forecourt, piecewise terracotta paving between buildings and the riverside road.
+const plazaY=FOOT_Y+.004;
+for(let i=0;i<10;i++){let x=23.2+i*.47,depth=5.1*(1-i/10)+.8;ground(x+.235,-.60-depth/2,.47,depth,sidewalk,[.87,.66,.55],plazaY);}
+beam([23.2,.08,-6.5],[27.9,.08,-1.4],.15,concrete,[.79,.77,.71]);
+box(24.7,.13,-2.55,1.50,.17,1.26,concrete,[.74,.71,.63]);ground(24.7,-2.55,1.28,1.05,plain,[.36,.34,.24],.302);
 // Buildings on the opposite bank, leaving the bridge approaches open.
 for(let x=75.8;x<148;x+=13.8){
  building(x,-7.8,12.4,14.4,ri(8.5,18),1);building(x,22.1,12.5,14.7,ri(9.5,17.5),-1);
@@ -346,23 +377,37 @@ for(let x of [-168,-140,-112,-95,-73,-54,-25,-9,16,25,76,98,123]){
 for(let z of [-82,-54,-27,25,51,80,106]){streetLamp(JFW+1,z,2.4,0,8);streetLamp(JFE-1,z,-2.4,0,8);}
 for(let z of [-10,-30,-50,-70,-90,-110,-130,32,52,72,92,112,132]){streetLamp(-2.35,z,.9,0,4.4);}
 for(let z of [1.2,4.2,10.0,13.0])for(let x of [3.6,9.6]){box(x,4.98,z,.18,.10,1.14,plain,[.53,.52,.47]);box(x,4.95,z,.13,.06,1.03,fluorMat);}
-const signalHeads=[];function signal(x,z,dx,dz,face,green){
- let y=4.85;box(x,0,z,.16,5.1,.16,plain,[.57,.57,.52]);beam([x,y,z],[x+dx,y,z+dz],.12,plain,[.56,.57,.52]);
- let xx=x+dx,zz=z+dz;
- let X=face==='z',facing=X?(z<7?-1:1):(x<JX?-1:1);box(xx,y-.22,zz,X?1.13:.23,.39,X?.23:1.13,plain,[.23,.25,.22]);
+const signalHeads=[];
+function signal(x,z,dx,dz,face,facing,junctionId){
+ let y=4.92;box(x,0,z,.17,5.22,.17,plain,[.59,.60,.55]);beam([x,y,z],[x+dx,y,z+dz],.12,plain,[.58,.59,.53]);
+ let xx=x+dx,zz=z+dz,X=face==='z';let heading=X?(facing>0?0:Math.PI):(facing>0?-Math.PI/2:Math.PI/2);
+ box(xx,y-.22,zz,X?1.19:.24,.43,X?.24:1.19,plain,[.26,.28,.25]);
  for(let i=0;i<3;i++){
-  let co=[.12,.15,.12];let o=(i-1)*.33;
-  signalHeads.push({x:X?xx+o:xx+facing*.175,y:y-.115,z:X?zz+facing*.175:zz+o,face:X?'z':'x',index:i,axis:X?'cross':'main',river:x>0});
-  if(X){box(xx+o,y-.14,zz+facing*.13,.21,.22,.07,plain,co);box(xx+o,y+.08,zz+facing*.17,.28,.06,.20,plain,[.21,.22,.19]);}
-  else{box(xx+facing*.13,y-.14,zz+o,.07,.22,.21,plain,co);box(xx+facing*.17,y+.08,zz+o,.20,.06,.28,plain,[.21,.22,.19]);}
+  // From each approaching driver's viewpoint: green, amber, red left to right.
+  let o=(i-1)*.35*(X?facing:-facing);
+  let co=[.13,.15,.13],lx=X?xx+o:xx+facing*.175,lz=X?zz+facing*.175:zz+o;
+  signalHeads.push({x:lx,y:y-.175,z:lz,angle:heading,index:i,axis:X?'cross':'main',river:junctionId==='river',ped:false});
+  if(X){box(xx+o,y-.19,zz+facing*.145,.27,.28,.075,plain,co);box(xx+o,y+.103,zz+facing*.21,.29,.065,.22,plain,[.22,.24,.20]);}
+  else{box(xx+facing*.145,y-.19,zz+o,.075,.28,.27,plain,co);box(xx+facing*.21,y+.103,zz+o,.22,.065,.29,plain,[.22,.24,.20]);}
  }
- // paired pedestrian signal low on each pole
- box(x,2.32,z,.25,.58,.25,plain,[.23,.25,.22]);box(x+.135,2.41,z,.04,.15,.15,plain,[.16,.63,.36]);box(x-.135,2.65,z,.04,.15,.15,plain,[.75,.15,.11]);
+ // Two pedestrian-facing signal heads serve the two adjoining zebra crossings.
+ for(let [axis,f] of [['main',z<7?1:-1],['cross',junctionId==='river'?(x<30.5?1:-1):(x<JX?1:-1)]]){
+  let Z=axis==='main',px=x+(Z?0:f*.15),pz=z+(Z?f*.15:0),ang=Z?(f>0?0:Math.PI):(f>0?-Math.PI/2:Math.PI/2);
+  box(px,2.39,pz,Z?.23:.13,.56,Z?.13:.23,plain,[.24,.26,.23]);
+  for(let i=0;i<2;i++)signalHeads.push({x:px+(Z?0:f*.084),y:2.49+i*.25,z:pz+(Z?f*.084:0),angle:ang,index:i===0?0:2,axis,river:junctionId==='river',ped:true});
+ }
 }
-signal(-50.8,1.0,5.7,0,'z',false);signal(-27.1,13.1,-5.7,0,'z',false);
-signal(-49.6,15.4,0,-4.3,'x',true);signal(-28.6,-1.8,0,4.3,'x',true);
-signal(26.1,1.0,3.8,0,'z',true);signal(34.1,13.2,-4.3,0,'z',true);
-signal(26.0,14.6,0,-3.0,'x',false);
+// Hatsunecho: four heads near the *far* side corners, aimed back at the inbound lanes.
+signal(-25.7,1.12,0,3.23,'x',-1,'hat');
+signal(-52.15,13.0,0,-3.18,'x',1,'hat');
+signal(-28.85,16.0,-5.65,0,'z',-1,'hat');
+signal(-49.9,-1.45,6.4,0,'z',1,'hat');
+// Ota Bridge north junction: four approaches, the narrow riverside street included.
+signal(36.85,1.10,0,3.20,'x',-1,'river');
+signal(24.05,13.02,0,-3.36,'x',1,'river');
+signal(34.42,15.0,-2.32,0,'z',-1,'river');
+signal(26.6,-.6,2.28,0,'z',1,'river');
+
 const roadSign=sign('初音町','#214f87','#f4f1e6',.0);box(-27.1,3.84,13.1,1.48,.43,.095,plain,[.27,.38,.53]);faceZ(-27.1,3.86,13.16,1.42,.39,roadSign);
 const stopSign=sign('止まれ','#a63a30','#fff1db',.05);
 for(let z of [-.25,14.38]){box(-2.18,0,z,.06,2.65,.06,metal,[.75,.75,.69]);faceZ(-2.18,2.15,z+.039,.52,.36,stopSign,[1,1,1],1);}
@@ -444,15 +489,18 @@ const fleet=[
  vehicleModel('van',[.43,.46,.43]),vehicleModel('truck',[.84,.83,.77]),vehicleModel('kei',[.77,.73,.64]),
  vehicleModel('kei',[.55,.61,.58])
 ];
-const signalBulb=dynamicBatch(plain);signalBulb.emit=.36;box(0,0,0,.195,.18,.055,signalBulb,[1,1,1]);uploadMesh(signalBulb);
+const signalBulb=dynamicBatch(plain);signalBulb.emit=.48;
+for(let i=0;i<18;i++){let a=i*Math.PI/9,b=(i+1)*Math.PI/9;quad(signalBulb,[0,.12,.017],[.111*Math.cos(a),.12+.111*Math.sin(a),.017],[.111*Math.cos(b),.12+.111*Math.sin(b),.017],[0,.12,.017],[0,0,1],[1,1,1]);}
+uploadMesh(signalBulb);
+const pedBulb=dynamicBatch(plain);pedBulb.emit=.34;box(0,0,0,.142,.18,.027,pedBulb,[1,1,1]);uploadMesh(pedBulb);
 const ROAD_ARMS=['W','E','N','S'],OPP={W:'E',E:'W',N:'S',S:'N'},LEFT={W:'N',E:'S',N:'E',S:'W'},RIGHT={W:'S',E:'N',N:'W',S:'E'};
 const axis=a=>a==='W'||a==='E'?'main':'cross';
 function world(p){return [p[0]+bend(p[1]),mapZ(p[1])]}
 function armIn(a,lane){
- if(a==='W')return {start:[-180,lane?5.48:3.28],hold:[-56,lane?5.48:3.28],turn:[-49,lane?5.48:3.28]};
- if(a==='E')return {start:[151,lane?8.52:10.72],hold:[-22,lane?8.52:10.72],turn:[-29,lane?8.52:10.72]};
- if(a==='N')return {start:[-34.5,-125],hold:[-34.5,-7.5],turn:[-34.5,-1.0]};
- return {start:[-43.5,130],hold:[-43.5,22.4],turn:[-43.5,15.0]};
+ if(a==='W')return {start:[-180,lane?5.48:3.28],hold:[W_HAT,lane?5.48:3.28],turn:[-49,lane?5.48:3.28]};
+ if(a==='E')return {start:[151,lane?8.52:10.72],hold:[E_HAT,lane?8.52:10.72],turn:[-29,lane?8.52:10.72]};
+ if(a==='N')return {start:[-34.5,-125],hold:[-34.5,N_HAT],turn:[-34.5,-1.0]};
+ return {start:[-43.5,130],hold:[-43.5,S_HAT],turn:[-43.5,15.0]};
 }
 function armOut(a,lane){
  if(a==='E')return {turn:[-29,lane?5.48:3.28],clear:[-21,lane?5.48:3.28],end:[151,lane?5.48:3.28]};
@@ -466,12 +514,12 @@ function makeRoute(from,lane,to){
  // Subdivide every straight segment too, respecting the map's coordinate transform.
  let prevRaw=null;function line(p){if(!prevRaw){add(p);prevRaw=p;return;}let a=prevRaw,n=Math.max(1,Math.ceil(Math.hypot(p[0]-a[0],p[1]-a[1])/5));for(let j=1;j<=n;j++)add([a[0]+(p[0]-a[0])*j/n,a[1]+(p[1]-a[1])*j/n]);prevRaw=p;}
  line(a.start);
- if(from==='E'){line([37.0,a.start[1]]);gates.push({s:len,zone:'river',axis:'main'});}
+ if(from==='E'){line([E_RIVER,a.start[1]]);gates.push({s:len,zone:'river',axis:'main'});}
  line(a.hold);const gate={s:len,zone:'junction',axis:axis(from)};gates.push(gate);
  line(a.turn);let turnStart=len;
  if(turn){let c=axis(from)==='main'?[b.turn[0],a.turn[1]]:[a.turn[0],b.turn[1]];for(let i=1;i<=18;i++){let t=i/18,u=1-t;add([u*u*a.turn[0]+2*u*t*c[0]+t*t*b.turn[0],u*u*a.turn[1]+2*u*t*c[1]+t*t*b.turn[1]]);}prevRaw=b.turn;}else line(b.turn);
  let turnEnd=len;line(b.clear);let release=len;gate.release=release;
- if(to==='E'){line([20.8,b.end[1]]);gates.push({s:len,zone:'river',axis:'main'});}
+ if(to==='E'){line([W_RIVER,b.end[1]]);gates.push({s:len,zone:'river',axis:'main'});}
  line(b.end);
  function sample(s){
   s=Math.max(0,Math.min(len-.0001,s));let lo=0,hi=ds.length-1;while(lo+1<hi){let mid=(lo+hi)>>1;if(ds[mid]<=s)lo=mid;else hi=mid;}
@@ -551,7 +599,11 @@ function drawMesh(m){if(!m.count)return;gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.u
 function pose(x,y,z,angle=0,tint=[1,1,1]){gl.uniform3f(U.offset,x,y,z);gl.uniform2f(U.rot,Math.cos(angle),Math.sin(angle));gl.uniform3fv(U.tint,tint);}
 function drawTraffic(cx,cz){
  for(let c of traffic){let q=c.pos;if(Math.hypot(q.x-cx,q.z-cz)>190)continue;pose(q.x,0,q.z,q.angle);for(let m of c.model.meshes)drawMesh(m);}
- for(let h of signalHeads){let p=world([h.x,h.z]);let phase=phaseState(h.axis,h.river),active=h.index===(phase==='green'?0:phase==='amber'?1:2);if(!active)continue;let tint=phase==='green'?[.16,.93,.36]:phase==='amber'?[1,.70,.12]:[.98,.13,.08];pose(p[0],h.y,p[1],h.face==='z'?0:Math.PI/2,tint);drawMesh(signalBulb);}
+ for(let h of signalHeads){let p=world([h.x,h.z]);let phase=phaseState(h.axis,h.river);
+  if(h.ped)phase=phaseState(h.axis==='main'?'cross':'main',h.river)==='green'?'green':'red';
+  let active=h.index===(phase==='green'?0:phase==='amber'?1:2);if(!active)continue;
+  let tint=phase==='green'?[.15,.93,.39]:phase==='amber'?[1,.70,.12]:[.98,.13,.08];
+  pose(p[0],h.y,p[1],h.angle,tint);drawMesh(h.ped?pedBulb:signalBulb);}
  pose(0,0,0);
 }
 function mul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[c*4+j]+=a[k*4+j]*b[c*4+k];return r}
