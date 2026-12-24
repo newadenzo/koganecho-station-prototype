@@ -3,10 +3,10 @@
 
 #perfPanel{position:fixed;z-index:10;top:66px;right:12px;width:min(370px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:#10171bee;border:1px solid #ffffff44;border-radius:8px;padding:10px;color:#e8f4f1;font:12px/1.5 ui-monospace,monospace;pointer-events:auto;font-variant-numeric:tabular-nums}#perfPanel[hidden]{display:none}#perfPanel pre{margin:8px 0;white-space:pre-wrap}#perfPanel button{font-size:11px}#perfPanel small{font-size:10px;letter-spacing:0}#perfGraph{width:100%;height:48px}#perfToggle{position:fixed;right:12px;top:66px;z-index:10;font-size:11px}#perfToggle[hidden]{display:none}
 </style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム（昼夜調整）</option><option value="filmicStrong">光学 フィルム（強め固定）</option><option value="filmicClassic">光学 フィルム（従来）</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><select id="fogStyle" aria-label="空気遠近"><option value="height" selected>空気 距離＋高さ</option><option value="legacy">空気 従来</option></select><select id="bloomStyle" aria-label="光の滲み"><option value="auto" selected>ブルーム ON</option><option value="off">ブルーム OFF</option></select><select id="halationStyle" aria-label="暖色の光の滲み"><option value="auto" selected>ハレーション ON</option><option value="off">ハレーション OFF</option></select><select id="nightStyle" aria-label="夜間照明"><option value="local" selected>夜間照明 局所</option><option value="legacy">夜間照明 従来</option></select><select id="shadowStyle" aria-label="投影影"><option value="auto">投影影 自動</option><option value="off">投影影 なし</option></select><select id="aoStyle" aria-label="アンビエントオクルージョン"><option value="auto">AO 自動</option><option value="off">AO なし</option></select><select id="resolutionScale" aria-label="内部描画解像度"><option value="1">描画 100%（原画）</option><option value=".85">描画 85%</option><option value=".75" selected>描画 75%（標準）</option><option value=".60">描画 60%（軽量）</option></select><select id="fpsLimit" aria-label="描画FPS上限"><option value="0" selected>FPS 上限なし</option><option value="60">FPS 上限60</option><option value="30">FPS 上限30（静音）</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・逆方向小路入口</option><option value="15">大岡川側・日ノ出町方面（観察）</option><option value="16">対岸・店舗街の入口</option><option value="17">大岡川側・駅側小路入口</option><option value="18">大岡川側・日ノ出町小路入口</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
-<button id="perfToggle" hidden>性能計測 P</button><aside id="perfPanel"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><strong>PERFORMANCE / v0.33.2</strong><button id="perfHide">隠す P</button></div><canvas id="perfGraph" width="340" height="48"></canvas><pre id="perfText">計測準備中…</pre><label style="display:block;margin-bottom:5px"><input id="chunkCull" type="checkbox" checked> 空間カリング ON</label><label style="display:block;margin-bottom:5px"><input id="fastMode" type="checkbox" checked> 動体・シェーダー最適化 ON</label><label style="display:block;margin-bottom:5px"><input id="passMerge" type="checkbox" checked> 影・AO専用バッチ ON</label><label style="display:block;margin-bottom:5px"><input id="frontSort" type="checkbox" checked> 手前優先描画 ON</label><button id="perfReset">計測リセット</button> <button id="perfSave">結果を保存 JSON</button><br><small>実機計測・直近120フレーム / GPU時間は対応端末でサンプリング</small></aside><script>
+<button id="perfToggle" hidden>性能計測 P</button><aside id="perfPanel"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><strong>PERFORMANCE / v0.33.3</strong><button id="perfHide">隠す P</button></div><canvas id="perfGraph" width="340" height="48"></canvas><pre id="perfText">計測準備中…</pre><label style="display:block;margin-bottom:5px"><input id="chunkCull" type="checkbox" checked> 空間カリング ON</label><label style="display:block;margin-bottom:5px"><input id="fastMode" type="checkbox" checked> 動体・シェーダー最適化 ON</label><label style="display:block;margin-bottom:5px"><input id="passMerge" type="checkbox" checked> 影・AO専用バッチ ON</label><label style="display:block;margin-bottom:5px"><input id="frontSort" type="checkbox" checked> 手前優先描画 ON</label><button id="perfReset">計測リセット</button> <button id="perfSave">結果を保存 JSON</button><br><small>実機計測・直近120フレーム / GPU時間は対応端末でサンプリング</small></aside><script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
-// v0.33.2: close missing front/rear body-cap triangles; preserve v0.33.1 optics.
+// v0.33.3: sculpt period passenger-car noses, bumpers and painted window pillars.
 const perfPanel=document.querySelector('#perfPanel'),perfToggle=document.querySelector('#perfToggle'),perfText=document.querySelector('#perfText'),perfGraph=document.querySelector('#perfGraph').getContext('2d');
 const perfNames=['shadow','aoGeometry','aoSampling','sky','static','traffic','rail','bloom'];
 const perf={enabled:true,frames:[],samples:[],frameId:0,lastPaint:0,lastRAF:null,stage:'',current:null,vertexBytes:0,gpu:null,gpuPending:[],gpuActive:null,gpuLatest:{},gpuEpoch:0,started:performance.now(),total:0};
@@ -22,13 +22,13 @@ function perfPassEnd(){if(!perf.current)return;const p=perf.current.pass[perf.st
 function perfPollGPU(){const e=perf.gpu;if(!e)return;try{if(gl.getParameter(e.GPU_DISJOINT_EXT)){for(const a of perf.gpuPending)e.deleteQueryEXT(a.q);perf.gpuPending=[];perf.gpuLatest={};return;}perf.gpuPending=perf.gpuPending.filter(a=>{if(!e.getQueryObjectEXT(a.q,e.QUERY_RESULT_AVAILABLE_EXT))return true;const ms=e.getQueryObjectEXT(a.q,e.QUERY_RESULT_EXT)/1e6;if(a.epoch===perf.gpuEpoch&&Number.isFinite(ms))perf.gpuLatest[a.name]=ms;e.deleteQueryEXT(a.q);return false;});}catch(err){perf.gpu=null;perf.gpuPending=[];}}
 function perfMean(a){return a.length?a.reduce((s,n)=>s+n,0)/a.length:null;}
 function perfP95(a){return a.length?[...a].sort((x,y)=>x-y)[Math.ceil(a.length*.95)-1]:null;}
-function perfSnapshot(){const f=perf.frames,interval=f.map(x=>x.interval).filter(n=>n!==null&&n>0),mean=perfMean(interval);const passes={};for(const name of perfNames){passes[name]={draws:perfMean(f.map(v=>v.pass[name].draw)),vertices:perfMean(f.map(v=>v.pass[name].vertices)),cpuMs:perfMean(f.map(v=>v.pass[name].cpu)),gpuSampleMs:perf.gpuLatest[name]??null};}return {version:'v0.33.2',frames:f.length,totalFrames:perf.total,elapsedSeconds:(performance.now()-perf.started)/1000,fps:mean?1000/mean:null,frameMs:mean,p95FrameMs:perfP95(interval),cpuMs:perfMean(f.map(x=>x.cpu)),updateMs:perfMean(f.map(x=>x.update)),rainMs:perfMean(f.map(x=>x.rain)),setupMs:perfMean(f.map(x=>x.setup)),draws:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.draw,0))),triangles:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.vertices/3,0))),passes,vertexBufferMiB:perf.vertexBytes/1048576,frontSort:{enabled:frontSortEnabled(),commands:perfMean(f.map(x=>x.sortedCommands||0)),materialBinds:perfMean(f.map(x=>x.sortedBinds||0)),bins:perfMean(f.map(x=>x.sortedBins||0))},passMesh:{enabled:passMergeEnabled(),groups:passGeometry.groups.length,triangles:passGeometry.triangles,bufferMiB:passGeometry.bytes/1048576,uniqueVertices:passGeometry.unique},staticBatches:batches.filter(m=>m.count).length,dynamic:{enabled:fastEnabled(),tested:perfMean(f.map(x=>x.dynamicTested||0)),culled:perfMean(f.map(x=>x.dynamicCulled||0))},spatial:{enabled:cullEnabled(),cellSize:CHUNK_SIZE,regions:chunkStats.cells.size,ranges:chunkStats.ranges,visible:perfMean(f.map(x=>x.visibleRanges||0)),tested:perfMean(f.map(x=>x.testedRanges||0))},canvas:[cv.width,cv.height],renderScale:Number(resolutionScale.value)||1,fpsLimit:Number(fpsLimit.value)||0,aoResolution:[aoState.w,aoState.h],bloomResolution:bloomState.active?[bloomState.w,bloomState.h]:[0,0],shadowResolution:shadowState.size,shadowUpdates:f.reduce((s,x)=>s+(x.shadowUpdated?1:0),0),aoUpdates:f.reduce((s,x)=>s+(x.aoUpdated?1:0),0),gpuSupported:!!perf.gpu,settings:{hour:getHour(),weather:weather.value,activeWeather:weather.value==='auto'?wc:weather.value,render:renderStyle.value,contrastStrength:renderStyle.value.startsWith('filmic')?filmContrast(atmosphere(getHour(),cl).light):null,nightLighting:nightStyle.value,fog:fogStyle.value,bloom:bloomStyle.value,bloomActive:bloomState.active&&bloomState.bloom,halation:halationStyle.value,halationActive:bloomState.active&&bloomState.halation,shadow:shadowStyle.value,ao:aoStyle.value},camera:{x,z,yaw,pitch},device:{userAgent:navigator.userAgent,dpr:devicePixelRatio}};}
+function perfSnapshot(){const f=perf.frames,interval=f.map(x=>x.interval).filter(n=>n!==null&&n>0),mean=perfMean(interval);const passes={};for(const name of perfNames){passes[name]={draws:perfMean(f.map(v=>v.pass[name].draw)),vertices:perfMean(f.map(v=>v.pass[name].vertices)),cpuMs:perfMean(f.map(v=>v.pass[name].cpu)),gpuSampleMs:perf.gpuLatest[name]??null};}return {version:'v0.33.3',frames:f.length,totalFrames:perf.total,elapsedSeconds:(performance.now()-perf.started)/1000,fps:mean?1000/mean:null,frameMs:mean,p95FrameMs:perfP95(interval),cpuMs:perfMean(f.map(x=>x.cpu)),updateMs:perfMean(f.map(x=>x.update)),rainMs:perfMean(f.map(x=>x.rain)),setupMs:perfMean(f.map(x=>x.setup)),draws:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.draw,0))),triangles:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.vertices/3,0))),passes,vertexBufferMiB:perf.vertexBytes/1048576,frontSort:{enabled:frontSortEnabled(),commands:perfMean(f.map(x=>x.sortedCommands||0)),materialBinds:perfMean(f.map(x=>x.sortedBinds||0)),bins:perfMean(f.map(x=>x.sortedBins||0))},passMesh:{enabled:passMergeEnabled(),groups:passGeometry.groups.length,triangles:passGeometry.triangles,bufferMiB:passGeometry.bytes/1048576,uniqueVertices:passGeometry.unique},staticBatches:batches.filter(m=>m.count).length,dynamic:{enabled:fastEnabled(),tested:perfMean(f.map(x=>x.dynamicTested||0)),culled:perfMean(f.map(x=>x.dynamicCulled||0))},spatial:{enabled:cullEnabled(),cellSize:CHUNK_SIZE,regions:chunkStats.cells.size,ranges:chunkStats.ranges,visible:perfMean(f.map(x=>x.visibleRanges||0)),tested:perfMean(f.map(x=>x.testedRanges||0))},canvas:[cv.width,cv.height],renderScale:Number(resolutionScale.value)||1,fpsLimit:Number(fpsLimit.value)||0,aoResolution:[aoState.w,aoState.h],bloomResolution:bloomState.active?[bloomState.w,bloomState.h]:[0,0],shadowResolution:shadowState.size,shadowUpdates:f.reduce((s,x)=>s+(x.shadowUpdated?1:0),0),aoUpdates:f.reduce((s,x)=>s+(x.aoUpdated?1:0),0),gpuSupported:!!perf.gpu,settings:{hour:getHour(),weather:weather.value,activeWeather:weather.value==='auto'?wc:weather.value,render:renderStyle.value,contrastStrength:renderStyle.value.startsWith('filmic')?filmContrast(atmosphere(getHour(),cl).light):null,nightLighting:nightStyle.value,fog:fogStyle.value,bloom:bloomStyle.value,bloomActive:bloomState.active&&bloomState.bloom,halation:halationStyle.value,halationActive:bloomState.active&&bloomState.halation,shadow:shadowStyle.value,ao:aoStyle.value},camera:{x,z,yaw,pitch},device:{userAgent:navigator.userAgent,dpr:devicePixelRatio}};}
 function perfPaint(now){const d=perfSnapshot(),fmt=(v,n=1)=>v===null?'—':v.toFixed(n);perfText.textContent=['FPS '+fmt(d.fps)+'   frame '+fmt(d.frameMs,2)+' ms   P95 '+fmt(d.p95FrameMs,2)+' ms','CPU '+fmt(d.cpuMs,2)+' ms  update '+fmt(d.updateMs,2)+'  rain '+fmt(d.rainMs,2)+'  setup '+fmt(d.setupMs,2),'Draws '+fmt(d.draws,0)+'  Triangles '+fmt(d.triangles,0),'Pass             Draw  CPU ms  GPU ms',...perfNames.map(n=>n.padEnd(15)+fmt(d.passes[n].draws,0).padStart(5)+fmt(d.passes[n].cpuMs,2).padStart(8)+fmt(d.passes[n].gpuSampleMs,2).padStart(8)),'GPU timer: '+(d.gpuSupported?'sampled (latest per pass)':'N/A'),'GL '+d.canvas.join('×')+'  AO '+d.aoResolution.join('×')+'  Shadow '+d.shadowResolution,'Optics '+(d.settings.bloomActive||d.settings.halationActive?d.bloomResolution.join('×'):'OFF')+'  B '+(d.settings.bloomActive?'ON':'OFF')+' H '+(d.settings.halationActive?'ON':'OFF'),'Render '+Math.round(d.renderScale*100)+'%  FPS limit '+(d.fpsLimit||'off')+'  Fog '+d.settings.fog,'Static batches '+d.staticBatches+'   Geometry '+fmt(d.vertexBufferMiB)+' MiB','Pass mesh '+d.passMesh.groups+' groups  +'+fmt(d.passMesh.bufferMiB)+' MiB','Front sort '+(d.frontSort.enabled?'ON':'OFF')+'  batches '+fmt(d.frontSort.materialBinds,0)+'  bins '+fmt(d.frontSort.bins,0),'Chunks '+d.spatial.regions+' / ranges '+d.spatial.ranges+'  visible '+fmt(d.spatial.visible,0)+'/'+fmt(d.spatial.tested,0),'Dynamic culled '+fmt(d.dynamic.culled,0)+'/'+fmt(d.dynamic.tested,0),'Shadow updates '+d.shadowUpdates+'/'+d.frames+'  AO '+d.aoUpdates+'/'+d.frames,'Frames '+d.totalFrames+'  '+d.settings.activeWeather+'  '+d.settings.hour.toFixed(2)+'h'].join('\n');const g=perfGraph,w=g.canvas.width,h=g.canvas.height;g.clearRect(0,0,w,h);g.strokeStyle='#42675c';g.beginPath();g.moveTo(0,h-16.67/60*h);g.lineTo(w,h-16.67/60*h);g.stroke();g.strokeStyle='#a1e3cb';g.beginPath();perf.frames.forEach((f,i)=>{if(f.interval===null)return;const x=i*w/119,y=h-Math.min(60,f.interval)/60*h;i===0?g.moveTo(x,y):g.lineTo(x,y);});g.stroke();}
 function perfFinish(now){if(!perf.current)return;const f=perf.current;f.cpu=performance.now()-f.begin;delete f.begin;perf.frames.push(f);if(perf.frames.length>120)perf.frames.shift();perf.total++;perf.current=null;perfPollGPU();if(now-perf.lastPaint>500){perf.lastPaint=now;perfPaint(now);}}
 document.querySelector('#perfHide').onclick=e=>{perfToggleState(false);e.currentTarget.blur();};
 perfToggle.onclick=e=>{perfToggleState(true);e.currentTarget.blur();};
 document.querySelector('#perfReset').onclick=e=>{perfReset();e.currentTarget.blur();};
-document.querySelector('#perfSave').onclick=e=>{const blob=new Blob([JSON.stringify(perfSnapshot(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='koganecho_v0.33.2_perf_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);e.currentTarget.blur();};
+document.querySelector('#perfSave').onclick=e=>{const blob=new Blob([JSON.stringify(perfSnapshot(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='koganecho_v0.33.3_perf_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);e.currentTarget.blur();};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p'&&!e.repeat)perfToggleState(!perf.enabled);});
 addEventListener('visibilitychange',()=>{perf.lastRAF=null;if(!document.hidden)perfReset();});
 window.koganechoPerformance={snapshot:perfSnapshot,reset:perfReset};
@@ -2864,10 +2864,14 @@ function carPatch(m,pts,col,normals=null){
 function carPanel(m,a,b,c,d,col,n){
  quad(m,a,b,c,d,n,col);
 }
-function carInset(m,frame,pts,col,n,marginX=.055,marginY=.09){
+function carInset(m,frame,pts,col,n,marginX=.055,marginY=.09,paint=null){
  const p=(u,v)=>carMix(carMix(pts[0],pts[1],u),carMix(pts[3],pts[2],u),v);
- carPanel(frame,...pts,[.095,.105,.10],n);
- let inner=[p(marginX,marginY),p(1-marginX,marginY),p(1-marginX,1-marginY),p(marginX,1-marginY)].map(v=>v.map((a,i)=>a+n[i]*.005));
+ if(paint){
+  carPanel(frame,...pts,paint,n);
+  const seal=[p(marginX*.55,marginY*.55),p(1-marginX*.55,marginY*.55),p(1-marginX*.55,1-marginY*.55),p(marginX*.55,1-marginY*.55)].map(v=>v.map((a,i)=>a+n[i]*.006));
+  carPanel(frame,...seal,[.095,.105,.10],n);
+ }else carPanel(frame,...pts,[.095,.105,.10],n);
+ let inner=[p(marginX,marginY),p(1-marginX,marginY),p(1-marginX,1-marginY),p(marginX,1-marginY)].map(v=>v.map((a,i)=>a+n[i]*(paint?.014:.005)));
  carPanel(m,...inner,col,n);
 }
 function carWheel(m,x,z,r,width,far=false){
@@ -2899,11 +2903,15 @@ function carBody(m,trim,L,W,baseY,topY,axles,r,color,shape,far=false){
  for(let ax of axles)for(let k=0,n=far?6:12;k<=n;k++)xs.push(ax+(r+.07)*Math.cos(Math.PI*k/n));
  xs=[...new Set(xs.filter(x=>Math.abs(x)<L/2-.02).map(x=>+x.toFixed(5)))].sort((a,b)=>a-b);
  let bottom=x=>{let h=baseY;for(let ax of axles){let d=Math.abs(x-ax),rad=r+.065;if(d<rad)h=Math.max(h,r+.012+Math.sqrt(rad*rad-d*d));}return Math.min(topY-.08,h)};
+ const passenger=shape==='saloon'||shape==='hatch';
  let section=x=>{
   let end=Math.abs(x)/(L/2), taper=1-.11*Math.pow(end,8);
-  let top=topY-(shape==='saloon'?.07:.035)*Math.pow(end,5);
-  let low=bottom(x),w=W/2*taper,round=Math.min(.11,(top-low)*.30);
-  return [[x,low,w*.90],[x,low+round,w*.99],[x,top-round,w],[x,top,w*.87],[x,top+.025,w*.60],[x,top+.035,0],[x,top+.025,-w*.60],[x,top,-w*.87],[x,top-round,-w],[x,low+round,-w*.99],[x,low,-w*.90]];
+  let top=topY-(passenger?(x>0?(shape==='hatch'?.115:.095):.05):.035)*Math.pow(end,5);
+  let edge=passenger?Math.max(0,Math.min(1,(Math.abs(x)-(L/2-.32))/.285)):0;
+  edge=edge*edge*(3-2*edge);
+  let low=bottom(x)+.085*edge,w=W/2*taper,round=Math.min(.11,(top-low)*.30);
+  let lowerX=x-Math.sign(x)*.155*edge, midX=x-Math.sign(x)*.055*edge;
+  return [[lowerX,low,w*(.90-.08*edge)],[midX,low+round,w*.99],[x,top-round,w],[x,top,w*.87],[x,top+.025,w*.60],[x,top+.035,0],[x,top+.025,-w*.60],[x,top,-w*.87],[x,top-round,-w],[midX,low+round,-w*.99],[lowerX,low,-w*(.90-.08*edge)]];
  };
  let nn=[[0,-.55,.84],[0,-.05,1],[0,.20,1],[0,.75,.64],[0,.97,.19],[0,1,0],[0,.97,-.19],[0,.75,-.64],[0,.20,-1],[0,-.05,-1],[0,-.55,-.84]];
  let rings=xs.map(section);
@@ -2913,6 +2921,17 @@ function carBody(m,trim,L,W,baseY,topY,axles,r,color,shape,far=false){
  }
  for(let s of [-1,1]){
   let ring=rings[s<0?0:rings.length-1], center=[ring[0][0],(baseY+topY)/2,0];
+  if(passenger){
+   // Follow the lower valance setback with horizontal strips, not an upright fan.
+   for(let j=0;j<4;j++){
+    let a=ring[j],b=ring[10-j],c=ring[9-j],d=ring[j+1];
+    let dy=d[1]-a[1],dx=d[0]-a[0],n=carNorm([s*Math.abs(dy),-s*dx,0]);
+    quad(m,a,b,c,d,n,color);
+   }
+   const a=ring[4],b=ring[5],c=ring[6];
+   m.v.push(...a,s,0,0,0,0,...color,...b,s,0,0,.5,1,...color,...c,s,0,0,1,0,...color);
+   continue;
+  }
   // Close the entire end ring, including the underside edge (last -> first).
   // Emit actual triangles: no duplicate center vertex or degenerate second face.
   for(let j=0;j<ring.length;j++){
@@ -2920,10 +2939,11 @@ function carBody(m,trim,L,W,baseY,topY,axles,r,color,shape,far=false){
    m.v.push(...ring[j],s,0,0,0,0,...color,...ring[next],s,0,0,1,0,...color,...center,s,0,0,1,1,...color);
   }
  }
- box(0,baseY-.025,0,L-.28,.10,W*.63,trim,[.12,.13,.12]);
+ box(0,baseY-.025,0,L-(passenger?.68:.28),.10,W*(passenger?.56:.63),trim,[.12,.13,.12]);
+ return [rings[0],rings[rings.length-1]];
 }
 // Bevelled cabin with individually outlined side windows and sloped windscreens.
-function carCabin(m,g,trim,glassCol,lo,hi,belt,roof,W,roofW,divisions,color,doors=true){
+function carCabin(m,g,trim,glassCol,lo,hi,belt,roof,W,roofW,divisions,color,doors=true,paintedFrame=false){
  let w=W/2, rw=roofW/2, cap=.055;
  let corner=(side,top,end)=>[top?hi[end]:lo[end],top?roof-cap:belt,side*(top?rw:w)];
  for(let side of [-1,1]){
@@ -2931,13 +2951,13 @@ function carCabin(m,g,trim,glassCol,lo,hi,belt,roof,W,roofW,divisions,color,door
   let n=carNorm([0,.19,side]);
   for(let j=0;j<divisions;j++){
    let f=j/divisions,t=(j+1)/divisions,pts=[carMix(a,b,f),carMix(a,b,t),carMix(d,c,t),carMix(d,c,f)];
-   carInset(g,trim,pts,glassCol,n,.045,.10);
+   carInset(g,trim,pts,glassCol,n,paintedFrame?.067:.045,paintedFrame?.12:.10,paintedFrame?color:null);
   }
   if(doors)for(let j=1;j<divisions;j++){let p=carMix(a,b,j/divisions);box(p[0],belt-.34,side*(w+.008),.012,.32,.012,trim,[.12,.13,.13]);}
  }
  for(let e of [0,1]){
   let n=carNorm([e?1:-1,.33,0]), pts=[corner(-1,false,e),corner(1,false,e),corner(1,true,e),corner(-1,true,e)];
-  carInset(g,trim,pts,glassCol,n,.055,.08);
+  carInset(g,trim,pts,glassCol,n,paintedFrame?.065:.055,paintedFrame?.115:.08,paintedFrame?color:null);
   if(e===1){let a=carMix(pts[0],pts[1],.16),b=carMix(pts[0],pts[1],.47);a=a.map((v,i)=>v+n[i]*.015);b=b.map((v,i)=>v+n[i]*.015);beam(a,b,.016,trim,[.09,.10,.10]);}
  }
  let r0=hi[0],r1=hi[1],rr=rw-.045;
@@ -2953,6 +2973,7 @@ function vehicleModel(type,color,far=false){
  let ax=style==='bus'?[-L*.29,L*.30]:[-L*.32,L*.32],large=['cargo','box','bus'].includes(style);
  let belt=style==='saloon'?.88:style==='hatch'?.86:style==='van'?1.02:style==='bus'?1.65:.91;
  let black=[.18,.19,.18],silver=[.59,.60,.57], glassCol=[.83,.91,.91];
+ const passenger=style==='saloon'||style==='hatch';let endRings=null;
  if(style==='bus'){
   // Below the continuous window band: a painted skirt, luggage seams and wheel arches.
   carBody(m,t,L,W,.32,belt,ax,r,color,'bus',far);
@@ -2981,12 +3002,12 @@ function vehicleModel(type,color,far=false){
    for(let s of [-1,1])for(let k=1;k<=3;k++)box(a+cl*k/4,.98,s*(W*.48+.006),.018,hc-.06,.015,t,silver);
   }
  }else{
-  carBody(m,t,L,W,.25,belt,ax,r,color,style,far);
+  endRings=carBody(m,t,L,W,.25,belt,ax,r,color,style,far);
   let lo,hi,div=2;
   if(style==='saloon'){lo=[-L*.31,L*.255];hi=[-L*.21,L*.105];}
   else if(style==='hatch'){lo=[-L*.465,L*.28];hi=[-L*.38,L*.12];div=3;}
   else{lo=[-L*.48,L*.44];hi=[-L*.45,L*.29];div=3;}
-  carCabin(m,g,t,glassCol,lo,hi,belt+.014,H,W*.87,W*.76,div,color);
+  carCabin(m,g,t,glassCol,lo,hi,belt+.014,H,W*.87,W*.76,div,color,true,passenger);
   // Slim side rubbing strips, door seams and pull handles.
   for(let s of [-1,1]){
    let z=s*(W*.497+.008);
@@ -3002,10 +3023,43 @@ function vehicleModel(type,color,far=false){
   box(mirrorX,my+.01,z+s*.055,.13,.095,.15,m,color);
  }
  // Bumpers, radiator grille, separate amber indicators, red/clear rear lenses.
- let fy=large?.55:.48,ly=large?.78:.66;
+ let fy=large?.55:passenger?.465:.48,ly=large?.78:.66;
  for(let s of [-1,1]){
-  box(s*(L/2-.07),fy,0,.14,.14,W*.91,t,type==='taxi'?black:[.35,.36,.34]);
-  faceX(s*(L/2+.004),fy+.015,0,W*.83,.025,t,silver,s);
+  if(!passenger){
+   box(s*(L/2-.07),fy,0,.14,.14,W*.91,t,type==='taxi'?black:[.35,.36,.34]);
+   faceX(s*(L/2+.004),fy+.015,0,W*.83,.025,t,silver,s);
+   continue;
+  }
+  // Rounded bumper corners, body-coloured bumper shell and narrow rubber strip.
+  // Central number plate and lights stay in the original longitudinal envelope.
+  const outline=[[-.46,-.135],[-.405,-.030],[-.30,0],[.30,0],[.405,-.030],[.46,-.135]];
+  const bc=type==='taxi'?[.25,.25,.23]:color.map(v=>v*.77);
+  function strip(y0,y1,col,offset=0){
+   for(let j=0;j<outline.length-1;j++){
+    let [z0,d0]=outline[j],[z1,d1]=outline[j+1];
+    let a=[s*(L/2+d0+offset),y0,z0*W],b=[s*(L/2+d1+offset),y0,z1*W];
+    let n=carNorm([s*Math.abs(z1-z0)*W,0,-(d1-d0)]);
+    quad(t,a,b,[b[0],y1,b[2]],[a[0],y1,a[2]],n,col);
+   }
+  }
+  strip(fy,fy+.145,bc);
+  strip(fy+.075,fy+.112,[.18,.19,.18],.003);
+  // Shaped top / bottom returns unite the bumper and body instead of a floating plate.
+  for(let j=0;j<outline.length-1;j++){
+   let [z0,d0]=outline[j],[z1,d1]=outline[j+1];
+   for(let q of [0,1]){
+    let y=fy+q*.145,a=[s*(L/2+d0),y,z0*W],b=[s*(L/2+d1),y,z1*W];
+    quad(t,a,b,[b[0]-s*.12,y,b[2]],[a[0]-s*.12,y,a[2]],[0,q?1:-1,0],bc);
+   }
+  }
+  // Lower air intake lies on the sloped valance, below the bumper, with a thin lip.
+  if(s===1){
+   const ring=endRings[1],p=(u,v)=>carMix(carMix(ring[10],ring[0],u),carMix(ring[9],ring[1],u),v);
+   const pts=(lo,hi,a,b,off)=>[p(lo,a),p(hi,a),p(hi,b),p(lo,b)].map(v=>[v[0]+off,v[1],v[2]]);
+   let n=carNorm([ring[1][1]-ring[0][1],-(ring[1][0]-ring[0][0]),0]);
+   quad(t,...pts(.23,.77,.22,.83,.006),n,[.095,.105,.10]);
+   quad(t,...pts(.25,.75,.45,.54,.008),n,[.22,.23,.22]);
+  }
  }
  faceX(L/2+.005,ly-.025,0,W*.43,.13,t,[.11,.13,.12],1);
  for(let k=0;k<3;k++)faceX(L/2+.009,ly-.012+k*.032,0,W*.41,.010,t,silver,1);
@@ -3018,7 +3072,7 @@ function vehicleModel(type,color,far=false){
   faceX(-L/2-.011,ly+.020,z,W*.18,.042,t,[.78,.22,.10],-1);
   faceX(-L/2-.012,ly-.019,z,W*.10,.029,t,[.78,.76,.67],-1);
  }
- for(let s of [-1,1]){faceX(s*(L/2+.015),fy+.018,0,.32,.14,t,large?[.16,.33,.27]:type==='kei'||type==='keiTruck'?[.83,.72,.29]:[.87,.87,.79],s);
+ for(let s of [-1,1]){faceX(s*(L/2+.015),fy+.018,0,.32,passenger?.112:.14,t,large?[.16,.33,.27]:type==='kei'||type==='keiTruck'?[.83,.72,.29]:[.87,.87,.79],s);
   for(let k=-2;k<=2;k++)faceX(s*(L/2+.017),fy+.054,k*.046,.017,.051,t,[.22,.31,.24],s);}
  if(type==='taxi'){box(-.15,H,0,.36,.16,.22,t,[.83,.79,.56]);box(-.15,H+.16,0,.33,.026,.20,m,[.75,.72,.55]);for(let s of [-1,1])faceZ(-.1,belt-.40,s*(W*.497+.010),.45,.12,t,[.74,.72,.61],s);}
  for(let a of ax)for(let s of [-1,1])carWheel(t,a,s*(W*.50-.085),r,large?.23:.17,far);
