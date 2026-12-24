@@ -11,7 +11,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;
+varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface;
 uniform vec3 photoMean;
 float rnd(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float smoothNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1.,0.)),f.x),mix(rnd(i+vec2(0.,1.)),rnd(i+1.),f.x),f.y);}
@@ -113,9 +113,19 @@ void main(){
 float d=max(dot(normalize(vN),sun),0.);float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.50+(1.-cloud*.55)*d*.40))*under;vec3 color=base*shade+base*max(emissive,0.)*(.18+(1.-daylight)*.95);
  float stationLit=smoothstep(2.60,3.30,vP.x)*(1.-smoothstep(9.90,10.60,vP.x))*smoothstep(18.25,19.05,vP.z)*(1.-smoothstep(31.3,31.85,vP.z))*(1.-smoothstep(4.72,4.92,vP.y));
  color+=base*vec3(.28,.30,.27)*stationLit;
- if(emissive<0.)color=base*1.18;float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=vec3(.035,.044,.055)*(1.-daylight)+base*vec3(.42,.33,.18)*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15){color=mix(color,color*.65+sky*.14,wet*.85);}float dist=length(vP-cam);float fog=max(1.-exp(-dist*(.0055+cloud*.0025)),smoothstep(115.,240.,dist));color=mix(color,sky,fog);gl_FragColor=vec4(color,1.);}`;
+ if(vehicleSurface>0.5&&vehicleSurface<2.5){
+ vec3 N=normalize(vN),V=normalize(cam-vP),R=reflect(-V,N);
+ float fresnel=pow(1.-max(dot(N,V),0.),3.);
+ float skyPart=smoothstep(-.12,.55,R.y);
+ float gloss=pow(max(dot(reflect(-sun,N),V),0.),vehicleSurface>1.5?25.:16.);
+ vec3 env=mix(vec3(.11,.12,.11),sky,skyPart);
+ float strength=vehicleSurface>1.5?.46:.17;
+ color=mix(color,env,strength*(.55+.45*fresnel)*(.38+.62*daylight));
+ color+=sky*gloss*(vehicleSurface>1.5?.24:.13)*daylight*(1.-cloud*.65);
+ }
+ if(emissive<0.)color=base*1.18;float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=vec3(.035,.044,.055)*(1.-daylight)+base*vec3(.42,.33,.18)*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15){color=mix(color,color*.65+sky*.14,wet*.85);}float dist=length(vP-cam);float fog=max(1.-exp(-dist*(.0055+cloud*.0025)),smoothstep(115.,240.,dist));color=mix(color,sky,fog);float alpha=1.;if(vehicleSurface>2.5){float a=length((vUV-.5)*vec2(1.88,1.86));alpha=(1.-smoothstep(.20,.96,a))*.54*(1.-fog);color=vec3(.035,.039,.037);}gl_FragColor=vec4(color,alpha);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
-const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 let seed=921;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}function ri(a,b){return a+rand()*(b-a)}function pick(a){return a[Math.floor(rand()*a.length)]}
 const batches=[],collision=[];const bend=z=>-0.00012*Math.max(0,-z-20)**2;function texture(w,h,draw,emit=0){let c=document.createElement('canvas');c.width=w;c.height=h;let ctx=c.getContext('2d');draw(ctx,w,h);let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);let o={tex:t,v:[],emit};batches.push(o);return o}
 function noise(ctx,w,h,amount=15,count=9000){for(let i=0;i<count;i++){let a=ri(0,amount)/100;ctx.fillStyle=rand()<.53?'rgba(0,0,0,'+a+')':'rgba(255,255,255,'+a+')';ctx.fillRect(ri(0,w),ri(0,h),ri(1,5),ri(1,5))}}
@@ -1096,13 +1106,9 @@ for(let z of [CURB_NEAR-.23,CURB_FAR+.23]){
   for(let i=0;i<7;i++){let t=i/7,u=(i+1)/7;let f=q=>FOOT_Y+.43+.19*Math.sin(q*2*Math.PI);beam([x+2.15*t,f(t),z],[x+2.15*u,f(u),z],.032,plain,[.82,.82,.76]);}
  }
 }
-function car(x,z,alongZ=false){
- let c=rgb(pick(['#d7d5c9','#626970','#736b60','#313b3a','#eee7d4']));let w=alongZ?1.70:4.65,d=alongZ?4.65:1.54;
- box(x,.24,z,w,.75,d,plain,c);box(x-(alongZ?0:.25),.99,z-(alongZ?.25:0),alongZ?1.57:2.65,.65,alongZ?2.65:1.44,glass,[.75,.8,.78]);
- for(let a of [-1.48,1.48])for(let b of [-.77,.77])box(x+(alongZ?b:a),.08,z+(alongZ?a:b),alongZ?.16:.66,.53,alongZ?.66:.16,plain,[.12,.13,.12]);
-}
-// Parked vans away from the active carriageways: a few quiet vehicles on service frontages.
-car(-46.7,47,true);car(-31.3,-34,true);
+// Preserve the two legacy parked-car palette draws; the vehicles themselves
+// are now rendered using the same detailed mesh library as moving traffic.
+rand();rand();
 
 // Phase 3.3: inhabited street furniture, placed in stable slots. A separate random stream
 // keeps all prior building, rail, weather and traffic random sequences intact.
@@ -1256,34 +1262,201 @@ function wheel(m,x,z,r=.31,width=.18){
   for(let q of [-1,1]){let zz=z+q*width/2;quad(m,[x,y,zz],[xa,ya,zz],[xb,yb,zz],[x,y,zz],[0,0,q],[.17,.18,.17]);let rr=r*.5;quad(m,[x,y,zz+q*.008],[x+rr*Math.cos(a),y+rr*Math.sin(a),zz+q*.008],[x+rr*Math.cos(b),y+rr*Math.sin(b),zz+q*.008],[x,y,zz+q*.008],[0,0,q],[.63,.65,.62]);}
  }
 }
-function vehicleModel(type,color){
- let m=dynamicBatch(plain),g=dynamicBatch(glass),l=dynamicBatch(lampMat);
- let L=type==='kei'?3.34:type==='truck'?5.18:type==='van'?4.42:4.52,W=type==='kei'?1.46:type==='truck'?1.95:1.73;
- let H=type==='van'?1.94:type==='truck'?2.13:type==='kei'?1.53:1.43;
- box(0,.30,0,L-.14,.57,W,m,color);box(0,.23,0,L,.19,W*.98,m,[.23,.24,.23]);
- if(type==='truck'){
-  box(.95,.83,0,1.46,1.25,W*.96,m,color);box(.95,1.37,0,1.38,.53,W*.98,g,[.82,.88,.88]);
-  box(-.89,.86,0,3.20,.35,W*.98,m,[.74,.74,.66]);box(-1.0,1.20,0,2.95,.29,W*.97,m,[.77,.77,.70]);
- }else{
-  let x0=type==='van'?.0:-.25, cabin=type==='van'?L*.82:type==='kei'?L*.70:L*.53,roofH=H-.91;
-  box(x0,.87,0,cabin,roofH,W*.86,m,color);
-  for(let side of [-1,1]){faceX(x0+cabin/2+.013,1.0,0,W*.78,roofH-.16,g,[.89,.93,.93],1);faceX(x0-cabin/2-.013,1.0,0,W*.78,roofH-.16,g,[.80,.86,.85],-1);
-   faceZ(x0,1.0,side*(W*.43+.015),cabin*.92,roofH-.16,g,[.85,.91,.91],side);
-   box(x0,1.0,side*(W*.43+.025),.076,roofH-.08,.035,m,[.33,.34,.32]);}
-  box(x0,H-.05,0,cabin,.075,W*.9,m,color);
- }
- for(let a of [-L*.325,L*.325])for(let b of [-W*.46,W*.46])wheel(m,a,b,type==='truck'?.37:.31,type==='truck'?.24:.18);
- for(let b of [-W*.32,W*.32]){box(L/2-.028,.63,b,.07,.16,.27,l,[.93,.91,.81]);box(-L/2+.028,.60,b,.065,.13,.23,m,[.72,.12,.085]);}
- box(L/2+.003,.44,0,.022,.12,.27,m,[.91,.90,.79]);box(-L/2-.003,.43,0,.027,.12,.27,m,[.91,.90,.79]);
- if(type==='taxi'){box(0,H+.02,0,.40,.21,.25,l,[.94,.87,.62]);}
- return {meshes:[m,g,l].filter(q=>q.v.length).map(uploadMesh),length:L,width:W,type};
+// Phase 4.1 — original, period-inspired road vehicles. All geometry is local;
+// longitudinal +X is forward, as required by the unchanged traffic routes.
+const vehicleSpecs={
+ sedan:{L:4.52,W:1.70,H:1.42,r:.30,style:'saloon'},
+ sedan2:{L:4.68,W:1.73,H:1.43,r:.31,style:'saloon'},
+ taxi:{L:4.60,W:1.69,H:1.46,r:.31,style:'saloon'},
+ kei:{L:3.29,W:1.39,H:1.43,r:.25,style:'hatch'},
+ keiTruck:{L:3.29,W:1.39,H:1.75,r:.25,style:'pickup'},
+ van:{L:4.40,W:1.69,H:1.94,r:.30,style:'van'},
+ wagon:{L:4.55,W:1.69,H:1.54,r:.30,style:'hatch'},
+ truck:{L:5.18,W:1.91,H:2.33,r:.34,style:'cargo'},
+ medium:{L:6.15,W:2.04,H:2.85,r:.40,style:'box'},
+ bus:{L:7.05,W:2.18,H:2.88,r:.39,style:'bus'}
+};
+const carNorm=v=>{let d=Math.hypot(...v)||1;return v.map(x=>x/d)};
+const carMix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const carCross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const carSub=(a,b)=>a.map((v,i)=>v-b[i]);
+function carPatch(m,pts,col,normals=null){
+ let n=carNorm(carCross(carSub(pts[1],pts[0]),carSub(pts[3],pts[0])));
+ let uv=[[0,0],[1,0],[1,1],[0,1]];
+ for(let i of [0,1,2,0,2,3])m.v.push(...pts[i],...(normals?normals[i]:n),...uv[i],...col);
 }
+function carPanel(m,a,b,c,d,col,n){
+ quad(m,a,b,c,d,n,col);
+}
+function carInset(m,frame,pts,col,n,marginX=.055,marginY=.09){
+ const p=(u,v)=>carMix(carMix(pts[0],pts[1],u),carMix(pts[3],pts[2],u),v);
+ carPanel(frame,...pts,[.095,.105,.10],n);
+ let inner=[p(marginX,marginY),p(1-marginX,marginY),p(1-marginX,1-marginY),p(marginX,1-marginY)].map(v=>v.map((a,i)=>a+n[i]*.005));
+ carPanel(m,...inner,col,n);
+}
+function carWheel(m,x,z,r,width,far=false){
+ const y=r+.012, tread=[.095,.10,.095],rubber=[.14,.145,.14],hub=[.58,.59,.57];
+ const N=far?12:24, ring=(a,rad,zz)=>[x+rad*Math.cos(a),y+rad*Math.sin(a),zz];
+ const profile=[[-.50,.86],[-.43,.97],[-.30,1],[.30,1],[.43,.97],[.50,.86]];
+ for(let i=0;i<N;i++){
+  let a=i*2*Math.PI/N,b=(i+1)*2*Math.PI/N;
+  for(let j=0;j<profile.length-1;j++){
+   let [u,ra]=profile[j],[v,rb]=profile[j+1];
+   let n=(t,k)=>carNorm([Math.cos(t),Math.sin(t),k]);
+   quadSmooth([ring(a,r*ra,z+u*width),ring(b,r*ra,z+u*width),ring(b,r*rb,z+v*width),ring(a,r*rb,z+v*width)], [n(a,u*1.3),n(b,u*1.3),n(b,v*1.3),n(a,v*1.3)],tread);
+  }
+  for(let s of [-1,1]){
+   const zz=z+s*width*.50, n=[0,0,s], at=(t,rr,k=0)=>ring(t,r*rr,zz+s*k);
+   quad(m,at(a,.86),at(b,.86),at(b,.57),at(a,.57),n,rubber);
+   quad(m,at(a,.57,.004),at(b,.57,.004),at(b,.48,.016),at(a,.48,.016),n,hub);
+   quad(m,at(a,.48,.009),at(b,.48,.009),[x,y,zz+s*.009],[x,y,zz+s*.009],n,[.20,.22,.21]);
+   if(i%4===0)quad(m,at(a,.48,.022),at(b,.48,.022),at(b,.16,.025),at(a,.16,.025),n,hub);
+   quad(m,at(a,.20,.028),at(b,.20,.028),[x,y,zz+s*.028],[x,y,zz+s*.028],n,[.66,.66,.63]);
+  }
+ }
+ function quadSmooth(p,n,c){carPatch(m,p,c,n)}
+}
+// Body shell with arched wheel openings. Curved shoulders use interpolated
+// vertex normals; the wheel gap is real geometry, not a black painted circle.
+function carBody(m,trim,L,W,baseY,topY,axles,r,color,shape,far=false){
+ let xs=[-L/2+.035,-L/2+.13,-L*.36,-L*.19,0,L*.19,L*.36,L/2-.13,L/2-.035];
+ for(let ax of axles)for(let k=0,n=far?6:12;k<=n;k++)xs.push(ax+(r+.07)*Math.cos(Math.PI*k/n));
+ xs=[...new Set(xs.filter(x=>Math.abs(x)<L/2-.02).map(x=>+x.toFixed(5)))].sort((a,b)=>a-b);
+ let bottom=x=>{let h=baseY;for(let ax of axles){let d=Math.abs(x-ax),rad=r+.065;if(d<rad)h=Math.max(h,r+.012+Math.sqrt(rad*rad-d*d));}return Math.min(topY-.08,h)};
+ let section=x=>{
+  let end=Math.abs(x)/(L/2), taper=1-.11*Math.pow(end,8);
+  let top=topY-(shape==='saloon'?.07:.035)*Math.pow(end,5);
+  let low=bottom(x),w=W/2*taper,round=Math.min(.11,(top-low)*.30);
+  return [[x,low,w*.90],[x,low+round,w*.99],[x,top-round,w],[x,top,w*.87],[x,top+.025,w*.60],[x,top+.035,0],[x,top+.025,-w*.60],[x,top,-w*.87],[x,top-round,-w],[x,low+round,-w*.99],[x,low,-w*.90]];
+ };
+ let nn=[[0,-.55,.84],[0,-.05,1],[0,.20,1],[0,.75,.64],[0,.97,.19],[0,1,0],[0,.97,-.19],[0,.75,-.64],[0,.20,-1],[0,-.05,-1],[0,-.55,-.84]];
+ let rings=xs.map(section);
+ for(let i=0;i<rings.length-1;i++)for(let j=0;j<10;j++){
+  let a=rings[i],b=rings[i+1], norm=(k,x)=>carNorm([Math.sign(x)*.65*Math.pow(Math.abs(x)/(L/2),9),nn[k][1],nn[k][2]]);
+  carPatch(m,[a[j],b[j],b[j+1],a[j+1]],color,[norm(j,xs[i]),norm(j,xs[i+1]),norm(j+1,xs[i+1]),norm(j+1,xs[i])]);
+ }
+ for(let s of [-1,1]){
+  let ring=rings[s<0?0:rings.length-1], center=[ring[0][0],(baseY+topY)/2,0];
+  for(let j=0;j<ring.length-1;j++)quad(m,ring[j],ring[j+1],center,center,[s,0,0],color);
+ }
+ box(0,baseY-.025,0,L-.28,.10,W*.63,trim,[.12,.13,.12]);
+}
+// Bevelled cabin with individually outlined side windows and sloped windscreens.
+function carCabin(m,g,trim,glassCol,lo,hi,belt,roof,W,roofW,divisions,color,doors=true){
+ let w=W/2, rw=roofW/2, cap=.055;
+ let corner=(side,top,end)=>[top?hi[end]:lo[end],top?roof-cap:belt,side*(top?rw:w)];
+ for(let side of [-1,1]){
+  let a=corner(side,false,0),b=corner(side,false,1),c=corner(side,true,1),d=corner(side,true,0);
+  let n=carNorm([0,.19,side]);
+  for(let j=0;j<divisions;j++){
+   let f=j/divisions,t=(j+1)/divisions,pts=[carMix(a,b,f),carMix(a,b,t),carMix(d,c,t),carMix(d,c,f)];
+   carInset(g,trim,pts,glassCol,n,.045,.10);
+  }
+  if(doors)for(let j=1;j<divisions;j++){let p=carMix(a,b,j/divisions);box(p[0],belt-.34,side*(w+.008),.012,.32,.012,trim,[.12,.13,.13]);}
+ }
+ for(let e of [0,1]){
+  let n=carNorm([e?1:-1,.33,0]), pts=[corner(-1,false,e),corner(1,false,e),corner(1,true,e),corner(-1,true,e)];
+  carInset(g,trim,pts,glassCol,n,.055,.08);
+  if(e===1){let a=carMix(pts[0],pts[1],.16),b=carMix(pts[0],pts[1],.47);a=a.map((v,i)=>v+n[i]*.015);b=b.map((v,i)=>v+n[i]*.015);beam(a,b,.016,trim,[.09,.10,.10]);}
+ }
+ let r0=hi[0],r1=hi[1],rr=rw-.045;
+ for(let s of [-1,1]){
+  carPatch(m,[[r0,roof-cap,s*rw],[r1,roof-cap,s*rw],[r1-.045,roof,s*rr],[r0+.045,roof,s*rr]],color,[[0,.35,s*.94],[0,.35,s*.94],[0,.92,s*.39],[0,.92,s*.39]]);
+ }
+ quad(m,[r0+.045,roof,-rr],[r1-.045,roof,-rr],[r1-.045,roof,rr],[r0+.045,roof,rr],[0,1,0],color);
+ for(let e of [0,1])quad(m,[hi[e],roof-cap,-rw],[hi[e],roof-cap,rw],[hi[e]+(e?-.045:.045),roof,rr],[hi[e]+(e?-.045:.045),roof,-rr],[e?.65:-.65,.75,0],color);
+}
+function vehicleModel(type,color,far=false){
+ let {L,W,H,r,style}=vehicleSpecs[type],m=dynamicBatch(plain),g=dynamicBatch(vehicleGlass),t=dynamicBatch(plain),l=dynamicBatch(plain);
+ m.surface=1;g.surface=2;l.emit=0;
+ let ax=style==='bus'?[-L*.29,L*.30]:[-L*.32,L*.32],large=['cargo','box','bus'].includes(style);
+ let belt=style==='saloon'?.88:style==='hatch'?.86:style==='van'?1.02:style==='bus'?1.65:.91;
+ let black=[.18,.19,.18],silver=[.59,.60,.57], glassCol=[.83,.91,.91];
+ if(style==='bus'){
+  // Below the continuous window band: a painted skirt, luggage seams and wheel arches.
+  carBody(m,t,L,W,.32,belt,ax,r,color,'bus',far);
+  carCabin(m,g,t,glassCol,[-L*.483,L*.483],[-L*.47,L*.46],belt,H,W*.95,W*.91,6,color,false);
+  for(let s of [-1,1]){
+   box(0,belt-.33,s*(W*.50+.003),L*.92,.15,.012,t,[.39,.52,.44]);
+   for(let f of [-.20,.19])box(L*f,.72,s*(W*.50+.005),.014,.51,.014,t,black);
+   faceZ(L*.34,.8,s*(W*.50+.011),.70,.69,t,[.23,.26,.23],s);
+  }
+  faceX(L*.493,belt-.23,0,W*.66,.18,t,[.16,.24,.22],1);
+ }else if(['pickup','cargo','box'].includes(style)){
+  carBody(m,t,L,W,.29,.80,ax,r,color,'truck',far);
+  let cabL=L*(style==='pickup'?.41:.31),front=L*.485,back=front-cabL;
+  box((front+back)/2,.78,0,cabL-.03,.36,W*.91,m,color);
+  carCabin(m,g,t,glassCol,[back,front],[back+.03,front-.16],1.14,H-(style==='box'?.58:0),W*.92,W*.85,1,color,false);
+  let a=-L*.47,b=back-.06,cl=b-a,cx=(a+b)/2;
+  box(cx,.82,0,cl,.13,W*.96,t,[.52,.53,.49]);
+  if(style==='box'){
+   box(cx,.95,0,cl,H-.95,W*.99,m,[.77,.77,.72]);
+   for(let s of [-1,1]){for(let k=1;k<8;k++)box(a+cl*k/8,1.0,s*(W*.497+.007),.018,H-1.05,.015,t,[.58,.59,.56]);}
+   faceX(a-.009,1.02,0,W*.89,H-1.13,t,[.68,.69,.65],-1);box(a-.020,1.04,0,.02,H-1.14,.022,t,black);
+  }else{
+   let hc=style==='pickup'?.29:.48;
+   for(let s of [-1,1])box(cx,.95,s*W*.445,cl,hc,.07,m,[.68,.69,.63]);
+   box(a,.95,0,.07,hc,W*.95,m,[.68,.69,.63]);box(b,.95,0,.07,hc,W*.95,m,[.68,.69,.63]);
+   for(let s of [-1,1])for(let k=1;k<=3;k++)box(a+cl*k/4,.98,s*(W*.48+.006),.018,hc-.06,.015,t,silver);
+  }
+ }else{
+  carBody(m,t,L,W,.25,belt,ax,r,color,style,far);
+  let lo,hi,div=2;
+  if(style==='saloon'){lo=[-L*.31,L*.255];hi=[-L*.21,L*.105];}
+  else if(style==='hatch'){lo=[-L*.465,L*.28];hi=[-L*.38,L*.12];div=3;}
+  else{lo=[-L*.48,L*.44];hi=[-L*.45,L*.29];div=3;}
+  carCabin(m,g,t,glassCol,lo,hi,belt+.014,H,W*.87,W*.76,div,color);
+  // Slim side rubbing strips, door seams and pull handles.
+  for(let s of [-1,1]){
+   let z=s*(W*.497+.008);
+   box(0,belt-.20,z,L*.66,.040,.018,t,[.23,.24,.22]);
+   for(let k of [-.20,.06]){let x=L*k;box(x,belt-.10,z,.15,.026,.023,t,[.25,.26,.24]);}
+   box(L*.015,.48,z,.012,belt-.52,.012,t,[.15,.16,.15]);
+  }
+ }
+ let mirrorX=style==='saloon'?L*.18:style==='hatch'?L*.24:L*.39;
+ for(let s of [-1,1]){
+  let z=s*(W*.50+.06),my=style==='bus'?1.73:style==='pickup'||large?1.30:belt+.12;
+  beam([mirrorX,my,z-s*.09],[mirrorX,my+.05,z+s*.04],.032,t,black);
+  box(mirrorX,my+.01,z+s*.055,.13,.095,.15,m,color);
+ }
+ // Bumpers, radiator grille, separate amber indicators, red/clear rear lenses.
+ let fy=large?.55:.48,ly=large?.78:.66;
+ for(let s of [-1,1]){
+  box(s*(L/2-.07),fy,0,.14,.14,W*.91,t,type==='taxi'?black:[.35,.36,.34]);
+  faceX(s*(L/2+.004),fy+.015,0,W*.83,.025,t,silver,s);
+ }
+ faceX(L/2+.005,ly-.025,0,W*.43,.13,t,[.11,.13,.12],1);
+ for(let k=0;k<3;k++)faceX(L/2+.009,ly-.012+k*.032,0,W*.41,.010,t,silver,1);
+ for(let s of [-1,1]){
+  let z=s*W*.305;
+  faceX(L/2+.006,ly-.025,z,W*.225,.145,t,[.24,.25,.23],1);
+  faceX(L/2+.009,ly-.008,z,W*.18,.108,l,[.84,.83,.72],1);
+  faceX(L/2+.012,ly-.008,s*W*.405,.071,.108,t,[.86,.43,.09],1);
+  faceX(-L/2-.008,ly-.028,z,W*.23,.145,t,[.48,.09,.065],-1);
+  faceX(-L/2-.011,ly+.020,z,W*.18,.042,t,[.78,.22,.10],-1);
+  faceX(-L/2-.012,ly-.019,z,W*.10,.029,t,[.78,.76,.67],-1);
+ }
+ for(let s of [-1,1]){faceX(s*(L/2+.015),fy+.018,0,.32,.14,t,large?[.16,.33,.27]:type==='kei'||type==='keiTruck'?[.83,.72,.29]:[.87,.87,.79],s);
+  for(let k=-2;k<=2;k++)faceX(s*(L/2+.017),fy+.054,k*.046,.017,.051,t,[.22,.31,.24],s);}
+ if(type==='taxi'){box(-.15,H,0,.36,.16,.22,t,[.83,.79,.56]);box(-.15,H+.16,0,.33,.026,.20,m,[.75,.72,.55]);for(let s of [-1,1])faceZ(-.1,belt-.40,s*(W*.497+.010),.45,.12,t,[.74,.72,.61],s);}
+ for(let a of ax)for(let s of [-1,1])carWheel(t,a,s*(W*.50-.085),r,large?.23:.17,far);
+ return {meshes:[m,g,t,l].filter(q=>q.v.length).map(uploadMesh),lamps:l,length:L,width:W,type,color};
+}
+// The same shared fleet is reused for every instance. Cars remain the majority;
+// small delivery vehicles and a short city bus occur less frequently.
+const vehicleGlass=dynamicBatch(glass);
 const fleet=[
- vehicleModel('sedan',[.73,.73,.69]),vehicleModel('sedan',[.24,.29,.30]),vehicleModel('sedan',[.70,.67,.57]),
- vehicleModel('taxi',[.16,.20,.19]),vehicleModel('taxi',[.69,.52,.29]),vehicleModel('van',[.85,.83,.77]),
- vehicleModel('van',[.43,.46,.43]),vehicleModel('truck',[.84,.83,.77]),vehicleModel('kei',[.77,.73,.64]),
- vehicleModel('kei',[.55,.61,.58])
+ vehicleModel('sedan',[.72,.72,.69]),vehicleModel('sedan',[.23,.28,.29]),vehicleModel('sedan2',[.68,.66,.57]),
+ vehicleModel('sedan2',[.29,.32,.37]),vehicleModel('taxi',[.16,.20,.19]),vehicleModel('taxi',[.65,.50,.26]),
+ vehicleModel('kei',[.79,.76,.68]),vehicleModel('kei',[.41,.52,.50]),vehicleModel('keiTruck',[.79,.79,.73]),
+ vehicleModel('van',[.82,.80,.74]),vehicleModel('van',[.35,.43,.39]),vehicleModel('wagon',[.48,.47,.43]),
+ vehicleModel('truck',[.77,.79,.75]),vehicleModel('medium',[.76,.78,.73]),vehicleModel('bus',[.77,.76,.65])
 ];
+for(const model of fleet)model.far=vehicleModel(model.type,model.color,true);
+for(const model of fleet){let sm=dynamicBatch(plain);sm.surface=3;let a=model.length*.53,b=model.width*.57;quad(sm,[-a,.026,b],[a,.026,b],[a,.026,-b],[-a,.026,-b],[0,1,0]);model.shadow=uploadMesh(sm);}
+const parkedVehicles=[{...{x:-46.7,z:47},model:fleet[9]},{...{x:-31.3,z:-34},model:fleet[8]}];
+
 const signalBulb=dynamicBatch(plain);signalBulb.emit=.48;
 for(let i=0;i<18;i++){let a=i*Math.PI/9,b=(i+1)*Math.PI/9;quad(signalBulb,[0,.12,.017],[.111*Math.cos(a),.12+.111*Math.sin(a),.017],[.111*Math.cos(b),.12+.111*Math.sin(b),.017],[0,.12,.017],[0,0,1],[1,1,1]);}
 uploadMesh(signalBulb);
@@ -1390,10 +1563,22 @@ function trafficUpdate(dt,hour){
  }
  traffic=traffic.filter(c=>!c.done);
 }
-function drawMesh(m){if(!m.count)return;gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1f(U.emissive,m.emit);gl.uniform1f(U.dirt,m.dirt||0);gl.uniform1f(U.photo,m.photo||0);gl.uniform1f(U.irregular,m.irregular||0);gl.uniform1f(U.facade,m.facade||0);gl.uniform1f(U.viaduct,m.viaduct||0);gl.uniform3fv(U.photoMean,m.photoMean||[.5,.5,.5]);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);for(let i=0;i<4;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,3,2,3][i],gl.FLOAT,false,44,[0,12,24,32][i])}gl.drawArrays(gl.TRIANGLES,0,m.count)}
+function drawMesh(m){if(!m.count)return;gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1f(U.emissive,m.emit);gl.uniform1f(U.dirt,m.dirt||0);gl.uniform1f(U.photo,m.photo||0);gl.uniform1f(U.irregular,m.irregular||0);gl.uniform1f(U.facade,m.facade||0);gl.uniform1f(U.viaduct,m.viaduct||0);gl.uniform1f(U.vehicleSurface,m.surface||0);gl.uniform3fv(U.photoMean,m.photoMean||[.5,.5,.5]);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);for(let i=0;i<4;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,3,2,3][i],gl.FLOAT,false,44,[0,12,24,32][i])}gl.drawArrays(gl.TRIANGLES,0,m.count)}
 function pose(x,y,z,angle=0,tint=[1,1,1]){gl.uniform3f(U.offset,x,y,z);gl.uniform2f(U.rot,Math.cos(angle),Math.sin(angle));gl.uniform3fv(U.tint,tint);}
-function drawTraffic(cx,cz){
- for(let c of traffic){let q=c.pos;if(Math.hypot(q.x-cx,q.z-cz)>190)continue;pose(q.x,0,q.z,q.angle);for(let m of c.model.meshes)drawMesh(m);}
+function drawTraffic(cx,cz,hour){
+ const night=hour>=18.5||hour<6.0;
+ const visible=traffic.map(c=>({model:c.model,p:c.pos,parked:false}));
+ for(const c of parkedVehicles){let p=world([c.x,c.z]);visible.push({model:c.model,p:{x:p[0],z:p[1],angle:Math.PI/2},parked:true});}
+ // Contact shadows are blended before the opaque models; depth writes stay disabled.
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+ for(const {model,p} of visible){if(Math.hypot(p.x-cx,p.z-cz)>90)continue;pose(p.x,0,p.z,p.angle);drawMesh(model.shadow);}
+ gl.depthMask(true);gl.disable(gl.BLEND);
+ for(const {model,p,parked} of visible){
+  let dist=Math.hypot(p.x-cx,p.z-cz);if(dist>190)continue;
+  let mesh=dist>52?model.far:model;pose(p.x,0,p.z,p.angle);
+  mesh.lamps.emit=night&&!parked?.64:0;
+  for(let m of mesh.meshes)drawMesh(m);
+ }
  for(let h of signalHeads){let p=world([h.x,h.z]);let phase=phaseState(h.axis,h.river);
   if(h.ped)phase=phaseState(h.axis==='main'?'cross':'main',h.river)==='green'?'green':'red';
   let active=h.index===(phase==='green'?0:phase==='amber'?1:2);if(!active)continue;
@@ -1573,6 +1758,6 @@ let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=documen
 let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=inspectionOnly?0:(keys.has('w')?1:0)-(keys.has('s')?1:0),s=inspectionOnly?0:(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk||cornerApron(ox,zz)?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
 let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);let sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
 gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
-pose(0,0,0);for(let m of batches)drawMesh(m);drawTraffic(x,z);drawRail(x,z,hour);
+pose(0,0,0);for(let m of batches)drawMesh(m);drawTraffic(x,z,hour);drawRail(x,z,hour);
 ctx.clearRect(0,0,rc.width,rc.height);if(wet>.05&&!(x>1.8&&x<11.5)){ctx.strokeStyle='rgba(205,220,235,'+(.26*wet)+')';ctx.lineWidth=.65;ctx.beginPath();for(let d of drops){d[1]=(d[1]+dt*d[2]*.85)%1;d[0]=(d[0]+dt*.07)%1;let xx=d[0]*rc.width,yy=d[1]*rc.height;ctx.moveTo(xx,yy);ctx.lineTo(xx-3,yy+12*d[2])}ctx.stroke()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></html>
