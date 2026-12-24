@@ -43,9 +43,34 @@ for(let a=-EXTENT;a<EXTENT;a+=5){
   ground(6.6,a+2.5,9.5,5.04,asphalt,[.65,.67,.66],.018);
  }
 }
-for(let z of [-.78,13.7])ground(-1,z,100,1.45,sidewalk,[.95,.94,.9],.06);
-ground(-1,6,100,.12,plain,[.79,.79,.7],.04);
-for(let x=-50;x<50;x+=4)ground(x,3.9,2,.085,plain,[.76,.75,.69],.04);
+// arterial cross section: building frontage / raised paved footway / curb / carriageway / curb / footway.
+const CURB_NEAR=2.04,CURB_FAR=11.96,FOOT_Y=.13;
+const crossGaps=[[-38,-29],[27,35]],alleyMouth=[-3.25,1.72];
+function inGap(x){return crossGaps.some(([a,b])=>x>=a&&x<=b)||x>=alleyMouth[0]&&x<=alleyMouth[1]}
+for(let x=-50;x<50;x+=2){
+ for(let [a,b] of [[-.44,CURB_NEAR],[CURB_FAR,14.44]]){
+  // masonry curb height; textured pavement forms the visible walking surface
+  box(x+1,0,(a+b)/2,2.005,FOOT_Y,b-a,concrete,[.78,.76,.7],2,1);
+  ground(x+1,(a+b)/2,2.005,b-a,sidewalk,[.94,.93,.89],FOOT_Y+.002);
+ }
+}
+// Individual curb blocks. Leave dropped entries at crosswalks and both alley mouths.
+for(let x=-50;x<50;x+=.5){
+ let lowered=inGap(x+.25);
+ for(let z of [CURB_NEAR,CURB_FAR]){
+  box(x+.25,0,z,.498,lowered?.035:.145,.13,concrete,[.88,.86,.81],1,1);
+ }
+}
+// Standard lane markings, NOT a fenced median. Four marked lanes across ~12m of carriageway.
+for(let x=-50;x<50;x+=3){
+ if(crossGaps.some(([a,b])=>x+3>=a&&x<=b))continue;
+ ground(x+1.5,7,3.01,.10,plain,[.84,.84,.79],.037);
+ for(let z of [4.52,9.48])ground(x+1.1,z,1.7,.075,plain,[.80,.81,.76],.037);
+}
+// Crosswalks terminate at the curbs rather than continuing into sidewalks.
+for(let [a,b] of crossGaps)for(let x=a+.45;x<b-.25;x+=.8)
+ ground(x,7,.36,CURB_FAR-CURB_NEAR-.12,plain,[.85,.84,.79],.045);
+
 for(let z=-EXTENT;z<0;z+=1.9){ground(-2.12,z,.10,1.87,plain,[.82,.82,.75],.04);ground(1.26,z,.10,1.87,plain,[.82,.82,.75],.04)}
 for(let z=15.6;z<EXTENT;z+=1.9){ground(-2.12,z,.10,1.87,plain,[.82,.82,.75],.04);ground(1.26,z,.10,1.87,plain,[.82,.82,.75],.04)}
 function pier(x,z){box(x,0,z,.86,5.9,.86,concrete,[.98,.96,.91],1,3,true);
@@ -100,21 +125,21 @@ for(let z=16;z<26.5;z+=1.9)faceX(SLOT_X+4.817,5.94,z,1.05,1.3,win,[.9,.88,.81],1
 
 // storefront generation
 function shop(z,index,left,span,corner=false){let s=left?1:-1,x=left?-2.98:2.94,w=span,h=left?(corner?7.3:ri(4.9,6.8)):3.12;let deep=left?6.8:3.8;let center=x-s*deep/2;let tint=rgb(pick(['#c9bba5','#b3ab9e','#b6aa98','#d5c8ae','#b3b3ab','#c5bfb2']));box(center,0,z,deep,h,w-.08,rand()<.35?tile:stucco,tint,2,2,true);
-if(corner){
+if(corner&&left){
+ // Blank arterial-facing return wall. Upper windows are architectural, not storefronts.
  let zz=z+w/2-.04+.022;
- for(let xx=x-deep+.7;xx<x-.5;xx+=1.17){
-  faceZ(xx,.16,zz,.95,2.28,glass,[.81,.84,.80],1);
+ for(let xx=x-deep+.8;xx<x-.5;xx+=1.5){
   faceZ(xx,3.48,zz,.84,1.1,win,[.86,.84,.76],1);
   faceZ(xx,5.59,zz,.84,1.1,win,[.86,.84,.76],1);
  }
- box(x-deep/2,2.5,zz+.08,deep-.12,.19,.26,concrete,[.86,.82,.74]);
- faceZ(x-deep/2,2.73,zz+.013,deep-.6,.44,shopTex[index%shopTex.length],[.85,.82,.75],1);
+ box(x-deep+.18,.05,zz+.035,.09,h-.25,.10,plain,[.57,.55,.51]);
 }
+
 let front=x+s*.022;faceX(front,.12,z,w*.77,2.12,glass,[.85,.88,.83],s);if(index%5===3)faceX(front+s*.015,.15,z,w*.72,2.12,shutter,[.88,.89,.83],s);
 for(let off of [-w*.38,0,w*.38])box(front+s*.035,.1,z+off,.10,2.23,.075,plain,[.38,.34,.29]);box(front+s*.035,1.28,z,.1,.055,w*.79,plain,[.48,.43,.35]);
-let awc=rgb(palette[index%palette.length]),out=left?ri(.35,.60):ri(.25,.43);let y=2.59;let z1=z-w*.48,z2=z+w*.48;
-quad(plain,[front,y+.42,z1],[front,y+.42,z2],[front+s*out,y,z2],[front+s*out,y,z1],[0,1,0],awc);
-faceX(front+s*out,y-.28,z,w*.96,.28,shopTex[index%shopTex.length],[1,1,1],s);
+let awc=rgb(palette[index%palette.length]),out=left?ri(.35,.60):ri(.25,.43);let y=2.59;let z1=z-w*.39,z2=z+w*.39;
+if(!corner){quad(plain,[front,y+.42,z1],[front,y+.42,z2],[front+s*out,y,z2],[front+s*out,y,z1],[0,1,0],awc);
+faceX(front+s*out,y-.28,z,w*.78,.28,shopTex[index%shopTex.length],[1,1,1],s);}
 let sg=shopTex[index%shopTex.length];faceX(front+s*.05,2.25,z,w*.74,.29,sg,[1,1,1],s);
 if(left){for(let zOff of [-w*.24,w*.24]){faceX(front+s*.025,3.4,z+zOff,.85,.88,win,[.91,.88,.8],s);if(h>5.8)faceX(front+s*.025,5.15,z+zOff,.85,.88,win,[.91,.88,.8],s)}}
 let ay=left?3.0:1.0;box(front+s*.17,ay,z+.8,.33,.50,.72,plain,[.83,.83,.76]);faceX(front+s*.35,ay,z+.8,.69,.49,ac,[1,1,1],s);
@@ -125,7 +150,7 @@ return w}
 for(let i=0;i<96;i++)shop(NEG_START-1.5-i*3,i,true,3,i===0);
 for(let i=0;i<58;i++){
  const z=NEG_START-(i+.5)*BAY;
- shop(z,i+3,false,BAY-.94);
+ shop(z,i+3,false,BAY-.94,i===0);
 }
 for(let i=0;i<87;i++)shop(28.5+i*3,i+6,true,3);
 for(let i=3;i<58;i++)shop(POS_START+(i+.5)*BAY,i+10,false,BAY-.94);
@@ -140,10 +165,20 @@ building(-15.7,-7.4,11,13,15,1);building(-26.5,-7.4,9,13,12,1);building(-37,-9,1
 for(let zz=-5;zz>-EXTENT+15;zz-=15){let x=-2.63;box(x,0,zz,.28,8.4,.28,concrete,[.85,.86,.83],1,4);beam([x-.65,7.75,zz],[x+.65,7.75,zz],.09,metal,[.6,.6,.56]);for(let j=0;j<4;j++)beam([x-.4+j*.28,7.8,zz],[x-.4+j*.28,7.8,zz-15],.022,plain,[.23,.23,.22]);}
 for(let zz=31;zz<EXTENT-15;zz+=15){let x=-2.63;box(x,0,zz,.25,8.4,.25,concrete,[.85,.86,.83],1,4);for(let j=0;j<4;j++)beam([x-.4+j*.28,7.8,zz],[x-.4+j*.28,7.8,zz+15],.022,plain,[.23,.23,.22]);}
 for(let x of [-26,-15,22,34]){box(x,0,-1.4,.22,8.4,.22,concrete,[.85,.86,.83],1,4);beam([x,7.4,-1.4],[x+3.4,7.4,-1.4],.07,metal,[.6,.6,.56]);}
-for(let x=-40;x<43;x+=2.15){if(x>1&&x<12)continue;for(let z of [6.9]){box(x,0,z,.08,1.02,.08,plain,[.81,.81,.74]);beam([x,.94,z],[x+2.15,.94,z],.052,plain,[.85,.84,.77]);beam([x,.3,z],[x+1.075,.77,z],.04,plain,[.82,.81,.75]);beam([x+1.075,.77,z],[x+2.15,.3,z],.04,plain,[.82,.81,.75]);}}
-for(let x=-37;x<-30;x+=.8)ground(x,7,.36,11.8,plain,[.8,.79,.72],.045);
+// Low pedestrian protection runs along the OUTER pavement edges only.
+// Leave gaps at the alley mouths and crossing approaches.
+for(let z of [CURB_NEAR-.22,CURB_FAR+.22]){
+ for(let x=-43;x<43;x+=2.15){
+  if([x,x+1.075,x+2.15].some(t=>inGap(t)||t>=1.7&&t<=11.6))continue;
+  for(let xx of [x,x+2.15])box(xx,FOOT_Y,z,.065,.84,.065,plain,[.82,.82,.76]);
+  beam([x,FOOT_Y+.79,z],[x+2.15,FOOT_Y+.79,z],.045,plain,[.85,.84,.77]);
+  beam([x,FOOT_Y+.20,z],[x+1.075,FOOT_Y+.61,z],.034,plain,[.82,.81,.75]);
+  beam([x+1.075,FOOT_Y+.61,z],[x+2.15,FOOT_Y+.20,z],.034,plain,[.82,.81,.75]);
+ }
+}
+
 for(let x of [-30,30]){box(x,0,-1.1,.12,4.6,.12,metal,[.67,.67,.62]);box(x,4.2,-1.1,1.1,.35,.2,plain,[.18,.20,.18]);for(let i=0;i<3;i++)box(x-.33+i*.33,4.26,-.98,.19,.19,.04,plain,i===0?[.12,.55,.3]:[.17,.2,.16]);}
-for(let i=0;i<6;i++){let x=[-26,-9,17,-19,5,28][i],z=i<3?3.2:10.2,c=rgb(pick(['#d7d5c9','#626970','#736b60','#313b3a']));box(x,.24,z,4.65,.75,1.54,plain,c);box(x-.25,.99,z,2.65,.65,1.44,glass,[.75,.8,.78]);for(let xx of [x-1.48,x+1.48])for(let zz of [z-.77,z+.77])box(xx,.08,zz,.66,.53,.16,plain,[.12,.13,.12]);}
+for(let i=0;i<6;i++){let x=[-24,-11,19,-19,5,39][i],z=i<3?3.28:10.72,c=rgb(pick(['#d7d5c9','#626970','#736b60','#313b3a']));box(x,.24,z,4.65,.75,1.54,plain,c);box(x-.25,.99,z,2.65,.65,1.44,glass,[.75,.8,.78]);for(let xx of [x-1.48,x+1.48])for(let zz of [z-.77,z+.77])box(xx,.08,zz,.66,.53,.16,plain,[.12,.13,.12]);}
 // avenue metric correction: 14m original cross-section becomes 17.2m; all related geometry shares one transform.
 const ROAD_END=14,ROAD_SCALE=1.23;function mapZ(z){return z<=0?z:z<ROAD_END?z*ROAD_SCALE:z+ROAD_END*(ROAD_SCALE-1)}function unmapZ(z){return z<=0?z:z<ROAD_END*ROAD_SCALE?z/ROAD_SCALE:z-ROAD_END*(ROAD_SCALE-1)}
 // upload buffers
@@ -151,13 +186,13 @@ for(let m of batches){for(let i=0;i<m.v.length;i+=11){m.v[i]+=bend(m.v[i+2]);m.v
 function mul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[c*4+j]+=a[k*4+j]*b[c*4+k];return r}
 function perspective(f,aspect,near,far){let t=1/Math.tan(f/2);return [t/aspect,0,0,0,0,t,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
 function view(x,y,z,yaw,pitch){let F=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];let R=[Math.cos(yaw),0,Math.sin(yaw)], V=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),Math.cos(yaw)*Math.sin(pitch)];let dot=(v)=>v[0]*x+v[1]*y+v[2]*z;return [R[0],V[0],-F[0],0,R[1],V[1],-F[1],0,R[2],V[2],-F[2],0,-dot(R),-dot(V),dot(F),1]}
-const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key)}
 let dragging=false,px=0,py=0;cv.onpointerdown=e=>{dragging=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dragging)return;yaw-=(e.clientX-px)*.0045;pitch=Math.max(-.65,Math.min(.65,pitch+(e.clientY-py)*.004));px=e.clientX;py=e.clientY};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>dragging=false;
 function allowed(x,z){if(x<-42||x>46||z<-155||z>mapZ(165))return false;z=unmapZ(z);let ox=x-bend(z);return !collision.some(b=>ox>b[0]&&ox<b[1]&&z>b[2]&&z<b[3])}
 let time=document.querySelector('#time'), weather=document.querySelector('#weather'),clock=document.querySelector('#clock'), cycleStart=performance.now(), cycleH=15;time.onchange=()=>{cycleStart=performance.now();cycleH=15;time.blur()};weather.onchange=()=>weather.blur();function getHour(){if(time.value==='day')return 14.5;if(time.value==='night')return 21.5;if(time.value==='cycle')return (cycleH+(performance.now()-cycleStart)/30000)%24;let t=new Date(Date.now()+9*3600000);return t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600}
 let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,1.6),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
-let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let y=EYE_HEIGHT+(moving?Math.sin(phase)*.028:0);
+let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let walkHeight=(Math.abs(x)<50&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44)))?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
 let hour=getHour(),sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
 gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
 for(let m of batches){if(!m.count)continue;gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1f(U.emissive,m.emit);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);for(let i=0;i<4;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,3,2,3][i],gl.FLOAT,false,44,[0,12,24,32][i])}gl.drawArrays(gl.TRIANGLES,0,m.count)}
