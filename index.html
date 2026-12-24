@@ -1183,7 +1183,7 @@ for(let off of [-w*.38,0,w*.38])box(front+s*.035,.1,z+off,.10,2.23,.075,plain,[.
 let awc=rgb(palette[index%palette.length]),out=left?ri(.35,.60):ri(.25,.43);let y=2.59;let z1=z-w*.39,z2=z+w*.39;
 if(!corner){quad(awningFabric,[front,y+.42,z1],[front,y+.42,z2],[front+s*out,y,z2],[front+s*out,y,z1],[s*.42/Math.hypot(out,.42),out/Math.hypot(out,.42),0],awc);
 for(const zz of [z1+.035,z2-.035]){beam([front,y+.41,zz],[front+s*out,y-.01,zz],.027,agedSteel,[.72,.68,.60]);beam([front+s*.025,y-.22,zz],[front+s*out,y-.03,zz],.023,agedSteel,[.68,.66,.58]);}
-faceX(front+s*out,y-.28,z,w*.78,.28,awningFabric,awc,s);box(front+s*out,y-.28,z,.035,.026,w*.78,awningFabric,awc);}
+if(index%3===1)faceX(front+s*out,y-.28,z,w*.78,.28,awningFabric,awc,s);else faceX(front+s*out,y-.28,z,w*.78,.28,awningSigns[index%awningSigns.length],[.94,.93,.89],s);box(front+s*out,y-.28,z,.035,.026,w*.78,awningFabric,awc);}
 let sg=shopTex[index%shopTex.length];faceX(front+s*.05,2.25,z,w*.74,.29,sg,[1,1,1],s);
 if(left){for(let zOff of [-w*.24,w*.24]){faceX(front+s*.025,3.4,z+zOff,.85,.88,win,[.91,.88,.8],s);if(h>5.8)faceX(front+s*.025,5.15,z+zOff,.85,.88,win,[.91,.88,.8],s);for(let yy=7.6;yy<h-1.1;yy+=2.6)faceX(front+s*.025,yy,z+zOff,.85,1.05,win,[.91,.88,.8],s)}}
 let ay=left?3.0:1.0;box(front+s*.17,ay,z+.8,.33,.50,.72,utilityEnamel,[.88,.87,.81]);faceX(front+s*.35,ay,z+.8,.69,.49,ac,[1,1,1],s);
