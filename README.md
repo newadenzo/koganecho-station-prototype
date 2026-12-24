@@ -1,6 +1,6 @@
 # 黄金町 1996 — IDIOLECT
 
-## 現行公開版：v0.37.1（フェーズ5校了）
+## 現行公開版：v0.37.2（フェーズ5校了）
 
 - [作品を鑑賞する](https://newadenzo.github.io/koganecho-station-prototype/)
 - [旧公開版 v0.35.7](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.35.7/)
@@ -322,4 +322,11 @@ v0.37.1は既定時刻をデモモードに変更した公開版。15:00から�
 HTML v0.37.0: 1,207,186 bytes / SHA-256: `472207aa22d1ffc1aee553b7c99e3030405942d07bd5ad0139a184a405336963`
 HTML v0.37.1: 1,207,204 bytes / SHA-256: `fc0340a258561b4b0a778a3a9262a15d14cfcd7c6b52a45a49a3d87d975bd524`
 
-現在版: v0.37.1
+現在版: v0.37.2
+
+
+## v0.37.2 — iPhone長押し操作の修正
+
+作者の実機iPhone報告に基づき、タッチコントローラー領域に限定してCSSのuser-select・WebKit touch-calloutを無効化し、contextmenu／selectstartおよびキャンセル可能なtouchstart／touchmoveのブラウザ既定動作を抑止。Pointer Eventsの押下・解放・キャンセル・キャプチャ喪失時の既存歩行処理は保持。設定パネル・キャンバス・画質・デモ時刻・天候・無限循環・音響未実装状態は変更なし。JS構文、イベントの模擬押下／解放／キャンセル検証済み。実機iOS Safariでの長押し再確認は作者待ち。
+
+HTML 1,207,707 bytes / SHA-256: `21dfbedc42bf33510fb641678f29bbff3c39c06004f6a065bd4d3c25675eb086`
