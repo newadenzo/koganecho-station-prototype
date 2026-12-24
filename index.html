@@ -3,10 +3,10 @@
 
 #perfPanel{position:fixed;z-index:10;top:66px;right:12px;width:min(370px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;background:#10171bee;border:1px solid #ffffff44;border-radius:8px;padding:10px;color:#e8f4f1;font:12px/1.5 ui-monospace,monospace;pointer-events:auto;font-variant-numeric:tabular-nums}#perfPanel[hidden]{display:none}#perfPanel pre{margin:8px 0;white-space:pre-wrap}#perfPanel button{font-size:11px}#perfPanel small{font-size:10px;letter-spacing:0}#perfGraph{width:100%;height:48px}#perfToggle{position:fixed;right:12px;top:66px;z-index:10;font-size:11px}#perfToggle[hidden]{display:none}
 </style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><select id="shadowStyle" aria-label="投影影"><option value="auto">投影影 自動</option><option value="off">投影影 なし</option></select><select id="aoStyle" aria-label="アンビエントオクルージョン"><option value="auto">AO 自動</option><option value="off">AO なし</option></select><select id="resolutionScale" aria-label="内部描画解像度"><option value="1">描画 100%（原画）</option><option value=".85">描画 85%</option><option value=".75" selected>描画 75%（標準）</option><option value=".60">描画 60%（軽量）</option></select><select id="fpsLimit" aria-label="描画FPS上限"><option value="0" selected>FPS 上限なし</option><option value="60">FPS 上限60</option><option value="30">FPS 上限30（静音）</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
-<button id="perfToggle" hidden>性能計測 P</button><aside id="perfPanel"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><strong>PERFORMANCE / v0.29.4</strong><button id="perfHide">隠す P</button></div><canvas id="perfGraph" width="340" height="48"></canvas><pre id="perfText">計測準備中…</pre><label style="display:block;margin-bottom:5px"><input id="chunkCull" type="checkbox" checked> 空間カリング ON</label><label style="display:block;margin-bottom:5px"><input id="fastMode" type="checkbox" checked> 動体・シェーダー最適化 ON</label><button id="perfReset">計測リセット</button> <button id="perfSave">結果を保存 JSON</button><br><small>実機計測・直近120フレーム / GPU時間は対応端末でサンプリング</small></aside><script>
+<button id="perfToggle" hidden>性能計測 P</button><aside id="perfPanel"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><strong>PERFORMANCE / v0.29.5</strong><button id="perfHide">隠す P</button></div><canvas id="perfGraph" width="340" height="48"></canvas><pre id="perfText">計測準備中…</pre><label style="display:block;margin-bottom:5px"><input id="chunkCull" type="checkbox" checked> 空間カリング ON</label><label style="display:block;margin-bottom:5px"><input id="fastMode" type="checkbox" checked> 動体・シェーダー最適化 ON</label><label style="display:block;margin-bottom:5px"><input id="passMerge" type="checkbox" checked> 影・AO専用バッチ ON</label><button id="perfReset">計測リセット</button> <button id="perfSave">結果を保存 JSON</button><br><small>実機計測・直近120フレーム / GPU時間は対応端末でサンプリング</small></aside><script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
-// v0.29.4: opt-in adjustable internal resolution and frame pacing; 100% retains the prior rendering resolution.
+// v0.29.5: opt-in adjustable internal resolution and frame pacing; 100% retains the prior rendering resolution.
 const perfPanel=document.querySelector('#perfPanel'),perfToggle=document.querySelector('#perfToggle'),perfText=document.querySelector('#perfText'),perfGraph=document.querySelector('#perfGraph').getContext('2d');
 const perfNames=['shadow','aoGeometry','aoSampling','sky','static','traffic','rail'];
 const perf={enabled:true,frames:[],samples:[],frameId:0,lastPaint:0,lastRAF:null,stage:'',current:null,vertexBytes:0,gpu:null,gpuPending:[],gpuActive:null,gpuLatest:{},gpuEpoch:0,started:performance.now(),total:0};
@@ -22,13 +22,13 @@ function perfPassEnd(){if(!perf.current)return;const p=perf.current.pass[perf.st
 function perfPollGPU(){const e=perf.gpu;if(!e)return;try{if(gl.getParameter(e.GPU_DISJOINT_EXT)){for(const a of perf.gpuPending)e.deleteQueryEXT(a.q);perf.gpuPending=[];perf.gpuLatest={};return;}perf.gpuPending=perf.gpuPending.filter(a=>{if(!e.getQueryObjectEXT(a.q,e.QUERY_RESULT_AVAILABLE_EXT))return true;const ms=e.getQueryObjectEXT(a.q,e.QUERY_RESULT_EXT)/1e6;if(a.epoch===perf.gpuEpoch&&Number.isFinite(ms))perf.gpuLatest[a.name]=ms;e.deleteQueryEXT(a.q);return false;});}catch(err){perf.gpu=null;perf.gpuPending=[];}}
 function perfMean(a){return a.length?a.reduce((s,n)=>s+n,0)/a.length:null;}
 function perfP95(a){return a.length?[...a].sort((x,y)=>x-y)[Math.ceil(a.length*.95)-1]:null;}
-function perfSnapshot(){const f=perf.frames,interval=f.map(x=>x.interval).filter(n=>n!==null&&n>0),mean=perfMean(interval);const passes={};for(const name of perfNames){passes[name]={draws:perfMean(f.map(v=>v.pass[name].draw)),vertices:perfMean(f.map(v=>v.pass[name].vertices)),cpuMs:perfMean(f.map(v=>v.pass[name].cpu)),gpuSampleMs:perf.gpuLatest[name]??null};}return {version:'v0.29.4',frames:f.length,totalFrames:perf.total,elapsedSeconds:(performance.now()-perf.started)/1000,fps:mean?1000/mean:null,frameMs:mean,p95FrameMs:perfP95(interval),cpuMs:perfMean(f.map(x=>x.cpu)),updateMs:perfMean(f.map(x=>x.update)),rainMs:perfMean(f.map(x=>x.rain)),setupMs:perfMean(f.map(x=>x.setup)),draws:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.draw,0))),triangles:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.vertices/3,0))),passes,vertexBufferMiB:perf.vertexBytes/1048576,staticBatches:batches.filter(m=>m.count).length,dynamic:{enabled:fastEnabled(),tested:perfMean(f.map(x=>x.dynamicTested||0)),culled:perfMean(f.map(x=>x.dynamicCulled||0))},spatial:{enabled:cullEnabled(),cellSize:CHUNK_SIZE,regions:chunkStats.cells.size,ranges:chunkStats.ranges,visible:perfMean(f.map(x=>x.visibleRanges||0)),tested:perfMean(f.map(x=>x.testedRanges||0))},canvas:[cv.width,cv.height],renderScale:Number(resolutionScale.value)||1,fpsLimit:Number(fpsLimit.value)||0,aoResolution:[aoState.w,aoState.h],shadowResolution:shadowState.size,shadowUpdates:f.reduce((s,x)=>s+(x.shadowUpdated?1:0),0),aoUpdates:f.reduce((s,x)=>s+(x.aoUpdated?1:0),0),gpuSupported:!!perf.gpu,settings:{hour:getHour(),weather:weather.value,activeWeather:weather.value==='auto'?wc:weather.value,render:renderStyle.value,shadow:shadowStyle.value,ao:aoStyle.value},camera:{x,z,yaw,pitch},device:{userAgent:navigator.userAgent,dpr:devicePixelRatio}};}
-function perfPaint(now){const d=perfSnapshot(),fmt=(v,n=1)=>v===null?'—':v.toFixed(n);perfText.textContent=['FPS '+fmt(d.fps)+'   frame '+fmt(d.frameMs,2)+' ms   P95 '+fmt(d.p95FrameMs,2)+' ms','CPU '+fmt(d.cpuMs,2)+' ms  update '+fmt(d.updateMs,2)+'  rain '+fmt(d.rainMs,2)+'  setup '+fmt(d.setupMs,2),'Draws '+fmt(d.draws,0)+'  Triangles '+fmt(d.triangles,0),'Pass             Draw  CPU ms  GPU ms',...perfNames.map(n=>n.padEnd(15)+fmt(d.passes[n].draws,0).padStart(5)+fmt(d.passes[n].cpuMs,2).padStart(8)+fmt(d.passes[n].gpuSampleMs,2).padStart(8)),'GPU timer: '+(d.gpuSupported?'sampled (latest per pass)':'N/A'),'GL '+d.canvas.join('×')+'  AO '+d.aoResolution.join('×')+'  Shadow '+d.shadowResolution,'Render '+Math.round(d.renderScale*100)+'%  FPS limit '+(d.fpsLimit||'off'),'Static batches '+d.staticBatches+'   Geometry '+fmt(d.vertexBufferMiB)+' MiB','Chunks '+d.spatial.regions+' / ranges '+d.spatial.ranges+'  visible '+fmt(d.spatial.visible,0)+'/'+fmt(d.spatial.tested,0),'Dynamic culled '+fmt(d.dynamic.culled,0)+'/'+fmt(d.dynamic.tested,0),'Shadow updates '+d.shadowUpdates+'/'+d.frames+'  AO '+d.aoUpdates+'/'+d.frames,'Frames '+d.totalFrames+'  '+d.settings.activeWeather+'  '+d.settings.hour.toFixed(2)+'h'].join('\n');const g=perfGraph,w=g.canvas.width,h=g.canvas.height;g.clearRect(0,0,w,h);g.strokeStyle='#42675c';g.beginPath();g.moveTo(0,h-16.67/60*h);g.lineTo(w,h-16.67/60*h);g.stroke();g.strokeStyle='#a1e3cb';g.beginPath();perf.frames.forEach((f,i)=>{if(f.interval===null)return;const x=i*w/119,y=h-Math.min(60,f.interval)/60*h;i===0?g.moveTo(x,y):g.lineTo(x,y);});g.stroke();}
+function perfSnapshot(){const f=perf.frames,interval=f.map(x=>x.interval).filter(n=>n!==null&&n>0),mean=perfMean(interval);const passes={};for(const name of perfNames){passes[name]={draws:perfMean(f.map(v=>v.pass[name].draw)),vertices:perfMean(f.map(v=>v.pass[name].vertices)),cpuMs:perfMean(f.map(v=>v.pass[name].cpu)),gpuSampleMs:perf.gpuLatest[name]??null};}return {version:'v0.29.5',frames:f.length,totalFrames:perf.total,elapsedSeconds:(performance.now()-perf.started)/1000,fps:mean?1000/mean:null,frameMs:mean,p95FrameMs:perfP95(interval),cpuMs:perfMean(f.map(x=>x.cpu)),updateMs:perfMean(f.map(x=>x.update)),rainMs:perfMean(f.map(x=>x.rain)),setupMs:perfMean(f.map(x=>x.setup)),draws:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.draw,0))),triangles:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.vertices/3,0))),passes,vertexBufferMiB:perf.vertexBytes/1048576,passMesh:{enabled:passMergeEnabled(),groups:passGeometry.groups.length,triangles:passGeometry.triangles,bufferMiB:passGeometry.bytes/1048576,uniqueVertices:passGeometry.unique},staticBatches:batches.filter(m=>m.count).length,dynamic:{enabled:fastEnabled(),tested:perfMean(f.map(x=>x.dynamicTested||0)),culled:perfMean(f.map(x=>x.dynamicCulled||0))},spatial:{enabled:cullEnabled(),cellSize:CHUNK_SIZE,regions:chunkStats.cells.size,ranges:chunkStats.ranges,visible:perfMean(f.map(x=>x.visibleRanges||0)),tested:perfMean(f.map(x=>x.testedRanges||0))},canvas:[cv.width,cv.height],renderScale:Number(resolutionScale.value)||1,fpsLimit:Number(fpsLimit.value)||0,aoResolution:[aoState.w,aoState.h],shadowResolution:shadowState.size,shadowUpdates:f.reduce((s,x)=>s+(x.shadowUpdated?1:0),0),aoUpdates:f.reduce((s,x)=>s+(x.aoUpdated?1:0),0),gpuSupported:!!perf.gpu,settings:{hour:getHour(),weather:weather.value,activeWeather:weather.value==='auto'?wc:weather.value,render:renderStyle.value,shadow:shadowStyle.value,ao:aoStyle.value},camera:{x,z,yaw,pitch},device:{userAgent:navigator.userAgent,dpr:devicePixelRatio}};}
+function perfPaint(now){const d=perfSnapshot(),fmt=(v,n=1)=>v===null?'—':v.toFixed(n);perfText.textContent=['FPS '+fmt(d.fps)+'   frame '+fmt(d.frameMs,2)+' ms   P95 '+fmt(d.p95FrameMs,2)+' ms','CPU '+fmt(d.cpuMs,2)+' ms  update '+fmt(d.updateMs,2)+'  rain '+fmt(d.rainMs,2)+'  setup '+fmt(d.setupMs,2),'Draws '+fmt(d.draws,0)+'  Triangles '+fmt(d.triangles,0),'Pass             Draw  CPU ms  GPU ms',...perfNames.map(n=>n.padEnd(15)+fmt(d.passes[n].draws,0).padStart(5)+fmt(d.passes[n].cpuMs,2).padStart(8)+fmt(d.passes[n].gpuSampleMs,2).padStart(8)),'GPU timer: '+(d.gpuSupported?'sampled (latest per pass)':'N/A'),'GL '+d.canvas.join('×')+'  AO '+d.aoResolution.join('×')+'  Shadow '+d.shadowResolution,'Render '+Math.round(d.renderScale*100)+'%  FPS limit '+(d.fpsLimit||'off'),'Static batches '+d.staticBatches+'   Geometry '+fmt(d.vertexBufferMiB)+' MiB','Pass mesh '+d.passMesh.groups+' groups  +'+fmt(d.passMesh.bufferMiB)+' MiB','Chunks '+d.spatial.regions+' / ranges '+d.spatial.ranges+'  visible '+fmt(d.spatial.visible,0)+'/'+fmt(d.spatial.tested,0),'Dynamic culled '+fmt(d.dynamic.culled,0)+'/'+fmt(d.dynamic.tested,0),'Shadow updates '+d.shadowUpdates+'/'+d.frames+'  AO '+d.aoUpdates+'/'+d.frames,'Frames '+d.totalFrames+'  '+d.settings.activeWeather+'  '+d.settings.hour.toFixed(2)+'h'].join('\n');const g=perfGraph,w=g.canvas.width,h=g.canvas.height;g.clearRect(0,0,w,h);g.strokeStyle='#42675c';g.beginPath();g.moveTo(0,h-16.67/60*h);g.lineTo(w,h-16.67/60*h);g.stroke();g.strokeStyle='#a1e3cb';g.beginPath();perf.frames.forEach((f,i)=>{if(f.interval===null)return;const x=i*w/119,y=h-Math.min(60,f.interval)/60*h;i===0?g.moveTo(x,y):g.lineTo(x,y);});g.stroke();}
 function perfFinish(now){if(!perf.current)return;const f=perf.current;f.cpu=performance.now()-f.begin;delete f.begin;perf.frames.push(f);if(perf.frames.length>120)perf.frames.shift();perf.total++;perf.current=null;perfPollGPU();if(now-perf.lastPaint>500){perf.lastPaint=now;perfPaint(now);}}
 document.querySelector('#perfHide').onclick=e=>{perfToggleState(false);e.currentTarget.blur();};
 perfToggle.onclick=e=>{perfToggleState(true);e.currentTarget.blur();};
 document.querySelector('#perfReset').onclick=e=>{perfReset();e.currentTarget.blur();};
-document.querySelector('#perfSave').onclick=e=>{const blob=new Blob([JSON.stringify(perfSnapshot(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='koganecho_v0.29.4_perf_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);e.currentTarget.blur();};
+document.querySelector('#perfSave').onclick=e=>{const blob=new Blob([JSON.stringify(perfSnapshot(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='koganecho_v0.29.5_perf_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);e.currentTarget.blur();};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p'&&!e.repeat)perfToggleState(!perf.enabled);});
 addEventListener('visibilitychange',()=>{perf.lastRAF=null;if(!document.hidden)perfReset();});
 window.koganechoPerformance={snapshot:perfSnapshot,reset:perfReset};
@@ -2468,7 +2468,72 @@ function selectStaticRanges(m){
  return result;
 }
 function drawRanges(ranges){for(const r of ranges){perfDraw(r.count);gl.drawArrays(gl.TRIANGLES,r.first,r.count);}}
-for(let m of batches){for(let i=0;i<m.v.length;i+=11){m.v[i]+=bend(m.v[i+2]);m.v[i+2]=mapZ(m.v[i+2]);}const data=buildStaticRanges(m);m.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);perf.vertexBytes+=data.byteLength;m.v=null;}
+// Shadow/AO share a compact indexed position+normal stream for opaque static geometry.
+// Foliage cutouts and the original full material buffers are retained unmodified.
+const passMergeControl=document.querySelector('#passMerge');
+const passMergeEnabled=()=>passMergeControl.checked!==false&&passGeometry.ready;
+passMergeControl.onchange=()=>{shadowState.last=-1e9;perfReset();passMergeControl.blur();};
+const passGeometry={groups:[],triangles:0,unique:0,bytes:0,ready:false};
+const PASS_CELL_SIZE=16,passCells=new Map();
+const opaquePassMaterial=m=>m!==contactMat&&m!==recessMat&&!(m.surface>2.5)&&m.foliage!==1;
+function addPassSource(m,data){
+ if(!opaquePassMaterial(m)||!m.count)return;
+ // Group whole triangles using the transformed centroid. Source arrays are held
+ // only until the compact GPU buffers are created, then released.
+ for(let i=0;i<data.length;i+=33){
+  const ix=Math.floor((data[i]+data[i+11]+data[i+22])/(3*PASS_CELL_SIZE)),iz=Math.floor((data[i+2]+data[i+13]+data[i+24])/(3*PASS_CELL_SIZE)),key=ix+':'+iz;
+  let cell=passCells.get(key);if(!cell){cell={ix,iz,parts:new Map()};passCells.set(key,cell);}
+  let offsets=cell.parts.get(data);if(!offsets){offsets=[];cell.parts.set(data,offsets);}offsets.push(i);
+ }
+}
+function uploadPassGroup(v,used,idx,count,b){
+ if(!count)return;
+ const vertices=v.subarray(0,used*6),indices=idx.subarray(0,count);let vb=gl.createBuffer(),ib=gl.createBuffer();if(!vb||!ib)throw Error('pass geometry buffer allocation');
+ const mesh={vb,ib,count,b};passGeometry.groups.push(mesh);
+ gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+ if(gl.getError()!==gl.NO_ERROR)throw Error('pass geometry upload');
+ passGeometry.bytes+=vertices.byteLength+indices.byteLength;passGeometry.triangles+=count/3;passGeometry.unique+=used;
+}
+function buildPassGeometry(){
+ // 16-bit indices on WebGL1, even where the uint index extension is absent.
+ // Maximum 18,000 whole triangles per group; at most 54,000 distinct vertices.
+ const max=54000;
+ try{for(const cell of [...passCells.values()].sort((a,b)=>a.iz-b.iz||a.ix-b.ix)){
+  let v=new Float32Array(max*6),idx=new Uint16Array(max),seen=new Map(),n=0,k=0,b=boundsEmpty();
+  const flush=()=>{uploadPassGroup(v,n,idx,k,b);n=0;k=0;b=boundsEmpty();seen.clear();};
+  for(const [data,offsets] of cell.parts){
+   for(const i of offsets){
+    if(k+3>max)flush();
+    for(let corner=0;corner<3;corner++){
+     const j=i+corner*11;let key=data[j]+','+data[j+1]+','+data[j+2]+','+data[j+3]+','+data[j+4]+','+data[j+5],id=seen.get(key);
+     if(id===undefined){id=n++;seen.set(key,id);for(let c=0;c<6;c++)v[id*6+c]=data[j+c];extendBounds(b,data,j);}
+     idx[k++]=id;
+    }
+   }
+  }
+  flush();
+ }
+ passGeometry.ready=passGeometry.groups.length>0;
+ }catch(e){console.warn('Opaque pass batching fallback',String(e));for(const m of passGeometry.groups){gl.deleteBuffer(m.vb);gl.deleteBuffer(m.ib);}passGeometry.groups=[];passGeometry.bytes=0;passGeometry.unique=0;passGeometry.triangles=0;passGeometry.ready=false;passMergeControl.checked=false;}
+ finally{passCells.clear();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);}
+}
+function drawOpaquePass(kind){
+ const shadow=kind==='shadow',g=shadow?shadowState:aoState.geom;
+ gl.uniform3f(g.u.offset,0,0,0);gl.uniform2f(g.u.rot,1,0);gl.uniform1f(g.u.cutout,0);
+ const pa=shadow?g.a:g.a.p,uv=shadow?g.uv:g.a.uv;
+ gl.enableVertexAttribArray(pa);gl.disableVertexAttribArray(uv);gl.vertexAttrib2f(uv,0,0);
+ if(!shadow)gl.enableVertexAttribArray(g.a.n);
+ for(const m of passGeometry.groups){
+  if(cullEnabled()&&activeCull&&!boxInside(m.b,activeCull))continue;
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.vb);gl.vertexAttribPointer(pa,3,gl.FLOAT,false,24,0);
+  if(!shadow)gl.vertexAttribPointer(g.a.n,3,gl.FLOAT,false,24,12);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);perfDraw(m.count);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0);
+ }
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+}
+for(let m of batches){for(let i=0;i<m.v.length;i+=11){m.v[i]+=bend(m.v[i+2]);m.v[i+2]=mapZ(m.v[i+2]);}const data=buildStaticRanges(m);m.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);perf.vertexBytes+=data.byteLength;addPassSource(m,data);m.v=null;}
+buildPassGeometry();
 // A small reusable fleet: build each car mesh once in local coordinates, independent of the city.
 function dynamicBatch(src){return {tex:src.tex,v:[],emit:src.emit,optical:src.optical||0}}
 function uploadMesh(m){if(m.v.length){const b=boundsEmpty();for(let i=0;i<m.v.length;i+=11)extendBounds(b,m.v,i);m.localBounds=b;}m.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(m.v),gl.STATIC_DRAW);m.count=m.v.length/11;perf.vertexBytes+=m.v.length*4;m.v=null;return m}
@@ -3016,7 +3081,7 @@ function renderSunShadow(cx,cz,air,hour,now){
   gl.bindFramebuffer(gl.FRAMEBUFFER,s.fb);gl.viewport(0,0,s.size,s.size);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.useProgram(s.program);gl.uniformMatrix4fv(s.u.lightVP,false,s.matrix);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
   gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
-  activeCull=clipPlanes(s.matrix);for(const m of batches)if(m!==contactMat&&m!==recessMat)castShadow(m);
+  activeCull=clipPlanes(s.matrix);if(passMergeEnabled())drawOpaquePass('shadow');for(const m of batches)if(m!==contactMat&&m!==recessMat&&(!passMergeEnabled()||!opaquePassMaterial(m)))castShadow(m);
   for(const c of traffic){let p=c.pos;if(Math.hypot(p.x-cx,p.z-cz)>80)continue;for(const m of c.model.far.meshes)castShadow(m,p.x,0,p.z,p.angle);}
   for(const c of parkedVehicles){let p=world([c.x,c.z]);if(Math.hypot(p[0]-cx,p[1]-cz)>80)continue;for(const m of c.model.far.meshes)castShadow(m,p[0],0,p[1],c.angle??Math.PI/2);}
   for(const t of trains)for(let i=0;i<t.cars;i++){
@@ -3131,7 +3196,7 @@ function renderAO(cx,cy,cz,yaw,pitch){
  const V=view(cx,cy,cz,yaw,pitch),P=perspective(Math.PI/3.05,cv.width/cv.height,.08,285),VP=mul(P,V),g=a.geom,q=a.quad;a.renders++;perfPassStart('aoGeometry');
  gl.bindFramebuffer(gl.FRAMEBUFFER,a.geomFB);gl.viewport(0,0,a.w,a.h);gl.clearColor(1,1,.5,.5);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  gl.useProgram(g.p);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniformMatrix4fv(g.u.vp,false,VP);gl.uniformMatrix4fv(g.u.viewMat,false,new Float32Array(V));
- activeCull=clipPlanes(mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,32),V));for(const m of batches)if(m!==contactMat&&m!==recessMat)aoGeometry(m);
+ activeCull=clipPlanes(mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,32),V));if(passMergeEnabled())drawOpaquePass('ao');for(const m of batches)if(m!==contactMat&&m!==recessMat&&(!passMergeEnabled()||!opaquePassMaterial(m)))aoGeometry(m);
  for(const c of traffic){let p=c.pos;if(Math.hypot(p.x-cx,p.z-cz)<35)for(const m of c.model.meshes)aoGeometry(m,p.x,0,p.z,p.angle);}
  for(const c of parkedVehicles){let p=world([c.x,c.z]);if(Math.hypot(p[0]-cx,p[1]-cz)<35)for(const m of c.model.meshes)aoGeometry(m,p[0],0,p[1],c.angle??Math.PI/2);}
  for(const t of trains)for(let i=0;i<t.cars;i++){const z=t.z-t.dir*i*CAR_SPACING,p=railPosition(t.track,z);if(Math.hypot(p[0]-cx,z-cz)>40)continue;const aa=railPosition(t.track,z-1),b=railPosition(t.track,z+1),out=i===t.cars-1?-t.dir:t.dir,angle=Math.atan2((b[1]-aa[1])*out,(b[0]-aa[0])*out);const m=i===0||i===t.cars-1?railModels.cab:i%2===1?railModels.motor:railModels.trailer;for(const mesh of m.solid)aoGeometry(mesh,p[0],RAIL_Y,p[1],angle);}
