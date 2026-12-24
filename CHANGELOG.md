@@ -177,3 +177,9 @@ HTML 1,034,018 bytes / SHA-256: `82477c4fcfae0627124ed2c7345c1bfbd7290e7a621e321
 参考：[PETボトルリサイクル推進協議会 年表](https://www.petbottle-rec.gr.jp/more/history.html)、[横浜市 廃棄物・リサイクル関連の主な動き](https://www.city.yokohama.lg.jp/kurashi/sumai-kurashi/gomi-recycle/ongen/pamphlet/gaiyo/202409jigyougaiyou.files/0003_20240905.pdf)。
 
 HTML 1,043,935 bytes / SHA-256: `f66c9ff81ab9a74b2d838087b58dec56928cb262ba6a6b2896ee9b129c255f46`
+
+## v0.24.2 — 軒先の洗濯機と物干し
+
+作家の記憶を踏まえ、軒先に1990年代風の一槽式・二槽式洗濯機8台（蓋・操作面・排水ホース等）、店舗・住居の壁面に突き出し物干し17か所（取付金具・竿）、タオルやシャツ等の洗濯物43点を配置。洗濯物は折れとたるみの静的形状。設備は歩行中央帯・店舗入口・川への開口を避け、既存街区・時刻・天候・交通・照明・植栽・生活ごみの配置を維持。台数・配置・機種外観は制作上の推定。JS構文、模擬WebGL、歩行域・8開口の衝突判定、GLES2のシェーダーと洗濯機周辺の静止画を確認。実機の操作・性能と視覚校正は作家確認待ち。
+
+HTML 1,048,843 bytes / SHA-256: `f14cbeb484f86dd8f68557d28618512f9b48d456d86a27cace317a7df70c2cda`
