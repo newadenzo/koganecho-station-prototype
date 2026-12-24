@@ -120,7 +120,19 @@ void main(){
 float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.50+(1.-cloud*.55)*d*.40))*under;vec3 color=base*shade*airTint+base*max(emissive,0.)*(.18+(1.-daylight)*.95);
  float dark=(1.-smoothstep(.16,.74,daylight));
  // Interior light through glass, never an emitting canvas awning.
- if(nightKind>.5&&nightKind<1.5){
+ if(nightKind>6.5){
+  // Warm reflector glass is visible in daylight but only glows at dusk/night.
+  color=mix(color,vec3(1.24,1.10,.86),dark*.94);
+ }else if(nightKind>4.5){
+  // A row of matching external floodlights. The board itself is not a lightbox.
+  vec2 u=clamp(vUV,0.,1.);
+  float count=nightKind>5.5?6.:7.;
+  float dH=abs(fract(u.x*count)-.5);
+  float width=mix(.52,.19,u.y);
+  float pool=exp(-pow(dH/width,2.0))*(.43+.57*pow(u.y,.65));
+  float nearTop=exp(-pow(dH/.18,2.0))*smoothstep(.78,1.,u.y);
+  color+=base*vec3(1.0,.91,.75)*dark*(.12+pool*1.02+nearTop*.27);
+ }else if(nightKind>.5&&nightKind<1.5){
   vec2 u=fract(vUV);
   float pane=smoothstep(.025,.055,min(u.x,1.-u.x))*smoothstep(.035,.065,min(u.y,1.-u.y));
   pane*=smoothstep(.012,.026,abs(u.x-.51))*smoothstep(.010,.022,abs(u.y-.46));
@@ -1084,10 +1096,38 @@ box(SLOT_X,3.1,SLOT_FRONT-.07,9.45,2.5,.18,plain,[.78,.32,.13]);
 faceZ(SLOT_X,3.15,SLOT_FRONT-.17,9.35,2.4,pach,[1,1,1],-1);
 for(let x=-12.45;x<-4.1;x+=1.5){faceZ(x,.20,SLOT_FRONT-.018,1.34,2.7,slotEntry,[1,1,1],-1);box(x+.7,0,SLOT_FRONT-.08,.08,3,.1,plain,[.57,.57,.51]);}
 for(let y of [6.0,8.6]){for(let z=16;z<26.5;z+=1.9)faceX(SLOT_X+4.817,y,z,1.05,1.3,win,[.9,.88,.81],1);for(let x=-12.25;x<-4.3;x+=1.8)faceZ(x,y,SLOT_FRONT-.018,1.32,1.22,win,[.9,.88,.82],-1);}
-const pachiRoof=sign('パチンコ','#e7d7b6','#b44e29',.28);
+const pachiRoof=sign('パチンコ','#e7d7b6','#b44e29',.035);pach.emit=.045;pach.nightKind=5;pachiRoof.nightKind=6;
 box(SLOT_X,12.1,16.05,7.8,2.0,.4,concrete,[.95,.91,.81]);faceZ(SLOT_X,12.22,15.835,7.55,1.73,pachiRoof,[1,1,1],-1);
 faceX(SLOT_X-4.823,3.22,20.6,9.4,1.9,pach,[.96,.94,.88],-1);
 for(let z=16.3;z<25.9;z+=1.7)faceX(SLOT_X-4.83,.22,z,1.4,2.45,slotEntry,[.92,.91,.87],-1);
+
+// External arm floodlights, modeled after pre-LED reflector housings.
+// Aim at the existing fascia, not the street. No new billboard or collision.
+const pachiReflector=texture(64,64,(c,w,h)=>{
+ const g=c.createRadialGradient(w/2,h/2,1,w/2,h/2,w*.49);g.addColorStop(0,'#e5d9af');g.addColorStop(.42,'#d0ccba');g.addColorStop(.82,'#9da098');g.addColorStop(1,'#c5b9a0');c.fillStyle=g;c.fillRect(0,0,w,h);
+ for(let i=4;i<w;i+=8){c.strokeStyle='rgba(245,240,211,.22)';c.beginPath();c.moveTo(i,0);c.lineTo(i,h);c.stroke();}
+});pachiReflector.nightKind=7;
+function boardSpot(root,dir,scale=1){
+ const add=(p,d,k)=>p.map((x,i)=>x+d[i]*k),u=[0,1,0],r=add(root,dir,.65*scale),tip=add(r,u,.045*scale),target=add(add(root,u,-.86*scale),dir,.035),d=target.map((x,i)=>x-tip[i]),len=Math.hypot(...d),a=d.map(x=>x/len);
+ // Mounting plate and L-shaped projecting galvanized support.
+ if(dir[0])box(root[0],root[1]-.10,root[2],.064,.20,.14,agedSteel,[.77,.73,.64]);
+ else box(root[0],root[1]-.10,root[2],.14,.20,.064,agedSteel,[.77,.73,.64]);
+ roundTube(root,r,.032*scale,.029*scale,galvanized,[.80,.78,.72],8);
+ roundTube(add(root,u,-.18*scale),add(root,dir,.29*scale),.018,.018,agedSteel,[.74,.72,.63],8);
+ roundTube(r,tip,.042,.042,agedSteel,[.72,.70,.63],8);
+ // Stubby bulb cap, bell-shaped reflector, metal rim and ribbed lens.
+ const back=add(tip,a,-.145*scale),neck=add(tip,a,-.060*scale),lip=add(tip,a,.13*scale),glass=add(tip,a,.145*scale);
+ roundTube(back,neck,.073*scale,.085*scale,agedSteel,[.65,.65,.59],12);
+ roundTube(neck,lip,.085*scale,.147*scale,galvanized,[.68,.69,.64],16);
+ roundTube(lip,glass,.153*scale,.151*scale,agedSteel,[.63,.61,.55],16);
+ roundTube(glass,add(glass,a,.006),.133*scale,.133*scale,pachiReflector,[1,1,1],16);
+}
+for(let i=0;i<7;i++){
+ const off=(i+.5)/7-.5;
+ boardSpot([SLOT_X+off*9.35,5.66,SLOT_FRONT-.16],[0,0,-1],1);
+ boardSpot([SLOT_X-4.824,5.27,20.6+off*9.4],[-1,0,0],.94);
+}
+for(let i=0;i<6;i++)boardSpot([SLOT_X+((i+.5)/6-.5)*7.55,14.14,15.835],[0,0,-1],.96);
 
 // Phase 4.2 — a remembered, irregular streetscape. Parcel footprints may vary
 // within the frontage; the engineering geometry and main alley axis stay fixed.
@@ -1461,7 +1501,18 @@ signal(26.6,-.6,2.28,0,'z',1,'river');
 
 const roadSign=sign('初音町','#214f87','#f4f1e6',.0);box(-27.1,3.84,13.1,1.48,.43,.095,plain,[.27,.38,.53]);faceZ(-27.1,3.86,13.16,1.42,.39,roadSign);
 const stopSign=sign('止まれ','#a63a30','#fff1db',.05);
-for(let z of [-.25,14.38]){box(-2.18,0,z,.06,2.65,.06,metal,[.75,.75,.69]);faceZ(-2.18,2.15,z+.039,.52,.36,stopSign,[1,1,1],1);}
+remake(stopSign,256,256,(c,w,h)=>{
+ c.fillStyle='#ad332f';c.fillRect(0,0,w,h);c.strokeStyle='#f3e9dc';c.lineWidth=11;c.lineJoin='round';c.beginPath();c.moveTo(15,11);c.lineTo(w-15,11);c.lineTo(w/2,h-20);c.closePath();c.stroke();
+ c.fillStyle='#ffefe0';c.font='bold 46px "Yu Gothic","Meiryo",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('止まれ',w/2,77,171);signWear(c,w,h,771,.45);
+});
+for(let z of [-.25,14.38]){
+ box(-2.18,0,z,.06,2.65,.06,galvanized,[.80,.79,.72]);
+ const x=-2.18,y=2.14,w=.52,h=.45,front=z+.041,back=z+.026;
+ const pts=[[x,y,front],[x+w/2,y+h,front],[x-w/2,y+h,front]],uv=[[.5,0],[1,1],[0,1]];
+ for(let j=0;j<3;j++)stopSign.v.push(...pts[j],0,0,1,...uv[j],1,1,1);
+ const rev=pts.map(p=>[p[0],p[1],back]);quad(galvanized,rev[0],rev[2],rev[1],rev[1],[0,0,-1],[.73,.74,.70]);
+ for(let j=0;j<3;j++){let k=(j+1)%3;quad(galvanized,pts[j],pts[k],rev[k],rev[j],[0,0,1],[.72,.72,.68]);}
+}
 // Modest planting, not the modern landscaped redevelopment.
 function crown(x,y,z,rx,ry,rz){
  const r=plantRandom(plantKey(x,y,z,4291));const m=treeLeaves[Math.floor(r()*3)];
