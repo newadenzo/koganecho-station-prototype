@@ -1,17 +1,17 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><select id="shadowStyle" aria-label="投影影"><option value="auto">投影影 自動</option><option value="off">投影影 なし</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
-const vert=`attribute vec3 p,n; attribute vec2 uv;attribute vec3 col;uniform mat4 vp;uniform vec3 offset,tint;uniform vec2 rot;varying vec3 vP,vN,vC;varying vec2 vUV;void main(){vP=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;vN=vec3(n.x*rot.x-n.z*rot.y,n.y,n.x*rot.y+n.z*rot.x);vC=col*tint;vUV=uv;gl_Position=vp*vec4(vP,1.);}`;
+const vert=`attribute vec3 p,n; attribute vec2 uv;attribute vec3 col;uniform mat4 vp,shadowVP;uniform vec3 offset,tint;uniform vec2 rot;varying vec3 vP,vN,vC,shadowCoord;varying vec2 vUV;void main(){vP=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;vN=vec3(n.x*rot.x-n.z*rot.y,n.y,n.x*rot.y+n.z*rot.x);vC=col*tint;vUV=uv;shadowCoord=(shadowVP*vec4(vP,1.)).xyz*.5+.5;gl_Position=vp*vec4(vP,1.);}`;
 const derivativeSupport=!!gl.getExtension('OES_standard_derivatives'),gradSupport=derivativeSupport&&!!gl.getExtension('EXT_shader_texture_lod');
 const frag=(derivativeSupport?'#extension GL_OES_standard_derivatives : enable\n#define HAS_DERIVATIVE 1\n':'')+(gradSupport?'#extension GL_EXT_shader_texture_lod : enable\n#define HAS_GRADIENT 1\n':'')+`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun,airTint,skyZenith,skyGlow;uniform float skyWarm;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface,paintWall,nightKind,foliage,lightMode,lightTime,optical;
+varying vec3 vP,vN,vC,shadowCoord;varying vec2 vUV;uniform sampler2D tex,shadowTex;uniform float shadowStrength,shadowPixel;uniform vec3 cam,sky,sun,airTint,skyZenith,skyGlow;uniform float skyWarm;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface,paintWall,nightKind,foliage,lightMode,lightTime,optical;
 uniform vec3 photoMean;
 uniform float filmicMode,exposure,grainPhase,grainScale;
 uniform vec2 frameSize;
@@ -88,6 +88,26 @@ vec3 irregularSurface(vec2 uv,float bias,vec2 dx,vec2 dy){
   surfaceTap(uv,sampleShift(cell+1.),bias,dx,dy)*w.w;
  // Preserve weathering contrast when several samples blend.
  return clamp(photoMean+(c-photoMean)*mix(1.,inversesqrt(max(dot(w,w),.25)),.72),0.,1.);
+}
+// Shadow map from the existing directional sun only. 5-tap PCF with
+// normal-dependent bias, spatial fade, and weather-dependent direct intensity.
+float sunVisibility(float ndl,float dist){
+ if(shadowStrength<.001||ndl<.001)return 1.;
+ vec3 q=shadowCoord;
+ if(q.x<.01||q.y<.01||q.x>.99||q.y>.99||q.z<0.||q.z>1.)return 1.;
+ float bias=.00048+.00085*(1.-ndl),z=q.z-bias;
+ float radius=shadowPixel*(1.18+cloud*1.65);
+ float sum=0.;
+ for(int j=0;j<5;j++){
+  vec2 o=vec2(0.);
+  if(j==1)o=vec2(.85,.85);else if(j==2)o=vec2(-.85,.85);
+  else if(j==3)o=vec2(.85,-.85);else if(j==4)o=vec2(-.85,-.85);
+  vec2 d=texture2D(shadowTex,q.xy+o*radius).rg;
+  sum+=step(z,d.r+d.g/255.);
+ }
+ float edge=min(min(q.x,1.-q.x),min(q.y,1.-q.y));
+ float fade=smoothstep(.012,.10,edge)*(1.-smoothstep(30.,53.,dist));
+ return mix(1.,sum*.2,shadowStrength*fade);
 }
 void main(){
  float distanceToEye=length(vP-cam);
@@ -177,9 +197,10 @@ void main(){
   float stain=.24*runoff+.23*patchy+.12*splash;
   base*=vec3(1.-stain,1.-stain*1.035,1.-stain*1.075);
  }
-float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49))*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+min(filmicMode,1.)*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
+float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float direct=sunVisibility(d,distanceToEye);
+ float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49*direct))*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+min(filmicMode,1.)*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
  // Cool shadow tint: keep surface pigments, only tint unlit/recessed faces.
- float coolAO=clamp((1.-d)*.55+(1.-under)*.60+wall*low*.10,0.,1.)*daylight*(1.-cloud*.30);
+ float coolAO=clamp((1.-d)*.55+(1.-under)*.60+wall*low*.10+(1.-direct)*.22,0.,1.)*daylight*(1.-cloud*.30);
  color*=workColor(mix(vec3(1.),mix(vec3(.89,.95,1.025),vec3(.97,.97,1.),skyWarm),coolAO));
  float dark=(1.-smoothstep(.16,.74,daylight));
  // Interior light through glass, never an emitting canvas awning.
@@ -244,7 +265,7 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  vec3 env=mix(vec3(.11,.12,.12),mix(sky,skyZenith,smoothstep(.0,.8,R.y)),skyPart);
  float strength=vehicleSurface>1.5?.46:.17;
  color=mix(color,workColor(env),strength*(.55+.45*fresnel)*(.38+.62*daylight));
- color+=workColor(sky)*gloss*(vehicleSurface>1.5?.24:.13)*daylight*(1.-cloud*.65);
+ color+=workColor(sky)*gloss*(vehicleSurface>1.5?.24:.13)*direct*daylight*(1.-cloud*.65);
  }
  // Low-frequency reflected surroundings, not a mirror or a repeating map.
  if(optical>.5&&optical<4.5&&vehicleSurface<.5){
@@ -257,7 +278,7 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
   vec2 u=fract(vUV);
   float pane=optical>1.5&&optical<3.5?smoothstep(.025,.075,min(u.x,1.-u.x))*smoothstep(.025,.075,min(u.y,1.-u.y))*smoothstep(.017,.037,abs(u.x-.5)):1.;
   color=mix(color,workColor(env),strength*(.45+.55*f)*pane*mix(.10,1.,daylight));
-  if(optical>3.5)color+=workColor(sky)*pow(max(dot(reflect(-sun,N),V),0.),24.)*.08*daylight*(1.-cloud*.8);
+  if(optical>3.5)color+=workColor(sky)*pow(max(dot(reflect(-sun,N),V),0.),24.)*.08*direct*daylight*(1.-cloud*.8);
  }
  if(emissive<0.)color=workColor(base*1.18*intensity);float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float lampZone=rnd(vec2(floor((vP.x+21.)/24.),step(7.,vP.z)));streetGlow*=lampZone<.22?.65:1.;float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=workColor(vec3(.035,.044,.055))*(1.-daylight)+workColor(base*vec3(.42,.33,.18))*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15&&optical>4.5){
   vec3 V=normalize(cam-vP);
@@ -272,7 +293,7 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  vec3 air=mix(sky,skyZenith,elevation)+skyGlow*skyWarm*glow*(1.-elevation);
  color=mix(color,workColor(clamp(air,0.,1.)),fog);gl_FragColor=vec4(filmFinish(toDisplay(color),1.),1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
-const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','grainPhase','grainScale','frameSize','grainTex','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','shadowVP','shadowTex','shadowStrength','shadowPixel','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','grainPhase','grainScale','frameSize','grainTex','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 
 // One depth-free sky triangle. World-space rays keep the horizon and solar
 // direction stationary as the observer looks around, even on a mobile screen.
@@ -2828,6 +2849,85 @@ function drawRail(cx,cz,hour){
  pose(0,0,0);
 }
 
+// Directional shadow pass. No procedural light sources nor manual shadow sprites.
+const shadowVert=`attribute vec3 p;attribute vec2 uv;
+uniform mat4 lightVP;uniform vec3 offset;uniform vec2 rot;varying vec2 vUV;
+void main(){vec3 wp=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;vUV=uv;gl_Position=lightVP*vec4(wp,1.);}`;
+const shadowFrag=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUV;uniform sampler2D tex;uniform float cutout;
+void main(){if(cutout>.5&&texture2D(tex,vUV).a<.42)discard;
+float z=clamp(gl_FragCoord.z,0.,.99998);vec2 e=fract(z*vec2(1.,255.));e.x-=e.y/255.;gl_FragColor=vec4(e,0.,1.);}`;
+const shadowStyle=document.querySelector('#shadowStyle');shadowStyle.onchange=()=>shadowStyle.blur();
+const shadowState={ready:false,size:0,last:-1e9,cx:1e9,cz:1e9,sun:[0,0,0],matrix:new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]),renders:0};
+function setupShadow(){
+ let s=shadowState;
+ try{
+  s.size=Math.min(innerWidth<750?1024:2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)||2048,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE)||2048);
+  s.program=gl.createProgram();gl.attachShader(s.program,shader(gl.VERTEX_SHADER,shadowVert));gl.attachShader(s.program,shader(gl.FRAGMENT_SHADER,shadowFrag));gl.linkProgram(s.program);
+  if(!gl.getProgramParameter(s.program,gl.LINK_STATUS))throw Error('shadow link');
+  s.a=gl.getAttribLocation(s.program,'p');s.uv=gl.getAttribLocation(s.program,'uv');
+  s.u={};for(let k of ['lightVP','tex','offset','rot','cutout'])s.u[k]=gl.getUniformLocation(s.program,k);
+  s.tex=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,s.tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,s.size,s.size,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  s.fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,s.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,s.tex,0);
+  s.depth=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,s.depth);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,s.size,s.size);
+  gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,s.depth);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('shadow framebuffer incomplete');
+  gl.useProgram(s.program);gl.uniform1i(s.u.tex,0);gl.useProgram(prog);gl.uniform1i(U.shadowTex,2);
+  s.ready=true;
+ }catch(e){console.warn('Projected shadow fallback:',String(e));shadowStyle.value='off';}
+ finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);gl.activeTexture(gl.TEXTURE0);gl.useProgram(prog);}
+}
+function shadowMatrix(cx,cz,sun,size){
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+ const L=norm(sun),R=norm(cross(Math.abs(L[1])>.97?[0,0,1]:[0,1,0],L)),V=cross(L,R);
+ const c=[cx,3.0,cz],half=49,depth=85,texel=2*half/size;
+ const rr=Math.round(dot(R,c)/texel)*texel,vv=Math.round(dot(V,c)/texel)*texel,ll=dot(L,c);
+ // Clip-space z grows away from the sun, matching depth comparison.
+ return new Float32Array([R[0]/half,V[0]/half,-L[0]/depth,0,R[1]/half,V[1]/half,-L[1]/depth,0,R[2]/half,V[2]/half,-L[2]/depth,0,-rr/half,-vv/half,ll/depth,1]);
+}
+function castShadow(m,x=0,y=0,z=0,angle=0){
+ const s=shadowState;if(!m.count||m.surface>2.5)return;
+ gl.uniform3f(s.u.offset,x,y,z);gl.uniform2f(s.u.rot,Math.cos(angle),Math.sin(angle));gl.uniform1f(s.u.cutout,m.foliage===1?1:0);
+ if(m.foliage===1)gl.bindTexture(gl.TEXTURE_2D,m.tex);
+ gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.enableVertexAttribArray(s.a);gl.vertexAttribPointer(s.a,3,gl.FLOAT,false,44,0);
+ gl.enableVertexAttribArray(s.uv);gl.vertexAttribPointer(s.uv,2,gl.FLOAT,false,44,24);gl.drawArrays(gl.TRIANGLES,0,m.count);
+}
+function renderSunShadow(cx,cz,air,hour,now){
+ const s=shadowState;
+ const sunUp=Math.sin((hour-6)/12*Math.PI);
+ const strength=s.ready&&shadowStyle.value!=='off'?Math.max(0,Math.min(1,sunUp/.23))*(1-air.cloud*.87)*.92:0;
+ if(strength<.035){gl.uniform1f(U.shadowStrength,0);gl.uniformMatrix4fv(U.shadowVP,false,s.matrix);return;}
+ // Static geometry is cached; nearby moving traffic triggers a limited refresh.
+ const moving=traffic.some(c=>Math.hypot(c.pos.x-cx,c.pos.z-cz)<34)||trains.some(t=>Math.abs(t.z-cz)<120);
+ const delta=Math.hypot(cx-s.cx,cz-s.cz),sunDelta=Math.hypot(...air.sun.map((v,i)=>v-s.sun[i]));
+ if(now-s.last>(moving?100:260)&&(delta>.38||sunDelta>.008||moving||s.last<0)||delta>8){
+  s.matrix=shadowMatrix(cx,cz,air.sun,s.size);s.last=now;s.cx=cx;s.cz=cz;s.sun=air.sun.slice();s.renders++;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,s.fb);gl.viewport(0,0,s.size,s.size);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(s.program);gl.uniformMatrix4fv(s.u.lightVP,false,s.matrix);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);
+  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1,1);
+  for(const m of batches)if(m!==contactMat&&m!==recessMat)castShadow(m);
+  for(const c of traffic){let p=c.pos;if(Math.hypot(p.x-cx,p.z-cz)>80)continue;for(const m of c.model.far.meshes)castShadow(m,p.x,0,p.z,p.angle);}
+  for(const c of parkedVehicles){let p=world([c.x,c.z]);if(Math.hypot(p[0]-cx,p[1]-cz)>80)continue;for(const m of c.model.far.meshes)castShadow(m,p[0],0,p[1],c.angle??Math.PI/2);}
+  for(const t of trains)for(let i=0;i<t.cars;i++){
+   const z=t.z-t.dir*i*CAR_SPACING,p=railPosition(t.track,z);if(Math.hypot(p[0]-cx,z-cz)>86)continue;
+   const a=railPosition(t.track,z-1),b=railPosition(t.track,z+1),out=i===t.cars-1?-t.dir:t.dir,angle=Math.atan2((b[1]-a[1])*out,(b[0]-a[0])*out);
+   const model=i===0||i===t.cars-1?railModels.cab:i%2===1?railModels.motor:railModels.trailer;
+   for(const m of model.solid)castShadow(m,p[0],RAIL_Y,p[1],angle);
+  }
+  gl.disable(gl.POLYGON_OFFSET_FILL);gl.disableVertexAttribArray(s.a);gl.disableVertexAttribArray(s.uv);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.useProgram(prog);
+ }
+ gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,s.tex);gl.activeTexture(gl.TEXTURE0);
+ gl.uniformMatrix4fv(U.shadowVP,false,s.matrix);gl.uniform1f(U.shadowStrength,strength);gl.uniform1f(U.shadowPixel,1/s.size);
+}
+setupShadow();
 function mul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[c*4+j]+=a[k*4+j]*b[c*4+k];return r}
 
 function perspective(f,aspect,near,far){let t=1/Math.tan(f/2);return [t/aspect,0,0,0,0,t,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
@@ -2883,6 +2983,7 @@ let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);clock.textContent=
 const filmic=renderStyle.value==="legacy"?0:renderStyle.value==="soft"?1:2,exposure=1.04+.12*(1.-light)+cl*.025;
 // Coarse temporal updates evoke film texture without a high-frequency flicker.
 const grainPhase=Math.floor(now/125)%32,grainScale=Math.max(1,cv.width/Math.max(1,innerWidth));
+renderSunShadow(x,z,air,hour,now);
 gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawSky(air,yaw,pitch,cv.width/cv.height,filmic,exposure,grainPhase,grainScale);gl.uniform1f(U.filmicMode,filmic);gl.uniform1f(U.exposure,exposure);gl.uniform1f(U.grainPhase,grainPhase);gl.uniform1f(U.grainScale,grainScale);gl.uniform2f(U.frameSize,cv.width,cv.height);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.skyZenith,air.zenith);gl.uniform3fv(U.skyGlow,air.glow);gl.uniform1f(U.skyWarm,air.warm);gl.uniform3fv(U.airTint,air.tint);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.lightTime,(now*.001)%600);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
 pose(0,0,0);for(let m of batches)if(m!==contactMat&&m!==recessMat)drawMesh(m);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawMesh(contactMat);drawMesh(recessMat);gl.depthMask(true);gl.disable(gl.BLEND);drawTraffic(x,z,hour);drawRail(x,z,hour);
