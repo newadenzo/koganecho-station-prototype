@@ -1,17 +1,17 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><select id="shadowStyle" aria-label="投影影"><option value="auto">投影影 自動</option><option value="off">投影影 なし</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><select id="shadowStyle" aria-label="投影影"><option value="auto">投影影 自動</option><option value="off">投影影 なし</option></select><select id="aoStyle" aria-label="アンビエントオクルージョン"><option value="auto">AO 自動</option><option value="off">AO なし</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
-const vert=`attribute vec3 p,n; attribute vec2 uv;attribute vec3 col;uniform mat4 vp,shadowVP;uniform vec3 offset,tint;uniform vec2 rot;varying vec3 vP,vN,vC,shadowCoord;varying vec2 vUV;void main(){vP=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;vN=vec3(n.x*rot.x-n.z*rot.y,n.y,n.x*rot.y+n.z*rot.x);vC=col*tint;vUV=uv;shadowCoord=(shadowVP*vec4(vP,1.)).xyz*.5+.5;gl_Position=vp*vec4(vP,1.);}`;
+const vert=`attribute vec3 p,n; attribute vec2 uv;attribute vec3 col;uniform mat4 vp,shadowVP;uniform vec3 offset,tint;uniform vec2 rot;varying vec3 vP,vN,vC,shadowCoord;varying vec2 vUV;varying float eyeDepth;void main(){vP=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;vN=vec3(n.x*rot.x-n.z*rot.y,n.y,n.x*rot.y+n.z*rot.x);vC=col*tint;vUV=uv;shadowCoord=(shadowVP*vec4(vP,1.)).xyz*.5+.5;gl_Position=vp*vec4(vP,1.);eyeDepth=gl_Position.w;}`;
 const derivativeSupport=!!gl.getExtension('OES_standard_derivatives'),gradSupport=derivativeSupport&&!!gl.getExtension('EXT_shader_texture_lod');
 const frag=(derivativeSupport?'#extension GL_OES_standard_derivatives : enable\n#define HAS_DERIVATIVE 1\n':'')+(gradSupport?'#extension GL_EXT_shader_texture_lod : enable\n#define HAS_GRADIENT 1\n':'')+`#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec3 vP,vN,vC,shadowCoord;varying vec2 vUV;uniform sampler2D tex,shadowTex;uniform float shadowStrength,shadowPixel;uniform vec3 cam,sky,sun,airTint,skyZenith,skyGlow;uniform float skyWarm;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface,paintWall,nightKind,foliage,lightMode,lightTime,optical;
+varying vec3 vP,vN,vC,shadowCoord;varying vec2 vUV;varying float eyeDepth;uniform sampler2D tex,shadowTex,aoTex,aoDepthTex;uniform float aoStrength;uniform float shadowStrength,shadowPixel;uniform vec3 cam,sky,sun,airTint,skyZenith,skyGlow;uniform float skyWarm;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface,paintWall,nightKind,foliage,lightMode,lightTime,optical;
 uniform vec3 photoMean;
 uniform float filmicMode,exposure,grainPhase,grainScale;
 uniform vec2 frameSize;
@@ -109,6 +109,14 @@ float sunVisibility(float ndl,float dist){
  float fade=smoothstep(.012,.10,edge)*(1.-smoothstep(30.,53.,dist));
  return mix(1.,sum*.2,shadowStrength*fade);
 }
+float ambientVisibility(){
+ if(aoStrength<.001||eyeDepth>30.)return 1.;
+ vec2 u=gl_FragCoord.xy/frameSize;
+ vec2 d=texture2D(aoDepthTex,u).rg;float z=(d.r+d.g/255.)*64.;
+ // Do not smear an occluded foreground edge onto a more distant wall.
+ float agree=1.-smoothstep(.10,.37+eyeDepth*.018,abs(z-eyeDepth));
+ return mix(1.,texture2D(aoTex,u).r,agree*aoStrength*(1.-smoothstep(17.,30.,eyeDepth)));
+}
 void main(){
  float distanceToEye=length(vP-cam);
  if(vehicleSurface>2.5){
@@ -198,9 +206,10 @@ void main(){
   base*=vec3(1.-stain,1.-stain*1.035,1.-stain*1.075);
  }
 float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float direct=sunVisibility(d,distanceToEye);
- float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49*direct))*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+min(filmicMode,1.)*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
+ float ambient=ambientVisibility();
+ float shade=((.27+daylight*(.48+cloud*.08))*ambient+daylight*(1.-cloud*.84)*d*.49*direct)*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+min(filmicMode,1.)*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
  // Cool shadow tint: keep surface pigments, only tint unlit/recessed faces.
- float coolAO=clamp((1.-d)*.55+(1.-under)*.60+wall*low*.10+(1.-direct)*.22,0.,1.)*daylight*(1.-cloud*.30);
+ float coolAO=clamp((1.-d)*.55+(1.-under)*.60+wall*low*.10+(1.-direct)*.22+(1.-ambient)*.15,0.,1.)*daylight*(1.-cloud*.30);
  color*=workColor(mix(vec3(1.),mix(vec3(.89,.95,1.025),vec3(.97,.97,1.),skyWarm),coolAO));
  float dark=(1.-smoothstep(.16,.74,daylight));
  // Interior light through glass, never an emitting canvas awning.
@@ -293,7 +302,7 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  vec3 air=mix(sky,skyZenith,elevation)+skyGlow*skyWarm*glow*(1.-elevation);
  color=mix(color,workColor(clamp(air,0.,1.)),fog);gl_FragColor=vec4(filmFinish(toDisplay(color),1.),1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
-const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','shadowVP','shadowTex','shadowStrength','shadowPixel','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','grainPhase','grainScale','frameSize','grainTex','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','shadowVP','shadowTex','shadowStrength','shadowPixel','aoTex','aoDepthTex','aoStrength','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','grainPhase','grainScale','frameSize','grainTex','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 
 // One depth-free sky triangle. World-space rays keep the horizon and solar
 // direction stationary as the observer looks around, even on a mobile screen.
@@ -1514,20 +1523,38 @@ box(TOWER_X,14.6,TOWER_Z,TOWER_W+.15,.25,TOWER_D+.12,concrete,[.87,.86,.80]);
 for(let x of [-2.45,1.48]){box(x,0,-4.1,.105,4.2,.12,agedSteel,[.65,.62,.52]);box(x,0,-4.1,.17,.38,.17,agedSteel,[.58,.48,.38]);box(x,3.27,-4.1,.13,.12,.14,agedSteel,[.68,.55,.43]);}beam([-2.45,4.12,-4.1],[1.48,4.12,-4.1],.13,agedSteel,[.70,.64,.52]);box(-.485,3.39,-4.1,3.93,.78,.13,agedSteel,[.78,.72,.59]);faceZ(-.485,3.44,-4.018,3.83,.68,gate);faceZ(-.485,3.44,-4.182,3.83,.68,gate,[1,1,1],-1);
 for(let i=0;i<10;i++){let x=-2.25+i*.392;beam([x,3.42,-4.1],[x,3.28,-4.1],.035,agedSteel,[.69,.60,.48]);box(x,2.81,-4.1,.365,.5,.1,utilityEnamel,rgb(palette[i%6]).map(v=>v*.86));faceZ(x,2.85,-4.032,.335,.42,plaques[i]);faceZ(x,2.85,-4.168,.335,.42,plaques[i],[1,1,1],-1)}
 // street buildings corners and background
-const avenueSignsStats={wide:0,small:0,vertical:0,entrance:0,none:0};
+const avenueSignsStats={wide:0,small:0,vertical:0,entrance:0,none:0},avenueMountStats={wall:0,blade:0,izutsu:0};
+function mountedAvenueSign(x,z,w,h,side,m,title){
+ const y=2.44+(0.42-h)*.5,zz=z+side*.021;
+ // Solid shallow mounting plate aligned with the façade, with four small fixings.
+ box(x,y-.025,zz,w+.09,h+.05,.077,agedSteel,[.67,.62,.53]);
+ faceZ(x,y,zz+side*.041,w,h,m,[1,1,1],side);
+ for(let xx of [x-w/2-.022,x+w/2+.022])for(let yy of [y+.04,y+h-.04])box(xx,yy,zz+side*.042,.025,.025,.015,galvanized,[.64,.62,.55]);
+ avenueMountStats.wall++;if(title==='井筒屋')avenueMountStats.izutsu++;
+}
+function mountedBlade(x,z,side,m){
+ const y=2.40,cz=z+side*.27;
+ box(x,y,cz,.085,1.26,.50,agedSteel,[.64,.60,.51]);
+ for(let sx of [-1,1])faceX(x+sx*.046,y+.035,cz,.44,1.19,m,[.93,.92,.87],sx);
+ for(let yy of [y+.12,y+1.14]){
+  beam([x,yy,z-side*.026],[x,yy,cz],.045,agedSteel,[.57,.54,.48]);
+  box(x,yy-.065,z-side*.015,.14,.15,.045,agedSteel,[.64,.58,.48]);
+ }
+ avenueMountStats.blade++;
+}
 const avenuePalettes=[['#dbd6bd','#433e37'],['#586d81','#eee6d3'],['#8b493b','#f1e2c7'],['#667b5c','#ece6cb'],['#e0cb83','#64452c'],['#444744','#e4ddc5'],['#c7c7c1','#334a54'],['#a46e54','#f0e2c9'],['#536e77','#e6daca']];
 function avenueSign(x,z,w,side,seedX=x){
  const orig=pick(['喫茶','井筒屋','食堂','薬局','そば・うどん','カラオケ']); // unchanged global RNG draw
  const R=plantRandom(plantKey(seedX,2.45,z,61498)),k=R(),colors=avenuePalettes[Math.floor(R()*avenuePalettes.length)],style=Math.floor(R()*6),title=orig==='喫茶'&&R()<.35?'COFFEE':orig==='カラオケ'&&R()<.30?'KARAOKE':orig;
  const m=sign(title,colors[0],colors[1],.17,'',style); // same original noise call, even when unused
  if(k<.21){avenueSignsStats.none++;return;}
- if(k<.43){avenueSignsStats.small++;let sw=w*(.29+R()*.25),cx=x+(R()-.5)*(w-sw)*.72,sy=2.31+R()*.31,sh=.31+R()*.21;faceZ(cx,sy,z,sw,sh,m,[1,1,1],side);return;}
+ if(k<.43){avenueSignsStats.small++;let sw=w*(.29+R()*.25),cx=x+(R()-.5)*(w-sw)*.72,sy=2.31+R()*.31,sh=.31+R()*.21;mountedAvenueSign(cx,z,sw,Math.min(.39,sh),side,m,orig);return;}
  if(k<.57){avenueSignsStats.vertical++;const txt=orig==='そば・うどん'?'そば':orig;
   remake(m,128,256,(c,ww,hh)=>{c.fillStyle=colors[0];c.fillRect(0,0,ww,hh);c.strokeStyle=colors[1];c.lineWidth=3;c.strokeRect(5,5,ww-10,hh-10);c.fillStyle=colors[1];c.font=letterFont(style,Math.min(43,Math.floor(210/txt.length)));c.textAlign='center';c.textBaseline='middle';[...txt].forEach((ch,j)=>c.fillText(ch,ww/2,hh/2+(j-(txt.length-1)/2)*Math.min(47,205/txt.length)));signWear(c,ww,hh,410+style,.8);});
-  faceZ(x+(R()<.5?-1:1)*(w*.37),1.16+R()*.25,z,.55,1.26,m,[1,1,1],side);return;
+  let direction=R()<.5?-1:1;R();mountedBlade(x+direction*(w*.5-.13),z,side,m);return;
  }
- if(k<.72){avenueSignsStats.entrance++;faceZ(x+(R()-.5)*w*.48,1.82+R()*.30,z,Math.min(1.90,w*.30),.35,m,[1,1,1],side);return;}
- avenueSignsStats.wide++;const sw=w*(.60+R()*.27);faceZ(x+(R()-.5)*(w-sw)*.54,2.34+R()*.31,z,sw,.37+R()*.29,m,[1,1,1],side);
+ if(k<.72){avenueSignsStats.entrance++;let cx=x+(R()-.5)*w*.48;R();mountedAvenueSign(cx,z,Math.min(1.90,w*.30),.32,side,m,orig);return;}
+ avenueSignsStats.wide++;const sw=w*(.60+R()*.27);let cx=x+(R()-.5)*(w-sw)*.54;R();let sh=.37+R()*.29;mountedAvenueSign(cx,z,sw,Math.min(.40,sh),side,m,orig);
 }
 function building(x,z,w,d,h,front){box(x,0,z,w,h,d,rand()<.5?tile:stucco,[ri(.76,1),ri(.76,.95),ri(.71,.87)],4,3,true);for(let y=2.9;y<h-1;y+=2.5){for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=1.85){faceZ(xx,y,z-d/2-.015,1.1,1.25,win,[.9,.9,.83],-1);faceZ(xx,y,z+d/2+.015,1.1,1.25,win)}for(let zz=z-d/2+1;zz<z+d/2-.5;zz+=1.85){faceX(x-w/2-.015,y,zz,1.1,1.25,win,[.9,.9,.83],-1);faceX(x+w/2+.015,y,zz,1.1,1.25,win)}}if(front){for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=2)faceZ(xx,.15,z+(front>0?d/2+.02:-d/2-.02),1.8,2.25,glass,[.88,.9,.87],front);avenueSign(x,z+(front>0?d/2+.036:-d/2-.036),w,front)}}
 building(-15.8,-7.35,11.1,13,15.5,1);
@@ -2928,6 +2955,118 @@ function renderSunShadow(cx,cz,air,hour,now){
  gl.uniformMatrix4fv(U.shadowVP,false,s.matrix);gl.uniform1f(U.shadowStrength,strength);gl.uniform1f(U.shadowPixel,1/s.size);
 }
 setupShadow();
+// Screen-space ambient occlusion, WebGL1 RGBA depth + octahedral view normal.
+// No depth-texture extension, no framebuffer copy, no modification to geometry.
+const aoGeomVert=`attribute vec3 p,n;attribute vec2 uv;uniform mat4 vp,viewMat;uniform vec3 offset;uniform vec2 rot;
+varying vec2 vUV;varying vec3 vNorm;varying float vDepth;
+void main(){vec3 wp=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;
+vec3 wn=vec3(n.x*rot.x-n.z*rot.y,n.y,n.x*rot.y+n.z*rot.x);
+vNorm=(viewMat*vec4(wn,0.)).xyz;vUV=uv;gl_Position=vp*vec4(wp,1.);vDepth=gl_Position.w;}`;
+const aoGeomFrag=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 vUV;varying vec3 vNorm;varying float vDepth;uniform sampler2D tex;uniform float cutout;
+vec2 octWrap(vec2 v){return (1.-abs(v.yx))*vec2(v.x>=0.?1.:-1.,v.y>=0.?1.:-1.);}
+vec2 octEncode(vec3 n){n/=max(.0001,abs(n.x)+abs(n.y)+abs(n.z));vec2 u=n.z>=0.?n.xy:octWrap(n.xy);return u*.5+.5;}
+void main(){if(cutout>.5&&texture2D(tex,vUV).a<.42)discard;
+float z=clamp(vDepth/64.,0.,.9999);vec2 e=fract(z*vec2(1.,255.));e.x-=e.y/255.;
+gl_FragColor=vec4(e,octEncode(normalize(vNorm)));}`;
+const aoQuadVert=`attribute vec2 screen;varying vec2 uv;void main(){uv=screen*.5+.5;gl_Position=vec4(screen,0.,1.);}`;
+const aoQuadFrag=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 uv;uniform sampler2D depthNorm;uniform vec2 pixel,projScale;
+float zDepth(vec4 d){return (d.r+d.g/255.)*64.;}
+vec3 viewPos(vec2 u,float d){return vec3((u*2.-1.)*d/projScale,-d);}
+vec3 octDecode(vec2 f){vec2 u=f*2.-1.;vec3 n=vec3(u,1.-abs(u.x)-abs(u.y));float t=clamp(-n.z,0.,1.);n.xy+=vec2(n.x>=0.?-t:t,n.y>=0.?-t:t);return normalize(n);}
+void main(){
+ vec4 src=texture2D(depthNorm,uv);float d=zDepth(src);
+ if(d>=29.9||d<.15){gl_FragColor=vec4(1.);return;}
+ vec3 P=viewPos(uv,d),N=octDecode(src.ba);
+ float radius=.80,occ=0.,weights=0.;
+ // 12 deterministic spiral taps. Angle shifts by a constant per ring, not frame.
+ // Physical radius, angular bias and range cutoff prevent a long grey halo.
+ for(int i=0;i<12;i++){
+  float k=float(i),a=k*2.399963;
+  float r=.20+.80*sqrt((k+.5)/12.);
+  vec2 span=projScale*(radius/max(d,.35))*.5;
+  vec2 o=vec2(cos(a),sin(a))*r*span;
+  // Avoid sampling the identical low-resolution pixel.
+  if(length(o/pixel)<1.25)continue;
+  vec2 q=uv+o;if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)continue;
+  float z=zDepth(texture2D(depthNorm,q));
+  vec3 v=viewPos(q,z)-P;float len=length(v);
+  float range=1.-smoothstep(.40,1.10,len);
+  float angle=max(0.,dot(N,v)/max(.024,len)-.14);
+  occ+=angle*range;weights+=1.;
+ }
+ float ao=1.-clamp(occ/max(weights,1.)*1.85,0.,.46);
+ gl_FragColor=vec4(vec3(ao),1.);
+}`;
+const aoStyle=document.querySelector('#aoStyle');aoStyle.onchange=()=>aoStyle.blur();
+const aoState={ready:false,w:0,h:0,renders:0};
+function makeAOProgram(v,f,attrs,uniforms){
+ const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('AO link');
+ let a={},u={};for(const k of attrs)a[k]=gl.getAttribLocation(p,k);for(const k of uniforms)u[k]=gl.getUniformLocation(p,k);return {p,a,u};
+}
+function setupAO(){try{
+ let a=aoState;
+ a.geom=makeAOProgram(aoGeomVert,aoGeomFrag,['p','n','uv'],['vp','viewMat','offset','rot','tex','cutout']);
+ a.quad=makeAOProgram(aoQuadVert,aoQuadFrag,['screen'],['depthNorm','pixel','projScale']);
+ a.geomTex=gl.createTexture();a.aoTex=gl.createTexture();a.geomFB=gl.createFramebuffer();a.aoFB=gl.createFramebuffer();a.rb=gl.createRenderbuffer();
+ a.buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,a.buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ gl.useProgram(a.geom.p);gl.uniform1i(a.geom.u.tex,0);
+ gl.useProgram(a.quad.p);gl.uniform1i(a.quad.u.depthNorm,3);
+ gl.useProgram(prog);gl.uniform1i(U.aoDepthTex,3);gl.uniform1i(U.aoTex,4);a.ready=true;
+ }catch(e){console.warn('AO fallback',String(e));aoStyle.value='off';aoState.ready=false;}finally{gl.useProgram(prog);gl.activeTexture(gl.TEXTURE0);}
+}
+function resizeAO(){
+ let a=aoState,scale=Math.min(innerWidth<750?.38:.50,720/cv.width,430/cv.height),w=Math.max(1,Math.round(cv.width*scale)),h=Math.max(1,Math.round(cv.height*scale));
+ if(w===a.w&&h===a.h)return true;
+ try{a.w=w;a.h=h;
+ for(const [unit,tex,fb,filter] of [[gl.TEXTURE3,a.geomTex,a.geomFB,gl.NEAREST],[gl.TEXTURE4,a.aoTex,a.aoFB,gl.LINEAR]]){
+  gl.activeTexture(unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+  if(fb===a.geomFB){gl.bindRenderbuffer(gl.RENDERBUFFER,a.rb);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,w,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,a.rb);}
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('AO framebuffer');
+ }
+ return true;
+ }catch(e){console.warn('AO framebuffer fallback',String(e));a.ready=false;aoStyle.value='off';return false;}
+ finally{gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);gl.activeTexture(gl.TEXTURE0);}
+}
+function aoGeometry(m,x=0,y=0,z=0,angle=0){
+ if(!m.count||m.surface>2.5)return;
+ const g=aoState.geom;gl.uniform3f(g.u.offset,x,y,z);gl.uniform2f(g.u.rot,Math.cos(angle),Math.sin(angle));gl.uniform1f(g.u.cutout,m.foliage===1?1:0);
+ if(m.foliage===1)gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);
+ for(const [k,size,off] of [['p',3,0],['n',3,12],['uv',2,24]]){gl.enableVertexAttribArray(g.a[k]);gl.vertexAttribPointer(g.a[k],size,gl.FLOAT,false,44,off);}
+ gl.drawArrays(gl.TRIANGLES,0,m.count);
+}
+function renderAO(cx,cy,cz,yaw,pitch){
+ let a=aoState;
+ if(!a.ready||aoStyle.value==='off'||!resizeAO()){gl.uniform1f(U.aoStrength,0);return;}
+ const V=view(cx,cy,cz,yaw,pitch),P=perspective(Math.PI/3.05,cv.width/cv.height,.08,285),VP=mul(P,V),g=a.geom,q=a.quad;a.renders++;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,a.geomFB);gl.viewport(0,0,a.w,a.h);gl.clearColor(1,1,.5,.5);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(g.p);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.disable(gl.BLEND);gl.uniformMatrix4fv(g.u.vp,false,VP);gl.uniformMatrix4fv(g.u.viewMat,false,new Float32Array(V));
+ for(const m of batches)if(m!==contactMat&&m!==recessMat)aoGeometry(m);
+ for(const c of traffic){let p=c.pos;if(Math.hypot(p.x-cx,p.z-cz)<35)for(const m of c.model.meshes)aoGeometry(m,p.x,0,p.z,p.angle);}
+ for(const c of parkedVehicles){let p=world([c.x,c.z]);if(Math.hypot(p[0]-cx,p[1]-cz)<35)for(const m of c.model.meshes)aoGeometry(m,p[0],0,p[1],c.angle??Math.PI/2);}
+ for(const t of trains)for(let i=0;i<t.cars;i++){const z=t.z-t.dir*i*CAR_SPACING,p=railPosition(t.track,z);if(Math.hypot(p[0]-cx,z-cz)>40)continue;const aa=railPosition(t.track,z-1),b=railPosition(t.track,z+1),out=i===t.cars-1?-t.dir:t.dir,angle=Math.atan2((b[1]-aa[1])*out,(b[0]-aa[0])*out);const m=i===0||i===t.cars-1?railModels.cab:i%2===1?railModels.motor:railModels.trailer;for(const mesh of m.solid)aoGeometry(mesh,p[0],RAIL_Y,p[1],angle);}
+ for(const k of ['p','n','uv'])gl.disableVertexAttribArray(g.a[k]);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,a.aoFB);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.useProgram(q.p);
+ gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,a.geomTex);gl.activeTexture(gl.TEXTURE0);
+ gl.uniform2f(q.u.pixel,1/a.w,1/a.h);gl.uniform2f(q.u.projScale,P[0],P[5]);gl.bindBuffer(gl.ARRAY_BUFFER,a.buf);gl.enableVertexAttribArray(q.a.screen);gl.vertexAttribPointer(q.a.screen,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.disableVertexAttribArray(q.a.screen);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);
+ gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,a.aoTex);gl.activeTexture(gl.TEXTURE0);
+ gl.uniform1f(U.aoStrength,.76);
+}
+setupAO();
 function mul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[c*4+j]+=a[k*4+j]*b[c*4+k];return r}
 
 function perspective(f,aspect,near,far){let t=1/Math.tan(f/2);return [t/aspect,0,0,0,0,t,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
@@ -2983,7 +3122,7 @@ let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);clock.textContent=
 const filmic=renderStyle.value==="legacy"?0:renderStyle.value==="soft"?1:2,exposure=1.04+.12*(1.-light)+cl*.025;
 // Coarse temporal updates evoke film texture without a high-frequency flicker.
 const grainPhase=Math.floor(now/125)%32,grainScale=Math.max(1,cv.width/Math.max(1,innerWidth));
-renderSunShadow(x,z,air,hour,now);
+renderSunShadow(x,z,air,hour,now);renderAO(x,y,z,yaw,pitch);
 gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawSky(air,yaw,pitch,cv.width/cv.height,filmic,exposure,grainPhase,grainScale);gl.uniform1f(U.filmicMode,filmic);gl.uniform1f(U.exposure,exposure);gl.uniform1f(U.grainPhase,grainPhase);gl.uniform1f(U.grainScale,grainScale);gl.uniform2f(U.frameSize,cv.width,cv.height);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.skyZenith,air.zenith);gl.uniform3fv(U.skyGlow,air.glow);gl.uniform1f(U.skyWarm,air.warm);gl.uniform3fv(U.airTint,air.tint);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.lightTime,(now*.001)%600);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
 pose(0,0,0);for(let m of batches)if(m!==contactMat&&m!==recessMat)drawMesh(m);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawMesh(contactMat);drawMesh(recessMat);gl.depthMask(true);gl.disable(gl.BLEND);drawTraffic(x,z,hour);drawRail(x,z,hour);
