@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
@@ -319,10 +319,14 @@ for(let x of [1.49,11.78]){
 for(let z=-EXTENT;z<EXTENT;z+=2.3)for(let x of [2.1,11.1]){if(z>NEG_START-2.3&&z<POS_START)continue;
  box(x,6.8,z,.075,.78,.08,metal,[.78,.8,.74]);box(x,7.48,z+1.15,.075,.075,2.31,metal,[.75,.78,.73]);}
 for(let z=-EXTENT;z<EXTENT;z+=5)for(let x of [4.2,8.9])for(let q of [-.65,.65])box(x+q,6.85,z+2.5,.11,.12,5.02,metal,[.7,.65,.55]);
-for(let z=19;z<40;z+=4.5)box(6.7,6.85,z,.12,2.4,.12,metal,[.65,.82,.84]);
-box(6.7,9.15,29,6.2,.19,26,metal,[.58,.69,.70]);
-for(let z=-280;z<EXTENT;z+=23){box(1.3,6.9,z,.14,3.8,.14,metal,[.65,.68,.66]);box(12,6.9,z,.14,3.8,.14,metal,[.65,.68,.66]);beam([1.3,10.35,z],[12,10.35,z],.12,metal,[.77,.79,.72]);}
-for(let z=-EXTENT;z<EXTENT;z+=5)for(let x of [4.1,8.9])beam([x,9.2,z],[x,9.2,z+5],.025,plain,[.19,.20,.19]);
+// Island platform between the two active tracks: clearance for 2.72m car bodies.
+// Platform edge, tactile strip, canopy and catenary above the train envelope.
+box(6.55,6.88,91.5,1.64,.83,145,concrete,[.83,.82,.77],1,48);
+for(let side of [-1,1])box(6.55+side*.70,7.71,91.5,.13,.025,145,plain,[.77,.65,.33]);
+for(let z=19;z<40;z+=4.5)box(6.55,7.71,z,.12,3.17,.12,metal,[.65,.82,.84]);
+box(6.55,10.88,29,1.82,.19,26,metal,[.58,.69,.70]);
+for(let z=-280;z<EXTENT;z+=23){box(1.3,6.9,z,.14,4.95,.14,metal,[.65,.68,.66]);box(12,6.9,z,.14,4.95,.14,metal,[.65,.68,.66]);beam([1.3,11.75,z],[12,11.75,z],.12,metal,[.77,.79,.72]);}
+for(let z=-EXTENT;z<EXTENT;z+=5)for(let x of [4.2,8.9])beam([x,11.25,z],[x,11.25,z+5],.025,plain,[.19,.20,.19]);
 
 // station concourse sits behind the three abutment openings, clear of the parallel footpath
 box(6.7,0,21.2,8.6,4.9,8.8,stationBrick,[.91,.89,.84],3,2,true);
@@ -706,19 +710,170 @@ function drawTraffic(cx,cz){
   pose(p[0],h.y,p[1],h.angle,tint);drawMesh(h.ped?pedBulb:signalBulb);}
  pose(0,0,0);
 }
+// Railroad service — original period-inspired red/ivory commuter rolling stock.
+const TRAIN_TRACKS=[4.2,8.9],CAR_LENGTH=18.0,CAR_SPACING=18.25,RAIL_Y=6.97;
+function railcar(cab=false,panto=false){
+ const m=dynamicBatch(plain),g=dynamicBatch(glass),win=dynamicBatch(plain),l=dynamicBatch(lampMat);
+ const red=[.77,.125,.105],redTop=[.69,.12,.105],ivory=[.94,.90,.78],rubber=[.14,.15,.14],grey=[.57,.58,.55],dark=[.25,.26,.24],W=2.72,L=17.70;
+ // Two bogies, black underframe, equipment cases and steel wheelsets.
+ for(const x of [-5.75,5.75]){
+  box(x,.37,0,2.5,.39,2.05,m,dark);
+  for(const dx of [-.83,.83])for(const z of [-.65,.65])wheel(m,x+dx,z,.38,.15);
+  for(const z of [-.91,.91])box(x,.48,z,2.72,.38,.13,m,[.23,.25,.24]);
+ }
+ box(0,.69,0,L-.25,.28,2.39,m,dark);
+ for(const a of [-3.3,0,3.3])box(a,.39,0,1.85,.32,1.68,m,[.29,.30,.28]);
+ // Carbody and conspicuous 1990s red paint / narrow ivory belt.
+ box(0,.97,0,L,2.48,W,m,red);
+ box(0,3.45,0,L-.20,.12,W-.24,m,redTop);
+ box(0,3.57,0,L-.38,.12,W-.50,m,grey);
+ for(const side of [-1,1]){
+  const z=side*(W/2);
+  box(0,1.93,z+side*.007,L-.02,.28,.022,m,ivory);
+  box(0,1.01,z+side*.012,L-.08,.07,.026,m,[.55,.10,.08]);
+  // Three pairs of sliding doors. Each has a metal seam and glass inset.
+  const doors=[-5.55,0,5.55];
+  for(const x of doors){
+   box(x,1.04,z+side*.014,1.42,2.24,.028,m,[.69,.105,.09]);
+   box(x,1.09,z+side*.03,.03,2.14,.020,m,[.26,.15,.14]);
+   for(const off of [-.34,.34]){
+    box(x+off,2.23,z+side*.034,.48,.76,.026,m,rubber);
+    faceZ(x+off,2.29,z+side*.051,.39,.63,g,[.81,.87,.85],side);
+   }
+   box(x,1.93,z+side*.048,1.38,.28,.022,m,ivory);
+  }
+  // Separate recessed-looking window surrounds, aluminum frames and panes.
+  const centers=cab?[-7.45,-3.62,-2.12,2.12,3.62,7.2]:[-7.43,-3.65,-2.12,2.12,3.65,7.43];
+  for(const x of centers){
+   const w=Math.abs(x)>7?1.01:1.27;
+   box(x,2.20,z+side*.012,w+.11,.93,.025,m,rubber);
+   box(x,2.24,z+side*.028,w,.85,.022,m,[.65,.66,.62]);
+   faceZ(x,2.29,z+side*.041,w-.12,.74,g,[.86,.92,.88],side);
+   faceZ(x,2.30,z+side*.043,w-.16,.70,win,[.22,.28,.25],side);
+   box(x,2.25,z+side*.051,.038,.83,.025,m,[.63,.65,.62]);
+  }
+  for(const x of [-8.55,8.55])box(x,1.04,z+side*.022,.038,2.31,.024,m,[.35,.12,.10]);
+ }
+ // Roof-mounted cooling equipment, ventilators and a diamond pantograph.
+ for(const x of [-5.28,0,5.28]){
+  box(x,3.63,0,2.08,.22,1.48,m,[.61,.62,.59]);
+  for(let j=0;j<7;j++)box(x-0.8+j*.26,3.84,0,.065,.025,1.17,m,[.39,.42,.40]);
+ }
+ if(panto){
+  box(-3.05,3.65,0,1.15,.11,1.02,m,dark);
+  for(const z of [-.32,.32]){
+   const A=[-3.5,3.77,z],B=[-2.80,3.99,z],C=[-3.5,4.25,z],D=[-4.20,3.99,z];
+   beam(A,B,.045,m,dark);beam(B,C,.045,m,dark);beam(C,D,.045,m,dark);beam(D,A,.045,m,dark);
+  }
+  beam([-3.5,4.26,-.72],[-3.5,4.26,.72],.055,m,[.25,.25,.23]);
+ }
+ for(const end of [-1,1]){
+  let x=end*L/2;
+  box(x+end*.035,1.93,0,.06,.28,W-.05,m,ivory);
+  if(cab&&end===1){
+   // Characteristic squared cab, destination panel, three front window sections.
+   box(x+.036,2.22,0,.08,1.0,2.48,m,rubber);
+   for(const z of [-.77,0,.77])faceX(x+.081,2.29,z,.68,.81,g,[.82,.87,.85],1);
+   box(x+.04,3.25,0,.09,.21,1.08,m,[.11,.14,.13]);
+   box(x+.10,3.30,-.31,.028,.10,.36,m,[.89,.81,.65]);
+   box(x+.10,3.30,.30,.028,.10,.32,m,[.68,.73,.65]);
+   for(const z of [-.96,.96]){
+    box(x+.04,1.53,z,.09,.30,.30,m,[.25,.26,.24]);
+    box(x+.096,1.58,z,.026,.20,.20,l,[1,1,1]);
+   }
+   box(x+.03,1.05,0,.12,.25,1.67,m,[.42,.43,.4]);
+  }else{
+   box(x+end*.045,1.08,0,.09,2.18,.95,m,rubber);
+   faceX(x+end*.097,1.70,0,.48,.69,g,[.62,.66,.64],end);
+  }
+  box(x+end*.14,.59,0,.27,.19,.66,m,dark);
+ }
+ return {solid:[m,g].map(uploadMesh),windows:uploadMesh(win),lamps:l.v.length?uploadMesh(l):null};
+}
+const railModels={cab:railcar(true,false),motor:railcar(false,true),trailer:railcar(false,false)};
+let railRandomSeed=19961224;
+function railRand(){railRandomSeed=(Math.imul(railRandomSeed,1664525)+1013904223)>>>0;return railRandomSeed/4294967296;}
+const RAIL_START=-430,RAIL_END=430;
+let trains=[],railClock=0,railNext=20,railDirection=-1;
+const railStats={spawned:0,stopped:0,passed:0,departed:0,removed:0};
+function makeTrain(dir,local,cars,initial){
+ const track=dir===1?TRAIN_TRACKS[0]:TRAIN_TRACKS[1];
+ const stop=mapZ(19)+CAR_LENGTH*.5+(dir===1?(cars-1)*CAR_SPACING:0);
+ const t={dir,track,local,cars,z:initial??(dir===1?RAIL_START:RAIL_END),v:local?17:22,stop,state:'run',dwell:0,crossed:false};
+ trains.push(t);railStats.spawned++;return t;
+}
+// Start with one approaching train so the railway is alive within seconds.
+makeTrain(1,false,6,-100);
+function railUpdate(dt,hour){
+ railClock+=dt;
+ if(railClock>=railNext){
+  const dir=railDirection;
+  // No second train on an occupied track: simple reliable headway.
+  if(!trains.some(t=>t.dir===dir)){
+   const local=railRand()<.68,cars=local?(railRand()<.55?4:6):(railRand()<.45?6:8);
+   makeTrain(dir,local,cars);railDirection=-dir;
+   railNext=railClock+40+railRand()*50;
+  }else railNext=railClock+4;
+ }
+ for(const t of trains){
+  if(t.state==='dwell'){
+   t.dwell-=dt;
+   if(t.dwell<=0){t.state='depart';railStats.departed++;}
+   continue;
+  }
+  const distance=(t.stop-t.z)*t.dir;
+  const limit=t.local?18:23;
+  let target=limit;
+  if(t.local&&t.state==='run'){
+   target=Math.min(limit,Math.sqrt(2*1.15*Math.max(0,distance)));
+   if(distance<=.08){t.z=t.stop;t.v=0;t.state='dwell';t.dwell=15+railRand()*7;railStats.stopped++;continue;}
+  }
+  t.v+=Math.max(-1.25*dt,Math.min(.86*dt,target-t.v));
+  const travel=t.local&&t.state==='run'?Math.min(distance,Math.max(.015,t.v)*dt):t.v*dt;
+  t.z+=t.dir*travel;
+  if(!t.crossed&&((t.dir>0&&t.z>=mapZ(7))||(t.dir<0&&t.z<=mapZ(7)))){railStats.passed++;t.crossed=true;}
+ }
+ trains=trains.filter(t=>{
+  const tail=t.z-t.dir*(t.cars-1)*CAR_SPACING;
+  const gone=t.dir===1?tail>RAIL_END+20:tail<RAIL_START-20;
+  if(gone)railStats.removed++;
+  return !gone;
+ });
+}
+function railPosition(track,z){
+ const raw=unmapZ(z);return [track+bend(raw),z];
+}
+function drawRail(cx,cz,hour){
+ const night=hour>=18.5||hour<6.0;
+ for(const t of trains){
+  for(let i=0;i<t.cars;i++){
+   const z=t.z-t.dir*i*CAR_SPACING,p=railPosition(t.track,z);
+   if(Math.hypot(p[0]-cx,z-cz)>248)continue;
+   const a=railPosition(t.track,z-1),b=railPosition(t.track,z+1);
+   const outward=i===t.cars-1?-t.dir:t.dir;
+   const angle=Math.atan2((b[1]-a[1])*outward,(b[0]-a[0])*outward);
+   const model=i===0||i===t.cars-1?railModels.cab:i%2===1?railModels.motor:railModels.trailer;
+   pose(p[0],RAIL_Y,p[1],angle);for(const m of model.solid)drawMesh(m);
+   if(night){model.windows.emit=.48;pose(p[0],RAIL_Y,p[1],angle,[2.45,2.10,1.55]);drawMesh(model.windows);}
+   if(model.lamps){pose(p[0],RAIL_Y,p[1],angle,i===0?[1,.96,.78]:[.9,.09,.055]);drawMesh(model.lamps);}
+  }
+ }
+ pose(0,0,0);
+}
+
 function mul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)r[c*4+j]+=a[k*4+j]*b[c*4+k];return r}
 
 function perspective(f,aspect,near,far){let t=1/Math.tan(f/2);return [t/aspect,0,0,0,0,t,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
 function view(x,y,z,yaw,pitch){let F=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];let R=[Math.cos(yaw),0,Math.sin(yaw)], V=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),Math.cos(yaw)*Math.sin(pitch)];let dot=(v)=>v[0]*x+v[1]*y+v[2]*z;return [R[0],V[0],-F[0],0,R[1],V[1],-F[1],0,R[2],V[2],-F[2],0,-dot(R),-dot(V),dot(F),1]}
-const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let viewpoint=document.querySelector('#viewpoint');viewpoint.onchange=()=>{let presets={'1':[-1.2,1.1,Math.PI+.27],'2':[-39,7,Math.PI/2],'3':[-67,7,Math.PI/2],'4':[-.55,-1.5,0],'5':[-2.3,4.0,Math.PI/2],'6':[24.2,5.5,Math.PI/2],'7':[51,5.5,-Math.PI/2]};let p=presets[viewpoint.value];if(p){x=p[0];z=mapZ(p[1]);yaw=p[2];pitch=0;phase=0;groundY=0;}viewpoint.value='';viewpoint.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let viewpoint=document.querySelector('#viewpoint');viewpoint.onchange=()=>{let presets={'1':[-1.2,1.1,Math.PI+.27],'2':[-39,7,Math.PI/2],'3':[-67,7,Math.PI/2],'4':[-.55,-1.5,0],'5':[-2.3,4.0,Math.PI/2],'6':[24.2,5.5,Math.PI/2],'7':[51,5.5,-Math.PI/2],'8':[-23,7,Math.PI/2]};let p=presets[viewpoint.value];if(p){x=p[0];z=mapZ(p[1]);yaw=p[2];pitch=viewpoint.value==='8'?.20:0;phase=0;groundY=0;}viewpoint.value='';viewpoint.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key)}
 let dragging=false,px=0,py=0;cv.onpointerdown=e=>{dragging=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dragging)return;yaw-=(e.clientX-px)*.0045;pitch=Math.max(-.65,Math.min(.65,pitch+(e.clientY-py)*.004));px=e.clientX;py=e.clientY};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>dragging=false;
 function allowed(x,z){if(x<-125||x>120||z<-155||z>mapZ(165))return false;z=unmapZ(z);let ox=x-bend(z);if(ox>=RIVER_W-.08&&ox<=RIVER_E+.08&&(z<-.23||z>14.22))return false;return !collision.some(b=>ox>b[0]&&ox<b[1]&&z>b[2]&&z<b[3])}
 let time=document.querySelector('#time'), weather=document.querySelector('#weather'),clock=document.querySelector('#clock'), cycleStart=performance.now(), cycleH=15;time.onchange=()=>{cycleStart=performance.now();cycleH=15;time.blur()};weather.onchange=()=>weather.blur();function getHour(){if(time.value==='day')return 14.5;if(time.value==='night')return 21.5;if(time.value==='cycle')return (cycleH+(performance.now()-cycleStart)/30000)%24;let t=new Date(Date.now()+9*3600000);return t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600}
 let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,1.6),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
 let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
-let hour=getHour();trafficUpdate(dt,hour);let sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
+let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);let sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
 gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
-pose(0,0,0);for(let m of batches)drawMesh(m);drawTraffic(x,z);
+pose(0,0,0);for(let m of batches)drawMesh(m);drawTraffic(x,z);drawRail(x,z,hour);
 ctx.clearRect(0,0,rc.width,rc.height);if(wet>.05&&!(x>1.8&&x<11.5)){ctx.strokeStyle='rgba(205,220,235,'+(.26*wet)+')';ctx.lineWidth=.65;ctx.beginPath();for(let d of drops){d[1]=(d[1]+dt*d[2]*.85)%1;d[0]=(d[0]+dt*.07)%1;let xx=d[0]*rc.width,yy=d[1]*rc.height;ctx.moveTo(xx,yy);ctx.lineTo(xx-3,yy+12*d[2])}ctx.stroke()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></html>
