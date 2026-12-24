@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>植栽スタディ 04.5・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>植栽・生活痕スタディ 04.5b・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
@@ -1692,6 +1692,163 @@ for(let i=0;i<streetParcels.length;i++){
  if(p.side===1&&p.kind==='rear'&&p.w>4&&r>.45){for(let j=0;j<3;j++)extraSlot(p.x+.65,p.z-1.1+j*.86,.82,.23,'bike-edge',0,bicycle);}
 }
 seed=detailSeed;
+// Phase 4.5b: lived-in edges, tended planters and period-appropriate refuse.
+// Independent seed; do not perturb the previously established street or traffic.
+const vergeSeed=seed;seed=19960624;
+const vergeStats={grass:0,pots:0,shrubs:0,bags:0,buckets:0,collection:0,litter:{cigarette:0,can:0,bottle:0,carton:0,paper:0}};
+function clearSpot(x,z,rx=.035,rz=rx,pad=0){
+ return !collision.some(b=>x+rx>b[0]+pad&&x-rx<b[1]-pad&&z+rz>b[2]+pad&&z-rz<b[3]-pad);
+}
+function vergeY(x){return (x>=-3.0&&x<=-2.29||x>=1.30&&x<=2.0)?.066:.012;}
+function wildTuft(x,z,y,r,h,form){
+ if(!clearSpot(x,z,.04,.04,.11))return;
+ const n=form===2?9:form===1?8:5;
+ const cols=[[.32,.43,.18],[.42,.49,.22],[.25,.37,.16],[.53,.49,.24],[.38,.48,.20]];
+ for(let i=0;i<n;i++){
+  let angle=ri(0,6.283),v=ri(.06,.65)*r,xx=x+Math.cos(angle)*v,zz=z+Math.sin(angle)*v;
+  let len=ri(.40,1.12)*r,hh=ri(.50,1.12)*h,col=pick(cols);
+  let broad=form===2&&i%3!==0;plantLeaf(xx,y,zz,angle,len,hh,broad?ri(.012,.029):ri(.005,.013),col,broad?1:0);
+  if(form===1&&i===0&&h>.22){let a=[xx,y,zz],b=[xx+Math.cos(angle)*len*.3,y+hh+.055,zz+Math.sin(angle)*len*.3];beam(a,b,.005,solidLeaf,[.42,.44,.21]);for(let j=0;j<3;j++)plantLeaf(b[0],b[1]-.018*j,b[2],angle+j*2.2,.022,.022,.005,[.58,.53,.31],1);}
+ }
+ vergeStats.grass++;
+}
+function vergeBurst(x,z,y,tall=false){
+ const n=tall?Math.floor(ri(2,5)):Math.floor(ri(1,4));
+ for(let j=0;j<n;j++){
+  let xx=x+ri(-.12,.12),zz=z+ri(-.32,.32),r=ri(.07,.16),h=tall?ri(.15,.38):ri(.045,.16);
+  wildTuft(xx,zz,y,r,h,Math.floor(ri(0,3)));
+ }
+}
+// Original labels, subdued and period-like; no modern branded packaging.
+const refuseLabels=['#a0342c','#c9c4b8','#526b86','#6e8255'].map((bg,i)=>texture(64,32,(c,w,h)=>{
+ c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=i===1?'#52633c':'#e6dfc9';c.fillRect(0,9,w,2);c.fillRect(0,23,w,2);c.font='bold 10px sans-serif';c.textAlign='center';c.fillText(['COLA','COFFEE','SODA','お茶'][i],32,20,60);
+}));
+const milkLabel=texture(64,128,(c,w,h)=>{c.fillStyle='#e2e0cb';c.fillRect(0,0,w,h);c.fillStyle='#577490';c.fillRect(0,24,w,64);c.font='bold 20px sans-serif';c.textAlign='center';c.fillStyle='#e8e6d7';c.fillText('牛乳',32,62);c.fillStyle='#657d83';c.fillRect(0,99,w,3);});
+function horizontalProfile(profile,mats,col,n=10){
+ // x-axis lathe; flat bottoms and ring seams approximate discarded containers.
+ for(let j=0;j<profile.length-1;j++){let [x,r]=profile[j],[xx,rr]=profile[j+1];for(let k=0;k<n;k++){
+  let a=k*6.2831853/n,b=(k+1)*6.2831853/n,m=(a+b)/2;
+  const P=(x,r,t)=>[x,.038+r*Math.cos(t),r*Math.sin(t)];
+  let mat=mats[j]||plain;quad(mat,P(x,r,a),P(x,r,b),P(xx,rr,b),P(xx,rr,a),[0,Math.cos(m),Math.sin(m)],mat===plain?col:[.90,.90,.86]);
+ }}
+}
+function discarded(kind){
+ if(kind==='cigarette'){
+  const l=ri(.036,.060),r=.004;horizontalProfile([[-l*.5,0],[-l*.5,r],[l*.19,r],[l*.19,r],[l*.45,r],[l*.45,0]],[],[.83,.79,.66],6);
+  box(l*.30,.034,0,l*.29,.008,.008,plain,[.60,.44,.23]);box(-l*.44,.034,0,.008,.008,.008,plain,[.22,.20,.17]);
+ }else if(kind==='can'){
+  const mat=pick(refuseLabels);horizontalProfile([[-.060,0],[-.060,.029],[-.054,.033],[.051,.033],[.058,.029],[.058,0]],[plain,plain,mat,plain,plain],[.55,.56,.53],12);
+ }else if(kind==='bottle'){
+  // Pale, ribbed PET approximation, not a transparent rendering pass.
+  const body=[[ -.105,0],[-.105,.030],[-.095,.034],[-.040,.034],[-.036,.030],[-.029,.034],[.042,.034],[.062,.025],[.084,.014],[.10,.014],[.10,0]];
+  horizontalProfile(body,[plain,plain,plain,plain,plain,pick(refuseLabels),plain,plain,plain,plain],[.54,.68,.65],12);
+  box(.096,.038,0,.018,.027,.027,plain,[.37,.48,.44]);
+ }else if(kind==='carton'){
+  box(0,.004,0,.175,.063,.059,plain,[.78,.77,.69]);faceZ(0,.009,.030,.159,.055,milkLabel,[1,1,1]);ground(0,0,.16,.054,milkLabel,[.89,.89,.83],.068);
+  quad(plain,[.087,.004,-.029],[.115,.004,0],[.115,.067,0],[.087,.067,-.029], [0,0,-1],[.78,.78,.69]);quad(plain,[.115,.004,0],[.087,.004,.029],[.087,.067,.029],[.115,.067,0],[0,0,1],[.80,.79,.72]);
+ }else{
+  const w=ri(.04,.11),d=ri(.04,.13);quad(plain,[-w,.002,-d],[w,.007,-d*.8],[w*.91,.012,d*.9],[-w*.6,.004,d],[0,1,0],pick([[.70,.67,.59],[.50,.47,.41],[.75,.70,.56]]));
+ }
+}
+function leaveLitter(x,z,y,kind){
+ if(!clearSpot(x,z,.04,.04,.10))return;
+ // Cigarettes are much shorter and lie directly on the pavement.
+ let lift=kind==='cigarette'?y-.033:y;
+ rotatedProp(x,z,ri(0,6.283),lift,()=>discarded(kind));vergeStats.litter[kind]++;
+}
+function randomLitter(x,z,y){
+ let t=rand();leaveLitter(x,z,y,t<.42?'cigarette':t<.70?'can':t<.80?'bottle':t<.90?'carton':'paper');
+}
+function blackBag(){
+ const h=ri(.38,.60),rx=ri(.185,.26),rz=ri(.15,.22),n=12,shift=ri(-.04,.04);
+ const bands=[[.015,.62],[.07,.91],[h*.37,1],[h*.72,.80],[h*.92,.26],[h,.095]];
+ const rough=Array.from({length:n},()=>ri(.84,1.15));
+ function P(j,k){let [y,r]=bands[j],a=k*6.2831853/n,rr=rough[k%n]*(1+.06*Math.sin(j*2.0+k*1.7));return [Math.cos(a)*rx*r*rr+shift*y/h,y,Math.sin(a)*rz*r*rr];}
+ for(let j=0;j<bands.length-1;j++)for(let k=0;k<n;k++){let a=(k+.5)*6.2831853/n,v=ri(.103,.185);quad(plain,P(j,k),P(j,k+1),P(j+1,k+1),P(j+1,k),[Math.cos(a),j>2?.48:.10,Math.sin(a)],[v,v*1.01,v*1.04]);}
+ beam([shift,h-.018,0],[shift+.059,h+.039,.033],.043,plain,[.14,.15,.16]);beam([shift,h-.018,0],[shift-.045,h+.029,-.04],.039,plain,[.15,.15,.16]);
+}
+function refuseBucket(){
+ const col=pick([[.30,.42,.53],[.47,.52,.53],[.60,.60,.53],[.27,.38,.37]]),n=14;
+ for(let j=0;j<n;j++){let a=j*6.2831853/n,b=(j+1)*6.2831853/n,m=(a+b)/2,P=(r,y,t)=>[r*Math.cos(t),y,r*Math.sin(t)];
+  quad(plain,P(.145,.015,a),P(.145,.015,b),P(.185,.48,b),P(.185,.48,a),[Math.cos(m),-.13,Math.sin(m)],col);
+ }
+ cyl(0,.475,0,.197,.042,col.map(v=>v*1.08),14);box(0,.52,0,.105,.034,.05,plain,col.map(v=>v*.76));
+ for(let d of [-1,1])beam([d*.185,.42,-.04],[d*.206,.42,.04],.023,metal,[.47,.49,.47]);
+}
+function putRefuse(p,z,kind){
+ const x=p.side===1?Math.min(-1.96,p.x+.67):Math.max(1.83,p.x-.64),ang=ri(0,6.283);
+ if(extraSlot(x,z,.25,.25,kind,ang,kind==='bag'?blackBag:refuseBucket)){vergeStats[kind==='bag'?'bags':'buckets']++;return true;}return false;
+}
+// Main alley: uneven patches near facade seams, curb edges and shallow recesses.
+for(let i=0;i<streetParcels.length;i++){
+ const p=streetParcels[i];if(p.z>160||p.z< -153||p.kind==='river')continue;
+ if(p.kind==='gap'){
+  for(let d of [-1,1])for(let x=-3.6;x> -10.4;x-=ri(.85,2.3)){
+   if(rand()<.82)vergeBurst(x,p.z+d*ri(1.04,1.23),.052,true);
+   if(rand()<.26)randomLitter(x,p.z+d*1.0,.048);
+  }
+  continue;
+ }
+ const x=p.side===1?Math.min(-1.92,p.x+.38):Math.max(1.55,p.x-.39);
+ let zz=p.z+(rand()<.5?-1:1)*p.w*ri(.27,.43);
+ if(rand()<.90){vergeBurst(x,zz,vergeY(x),rand()<.40);if(rand()<.53)vergeBurst(x+p.side*.16,zz+ri(-.25,.25),vergeY(x+p.side*.16),false);}
+ if(rand()<.38){const xx=p.side===1?-2.37:1.44;vergeBurst(xx,p.z+ri(-p.w*.38,p.w*.38),.067,rand()<.26);}
+ if(rand()<.61){const n=Math.floor(ri(1,5));for(let j=0;j<n;j++)randomLitter(x+p.side*ri(.05,.35),zz+ri(-.35,.35),vergeY(x));}
+ // Tended pots form small clusters on the opposite frontage, mixed with wild weeds.
+ if(p.side===1&&p.kind!=='storage'&&rand()<.44){
+  const count=rand()<.50?2:3;
+  for(let j=0;j<count;j++){let xx=Math.min(-1.96,p.x+.61),z=p.z-p.w*.39+j*.56;if(extraSlot(xx,z,.20,.28,'tended-planter',-Math.PI/2,pot))vergeStats.pots++;}
+ }
+ if(rand()<.19){let z=p.z+p.w*.32;if(putRefuse(p,z,'bag')&&rand()<.48)putRefuse(p,z-.53,'bag');}
+ if(rand()<.13)putRefuse(p,p.z-p.w*.28,'bucket');
+}
+// Small informal collection points at the edge of selected recessed parcels.
+// Leave parking, alley mouths and the eight transverse river openings clear.
+const collectionSign=sign('ごみ集積所','#d8d6b9','#41463a',0);
+let lastCollect=-1000;
+for(const p of streetParcels.filter(p=>p.side===1&&['house','rear'].includes(p.kind)&&p.w>4&&p.z>-145&&p.z<145).sort((a,b)=>a.z-b.z)){
+ if(p.z-lastCollect<25||p.x> -3.40)continue;
+ const xx=Math.min(-2.35,p.x+.68),zz=p.z+p.w*.31;
+ if(!clearSpot(xx,zz,.30,.58))continue;
+ const a=putRefuse(p,zz,'bag'),b=putRefuse(p,zz-.58,'bag');if(!a&&!b)continue;
+ putRefuse(p,zz-1.15,'bucket');faceX(p.x+.031,1.21,zz,.56,.23,collectionSign,[.94,.93,.85],1);
+ lastCollect=p.z;vergeStats.collection++;
+}
+// Main avenue: grasses in curb joints, along the backs of sidewalks and
+// isolated taller clusters, without planting across crosswalks or lanes.
+for(let x=-119;x<120;x+=ri(.85,2.4)){
+ if(inGap(x)||junction(x)||x>RIVER_W-1&&x<RIVER_E+1||x>1.5&&x<16.5||x>-28&&x<-21)continue;
+ for(let z of [CURB_NEAR-.16,CURB_FAR+.16]){
+  if(rand()<.72)vergeBurst(x,z,FOOT_Y+.008,rand()<.24);
+  if(rand()<.25)randomLitter(x+ri(-.23,.23),z+(z<5?-.14:.14),FOOT_Y+.006);
+ }
+ if(rand()<.34){for(let z of [.03,14.03])vergeBurst(x,z,FOOT_Y+.008,rand()<.36);}
+}
+for(let z=-144;z<147;z+=ri(1.3,3.8)){
+ if(z>-8&&z<23)continue;
+ for(let x of [JFW+.30,JFE-.30,RJFW+.28,RJE+.30,RIVER_E+.44]){
+  if(rand()<.37)vergeBurst(x,z,FOOT_Y+.006,rand()<.30);
+ }
+ // ordinary railway-side footway on east flank; no shopfront additions there
+ if(rand()<.76&&!isRiverPass(z,.5))vergeBurst(15.6,z,.067,rand()<.24);
+}
+// Substantial tended planter boxes at broader house/building fronts,
+// in addition to the smaller individual flowerpots.
+function managedShrub(){
+ const col=pick([[.63,.61,.52],[.49,.47,.42],[.53,.40,.30]]);
+ box(0,.015,0,.68,.30,.34,plain,col);
+ for(let d of [-1,1]){box(0,.293,d*.16,.70,.045,.035,plain,col.map(v=>v*1.09));box(d*.337,.293,0,.032,.045,.34,plain,col.map(v=>v*1.09));}
+ ground(0,0,.63,.29,plain,[.23,.21,.16],.313);
+ for(let j=0;j<3;j++)greenery((j-1)*.205,.315,0,.18,ri(.31,.44),1);
+}
+let lastShrub=-999;
+for(const p of streetParcels.filter(p=>p.side===1&&p.w>=6&&p.kind!=='gap'&&Math.abs(p.z)<155).sort((a,b)=>a.z-b.z)){
+ if(p.z-lastShrub<12)continue;
+ const x=Math.min(-2.10,p.x+.62),z=p.z-p.w*.25;
+ if(extraSlot(x,z,.24,.37,'managed-shrub',-Math.PI/2,managedShrub)){vergeStats.shrubs++;lastShrub=p.z;}
+}
+seed=vergeSeed;
+
 
 
 // Phase 3.4 correction: the river-facing flank (x>11) remains an ordinary streetscape.
