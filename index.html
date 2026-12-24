@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="legacy">光学 従来</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・小路の境界</option><option value="15">大岡川側・手前の小路</option><option value="16">対岸・店舗街の入口</option><option value="17">対岸・大岡川側の小路</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>生活痕スタディ 04.5c・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
@@ -13,7 +13,9 @@ precision mediump float;
 #endif
 varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun,airTint,skyZenith,skyGlow;uniform float skyWarm;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade,viaduct;uniform float vehicleSurface,paintWall,nightKind,foliage,lightMode,lightTime,optical;
 uniform vec3 photoMean;
-uniform float filmicMode,exposure;
+uniform float filmicMode,exposure,grainPhase,grainScale;
+uniform vec2 frameSize;
+uniform sampler2D grainTex;
 // Extended sRGB transfer: the upper branch deliberately permits values > 1
 // until display mapping. Alpha, UVs and material weights remain linear scalars.
 vec3 srgbLinear(vec3 v){
@@ -25,6 +27,23 @@ vec3 linearSrgb(vec3 v){
  return mix(v*12.92,1.055*pow(v,vec3(1./2.4))-.055,step(vec3(.0031308),v));
 }
 vec3 workColor(vec3 c){if(filmicMode<.5)return c;return srgbLinear(c);}
+// Display-referred film finish; monochromatic fine grain (not geometric noise).
+// The restrained screen-space falloff is independent of camera heading and time.
+vec3 filmFinish(vec3 rgb,float grainWeight){
+ if(filmicMode<1.5)return rgb;
+ float l=clamp(dot(rgb,vec3(.2126,.7152,.0722)),0.,1.);
+ float curve=l*l*(3.-2.*l);
+ float target=mix(l,curve,.37);
+ vec3 graded=mix(rgb+vec3(target-l),rgb*(target/max(l,.0001)),.40);
+ vec2 q=gl_FragCoord.xy/max(frameSize,vec2(1.))*2.-1.;
+ float radius=dot(q,q)*.5;
+ graded*=1.-.16*smoothstep(.26,1.,radius);
+ vec2 pixel=floor(gl_FragCoord.xy/max(1.,grainScale));
+ float noise=texture2D(grainTex,(pixel+vec2(grainPhase*73.,grainPhase*131.)+.5)/512.).r*2.-1.;
+ float mid=4.*l*(1.-l);
+ graded+=vec3(noise*.023*(.30+.70*mid)*grainWeight);
+ return clamp(graded,0.,1.);
+}
 vec3 toDisplay(vec3 c){
  if(filmicMode<.5)return c;
  vec3 x=max(c,0.)*exposure;
@@ -77,7 +96,7 @@ void main(){
    float a=(1.-smoothstep(.17,1.,length(p*.94)))*.54*vC.r;
    if(vehicleSurface>3.5&&vehicleSurface<4.5)a=(1.-smoothstep(.24,1.,length(max(p-.10,0.))))*.48*vC.r;
    if(vehicleSurface>4.5)a=smoothstep(0.,.09,vUV.x)*(1.-smoothstep(.91,1.,vUV.x))*smoothstep(.03,.91,vUV.y)*smoothstep(0.,.055,1.-vUV.y)*.29*vC.r;
-   gl_FragColor=vec4(toDisplay(workColor(mix(vec3(.035,.047,.064),vec3(.027,.030,.035),1.-daylight))),a*(1.-smoothstep(45.,125.,distanceToEye)));return;
+   gl_FragColor=vec4(filmFinish(toDisplay(workColor(mix(vec3(.035,.047,.064),vec3(.027,.030,.035),1.-daylight))),0.),a*(1.-smoothstep(45.,125.,distanceToEye)));return;
  }
  // Stucco carries normalized face coordinates separately from metric grain.
  // The roof/base masks therefore occur once per wall, not once per texture tile.
@@ -158,7 +177,7 @@ void main(){
   float stain=.24*runoff+.23*patchy+.12*splash;
   base*=vec3(1.-stain,1.-stain*1.035,1.-stain*1.075);
  }
-float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49))*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+filmicMode*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
+float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize(vN),sun));float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.48+cloud*.08+(1.-cloud*.84)*d*.49))*under;float intensity=lampLevel(lightMode);vec3 material=workColor(base);vec3 color=material*workColor(vec3(shade)*airTint)*(1.+min(filmicMode,1.)*(1.-daylight)*.18)+material*max(emissive,0.)*intensity*(.18+(1.-daylight)*.95);
  // Cool shadow tint: keep surface pigments, only tint unlit/recessed faces.
  float coolAO=clamp((1.-d)*.55+(1.-under)*.60+wall*low*.10,0.,1.)*daylight*(1.-cloud*.30);
  color*=workColor(mix(vec3(1.),mix(vec3(.89,.95,1.025),vec3(.97,.97,1.),skyWarm),coolAO));
@@ -251,9 +270,9 @@ float d=max(dot(normalize(vN),sun),0.);if(foliage>.5)d=.35+.50*abs(dot(normalize
  float elevation=smoothstep(-.035,.64,sight.y);
  float glow=pow(max(dot(normalize(vec3(sight.x,.0001,sight.z)),normalize(vec3(sun.x,.0001,sun.z))),0.),4.);
  vec3 air=mix(sky,skyZenith,elevation)+skyGlow*skyWarm*glow*(1.-elevation);
- color=mix(color,workColor(clamp(air,0.,1.)),fog);gl_FragColor=vec4(toDisplay(color),1.);}`;
+ color=mix(color,workColor(clamp(air,0.,1.)),fog);gl_FragColor=vec4(filmFinish(toDisplay(color),1.),1.);}`;
 function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
-const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','airTint','skyZenith','skyGlow','skyWarm','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','viaduct','vehicleSurface','paintWall','nightKind','foliage','lightMode','lightTime','optical','filmicMode','exposure','grainPhase','grainScale','frameSize','grainTex','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
 
 // One depth-free sky triangle. World-space rays keep the horizon and solar
 // direction stationary as the observer looks around, even on a mobile screen.
@@ -264,7 +283,9 @@ varying vec2 screenPos;
 uniform vec3 forward,right,up,horizon,zenith,glowColor,sunDirection;
 uniform vec2 lens;
 uniform float warmth,cloudCover,skyDay;
-uniform float filmicMode,exposure;
+uniform float filmicMode,exposure,grainPhase,grainScale;
+uniform vec2 frameSize;
+uniform sampler2D grainTex;
 // Extended sRGB transfer: the upper branch deliberately permits values > 1
 // until display mapping. Alpha, UVs and material weights remain linear scalars.
 vec3 srgbLinear(vec3 v){
@@ -276,6 +297,23 @@ vec3 linearSrgb(vec3 v){
  return mix(v*12.92,1.055*pow(v,vec3(1./2.4))-.055,step(vec3(.0031308),v));
 }
 vec3 workColor(vec3 c){if(filmicMode<.5)return c;return srgbLinear(c);}
+// Display-referred film finish; monochromatic fine grain (not geometric noise).
+// The restrained screen-space falloff is independent of camera heading and time.
+vec3 filmFinish(vec3 rgb,float grainWeight){
+ if(filmicMode<1.5)return rgb;
+ float l=clamp(dot(rgb,vec3(.2126,.7152,.0722)),0.,1.);
+ float curve=l*l*(3.-2.*l);
+ float target=mix(l,curve,.37);
+ vec3 graded=mix(rgb+vec3(target-l),rgb*(target/max(l,.0001)),.40);
+ vec2 q=gl_FragCoord.xy/max(frameSize,vec2(1.))*2.-1.;
+ float radius=dot(q,q)*.5;
+ graded*=1.-.16*smoothstep(.26,1.,radius);
+ vec2 pixel=floor(gl_FragCoord.xy/max(1.,grainScale));
+ float noise=texture2D(grainTex,(pixel+vec2(grainPhase*73.,grainPhase*131.)+.5)/512.).r*2.-1.;
+ float mid=4.*l*(1.-l);
+ graded+=vec3(noise*.023*(.30+.70*mid)*grainWeight);
+ return clamp(graded,0.,1.);
+}
 vec3 toDisplay(vec3 c){
  if(filmicMode<.5)return c;
  vec3 x=max(c,0.)*exposure;
@@ -302,22 +340,33 @@ void main(){
  c=mix(c,gray*(.82+.26*nCloud),over*(.65+.30*smoothstep(.25,.66,nCloud))*smoothstep(-.12,.10,r.y));
  // Tiny sub-byte noise prevents 8-bit banding without a moving texture.
  float n=fract(dot(mod(gl_FragCoord.xy,vec2(53.,59.)),vec2(.75487766,.56984029)))-.5;
- gl_FragColor=vec4(clamp(toDisplay(workColor(c))+n*.0025,0.,1.),1.);
+ gl_FragColor=vec4(clamp(filmFinish(toDisplay(workColor(c)),1.)+n*.0025,0.,1.),1.);
 }`;
 const skyProgram=gl.createProgram();
 gl.attachShader(skyProgram,shader(gl.VERTEX_SHADER,skyVert));gl.attachShader(skyProgram,shader(gl.FRAGMENT_SHADER,skyFrag));gl.linkProgram(skyProgram);
 if(!gl.getProgramParameter(skyProgram,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(skyProgram));
 const skyAttr=gl.getAttribLocation(skyProgram,'skyPosition'),su={};
-for(let name of ['forward','right','up','horizon','zenith','glowColor','sunDirection','lens','warmth','cloudCover','skyDay','filmicMode','exposure'])su[name]=gl.getUniformLocation(skyProgram,name);
+for(let name of ['forward','right','up','horizon','zenith','glowColor','sunDirection','lens','warmth','cloudCover','skyDay','filmicMode','exposure','grainPhase','grainScale','frameSize','grainTex'])su[name]=gl.getUniformLocation(skyProgram,name);
+// Dedicated 512px monochrome grain tile, independent of every city RNG.
+const grainTex=gl.createTexture();{
+ const size=512,data=new Uint8Array(size*size*4);let rng=2711996;
+ const r=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296;};
+ for(let i=0;i<data.length;i+=4){const v=Math.round((r()+r())*127.5);data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;}
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,grainTex);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,size,size,0,gl.RGBA,gl.UNSIGNED_BYTE,data);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+ gl.useProgram(skyProgram);gl.uniform1i(su.grainTex,1);gl.useProgram(prog);gl.uniform1i(U.grainTex,1);gl.activeTexture(gl.TEXTURE0);
+}
 const skyBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-function drawSky(state,yaw,pitch,aspect,filmic,exposure){
+function drawSky(state,yaw,pitch,aspect,filmic,exposure,grainPhase,grainScale){
  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),fov=Math.tan(Math.PI/6.10);
  gl.useProgram(skyProgram);gl.disable(gl.DEPTH_TEST);gl.depthMask(false);gl.bindBuffer(gl.ARRAY_BUFFER,skyBuffer);
  gl.enableVertexAttribArray(skyAttr);gl.vertexAttribPointer(skyAttr,2,gl.FLOAT,false,0,0);
  gl.uniform3f(su.forward,sy*cp,sp,-cy*cp);gl.uniform3f(su.right,cy,0,sy);gl.uniform3f(su.up,-sy*sp,cp,cy*sp);
  gl.uniform2f(su.lens,fov*aspect,fov);
  gl.uniform3fv(su.horizon,state.horizon);gl.uniform3fv(su.zenith,state.zenith);gl.uniform3fv(su.glowColor,state.glow);
- gl.uniform3fv(su.sunDirection,state.sun);gl.uniform1f(su.warmth,state.warm);gl.uniform1f(su.cloudCover,state.cloud||0);gl.uniform1f(su.skyDay,state.light);gl.uniform1f(su.filmicMode,filmic);gl.uniform1f(su.exposure,exposure);
+ gl.uniform3fv(su.sunDirection,state.sun);gl.uniform1f(su.warmth,state.warm);gl.uniform1f(su.cloudCover,state.cloud||0);gl.uniform1f(su.skyDay,state.light);gl.uniform1f(su.filmicMode,filmic);gl.uniform1f(su.exposure,exposure);gl.uniform1f(su.grainPhase,grainPhase);gl.uniform1f(su.grainScale,grainScale);gl.uniform2f(su.frameSize,cv.width,cv.height);
  gl.drawArrays(gl.TRIANGLES,0,3);
  gl.disableVertexAttribArray(skyAttr);gl.depthMask(true);gl.enable(gl.DEPTH_TEST);gl.useProgram(prog);
 }
@@ -2831,8 +2880,10 @@ let time=document.querySelector('#time'), weather=document.querySelector('#weath
 let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(5500000/Math.max(1,innerWidth*innerHeight))),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
 let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=inspectionOnly?0:(keys.has('w')?1:0)-(keys.has('s')?1:0),s=inspectionOnly?0:(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk||cornerApron(ox,zz)?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
 let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.85:1;cl+=(cloudy-cl)*dt*1.15;wet+=((w==='rain'?1:0)-wet)*dt*.3;const air=atmosphere(hour,cl),sky=air.horizon,sun=air.sun,light=air.light;
-const filmic=renderStyle.value==="legacy"?0:1,exposure=1.04+.12*(1.-light)+cl*.025;
-gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawSky(air,yaw,pitch,cv.width/cv.height,filmic,exposure);gl.uniform1f(U.filmicMode,filmic);gl.uniform1f(U.exposure,exposure);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.skyZenith,air.zenith);gl.uniform3fv(U.skyGlow,air.glow);gl.uniform1f(U.skyWarm,air.warm);gl.uniform3fv(U.airTint,air.tint);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.lightTime,(now*.001)%600);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
+const filmic=renderStyle.value==="legacy"?0:renderStyle.value==="soft"?1:2,exposure=1.04+.12*(1.-light)+cl*.025;
+// Coarse temporal updates evoke film texture without a high-frequency flicker.
+const grainPhase=Math.floor(now/125)%32,grainScale=Math.max(1,cv.width/Math.max(1,innerWidth));
+gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);drawSky(air,yaw,pitch,cv.width/cv.height,filmic,exposure,grainPhase,grainScale);gl.uniform1f(U.filmicMode,filmic);gl.uniform1f(U.exposure,exposure);gl.uniform1f(U.grainPhase,grainPhase);gl.uniform1f(U.grainScale,grainScale);gl.uniform2f(U.frameSize,cv.width,cv.height);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.skyZenith,air.zenith);gl.uniform3fv(U.skyGlow,air.glow);gl.uniform1f(U.skyWarm,air.warm);gl.uniform3fv(U.airTint,air.tint);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.lightTime,(now*.001)%600);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
 pose(0,0,0);for(let m of batches)if(m!==contactMat&&m!==recessMat)drawMesh(m);
 gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);drawMesh(contactMat);drawMesh(recessMat);gl.depthMask(true);gl.disable(gl.BLEND);drawTraffic(x,z,hour);drawRail(x,z,hour);
 ctx.clearRect(0,0,rc.width,rc.height);if(wet>.05&&!(x>1.8&&x<11.5)){ctx.strokeStyle='rgba(205,220,235,'+(.26*wet)+')';ctx.lineWidth=.65;ctx.beginPath();for(let d of drops){d[1]=(d[1]+dt*d[2]*.85)%1;d[0]=(d[0]+dt*.07)%1;let xx=d[0]*rc.width,yy=d[1]*rc.height;ctx.moveTo(xx,yy);ctx.lineTo(xx-3,yy+12*d[2])}ctx.stroke()}requestAnimationFrame(frame)}requestAnimationFrame(frame);
