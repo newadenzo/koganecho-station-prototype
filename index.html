@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02.6・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・中間階</option><option value="11">駅舎・右側階段</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>駅舎スタディ 03.1・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
 <script>
 'use strict';
 const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
@@ -724,10 +724,114 @@ box(6.55,10.88,29,1.82,.19,26,metal,[.58,.69,.70]);
 for(let z=-280;z<EXTENT;z+=23){box(1.3,6.9,z,.14,4.95,.14,metal,[.65,.68,.66]);box(12,6.9,z,.14,4.95,.14,metal,[.65,.68,.66]);beam([1.3,11.75,z],[12,11.75,z],.12,metal,[.77,.79,.72]);}
 for(let z=-EXTENT;z<EXTENT;z+=5)for(let x of [4.2,8.9])beam([x,11.25,z],[x,11.25,z+5],.025,plain,[.19,.20,.19]);
 
-// station concourse sits behind the three abutment openings, clear of the parallel footpath
-box(6.7,0,21.2,8.6,4.9,8.8,stationBrick,[.91,.89,.84],3,2,true);
-faceZ(6.7,.15,16.77,7.9,3.1,glass,[.74,.76,.71],-1);
-for(let x of [3.1,4.9,6.65,8.4,10.2])box(x,0,16.72,.08,3.15,.12,plain,[.39,.42,.38]);
+// v0.16: remembered pre-renovation station. The three concrete street arches and rail deck stay in place.
+// South and east stairs meet a raised unpaid concourse; paid area is a visual study only.
+const ST={l:2.64,r:10.56,s:15.12,landing:19.32,eastS:20.12,eastN:23.12,eastTop:5.86,gate:25.02,n:28.62,base:FOOT_Y,h:2.05,steps:12};
+const ST_WALL=[.82,.81,.74], ST_STEP=[.65,.65,.61],ST_RAIL=[.60,.62,.59],ST_DARK=[.37,.39,.36];
+const stationBlock=(a,b,c,d)=>collision.push([a,b,c,d]);
+const stationStep=(x,z,w,d,y)=>{
+ box(x,ST.base,z,w,y-ST.base,d,concrete,ST_STEP,Math.max(1,w/1.6),1);
+ box(x,y-.024,z-d/2+.026,w,.024,.052,plain,[.43,.44,.42]);
+};
+for(let i=0;i<ST.steps;i++){
+ let d=(ST.landing-ST.s)/ST.steps,z=ST.s+(i+.5)*d,y=ST.base+(ST.h-ST.base)*(i+1)/ST.steps;
+ stationStep((ST.l+ST.r)/2,z,ST.r-ST.l,d,y);
+}
+const stationSlab=(a,b,c,d)=>box((a+b)/2,ST.base,(c+d)/2,b-a,ST.h-ST.base,d-c,concrete,[.73,.72,.66],(b-a)/1.5,(d-c)/1.5);
+stationSlab(ST.l,ST.r,ST.landing,ST.eastS);
+stationSlab(ST.eastTop,ST.r,ST.eastS,ST.eastN);
+stationSlab(ST.l,ST.r,ST.eastN,ST.n);
+for(let i=0;i<ST.steps;i++){
+ let w=(ST.eastTop-ST.l)/ST.steps,x=ST.l+(i+.5)*w,y=ST.base+(ST.h-ST.base)*(i+1)/ST.steps;
+ box(x,ST.base,(ST.eastS+ST.eastN)/2,w,y-ST.base,ST.eastN-ST.eastS,concrete,ST_STEP,1,2);
+ box(x-w/2+.025,y-.024,(ST.eastS+ST.eastN)/2,.05,.024,ST.eastN-ST.eastS,plain,[.43,.44,.42]);
+}
+// Exterior wall runs and warm gray interior surfaces; the east arch opening remains open.
+function stationWallX(x,a,b){
+ box(x,0,(a+b)/2,.20,4.83,b-a,stationBrick,[.95,.94,.89],1,3,true);
+ faceX(x+(x<6?.103:-.103),ST.h,(a+b)/2,b-a,2.77,stationPanel,ST_WALL,x<6?1:-1);
+}
+stationWallX(2.52,15.18,20.10);stationWallX(2.52,23.15,28.65);
+stationWallX(10.68,15.18,28.65);
+box(6.60,0,28.71,8.38,4.83,.22,stationBrick,[.85,.83,.76],4,3,true);
+faceZ(6.60,ST.h,28.595,7.90,2.77,stationPanel,ST_WALL,-1);
+box(6.60,4.77,21.94,8.34,.16,13.55,concrete,[.68,.69,.65],4,3);
+box(6.60,4.33,24.60,8.12,.44,.31,concrete,[.72,.73,.68]);
+// Handrails on stair sidewalls and a landing guard on each edge of the east stairwell.
+for(let xx of [2.80,5.10,8.10,10.40]){
+ beam([xx,.96,ST.s],[xx,ST.h+.82,ST.landing],.045,metal,ST_RAIL);
+ for(let i=0;i<=4;i++){let t=i/4,y=ST.base+(ST.h-ST.base)*t;box(xx,y,ST.s+(ST.landing-ST.s)*t,.045,.82,.045,metal,ST_RAIL);}
+}
+for(let zz of [ST.eastS+.06,ST.eastN-.06]){
+ beam([ST.l,ST.base+.84,zz],[ST.eastTop,ST.h+.84,zz],.045,metal,ST_RAIL);
+ for(let i=0;i<=4;i++){let t=i/4;box(ST.l+(ST.eastTop-ST.l)*t,ST.base+(ST.h-ST.base)*t,zz,.045,.84,.045,metal,ST_RAIL);}
+ for(let y of [.43,.93])box((ST.l+ST.eastTop)/2,ST.h+y,zz,ST.eastTop-ST.l,.045,.045,metal,ST_DARK);
+ for(let i=0;i<=4;i++)box(ST.l+(ST.eastTop-ST.l)*i/4,ST.h,zz,.045,.93,.045,metal,ST_DARK);
+}
+stationBlock(ST.l-.12,ST.eastTop-.02,ST.eastS-.14,ST.eastS+.14);
+stationBlock(ST.l-.12,ST.eastTop-.02,ST.eastN-.14,ST.eastN+.14);
+// The landing-side edge of the outer stair cannot be stepped off at intermediate height.
+stationBlock(ST.l-.15,ST.l+.12,ST.eastS-.18,ST.eastS+.18);
+for(let zz of [17.35,20.50,22.95,25.70,27.55])for(let xx of [4.18,8.85]){
+ box(xx,4.65,zz,1.16,.085,.18,plain,[.64,.65,.62]);
+ box(xx,4.62,zz,1.03,.04,.105,fluorMat,[.96,.98,.90]);
+}
+// Local signs preserve the original PRNG sequence for the rest of the town.
+const oldStationSeed=seed;
+const fareBoard=sign('きっぷ運賃表','#e3e1d2','#283b3b',.25,'横浜・上大岡方面');
+const ticketLabel=sign('きっぷ','#d9dcce','#334842',.28);
+const gateLabel=sign('改 札','#dddcd1','#214858',.38);
+const kioskLabel=sign('売店','#e6d8b5','#6e3328',.33);
+const sobaLabel=sign('立食いそば・うどん','#e8ddbd','#553e27',.3);
+const wcLabel=sign('便 所','#e0e5da','#395262',.28);
+seed=oldStationSeed;
+// Ticket machines parallel to the gate line, facing the south staircase.
+box(9.64,ST.h,ST.gate+.10,1.85,2.2,.65,stationPanel,[.75,.75,.68],1,1,true);
+faceZ(9.64,3.64,ST.gate-.24,1.69,.51,fareBoard,[1,1,1],-1);
+for(let xx of [9.13,10.04]){
+ box(xx,ST.h,ST.gate-.39,.76,1.39,.52,plain,[.58,.60,.58],1,1,true);
+ faceZ(xx,3.22,ST.gate-.658,.64,.18,ticketLabel,[1,1,1],-1);
+ box(xx,2.91,ST.gate-.66,.53,.20,.035,glass,[.48,.66,.54]);
+ for(let i=0;i<4;i++)for(let j=0;j<2;j++)box(xx-.23+i*.14,2.68+j*.09,ST.gate-.67,.105,.052,.03,plain,[.84,.84,.73]);
+ box(xx,2.42,ST.gate-.665,.36,.07,.035,plain,[.24,.26,.25]);
+}
+// Period-evoking ticket gates and staff booth; the visitor stops on the unpaid side.
+for(let xx of [5.25,6.68,8.11]){
+ box(xx,ST.h,ST.gate,.42,.94,1.04,plain,[.55,.58,.57],1,1,true);
+ box(xx,2.99,ST.gate,.43,.07,1.04,plain,[.25,.29,.27]);
+ box(xx,3.065,ST.gate-.38,.23,.035,.17,fluorMat,[.48,.74,.51]);
+}
+box(4.28,ST.h,ST.gate,.92,2.1,1.05,stationPanel,[.68,.71,.67],1,1,true);
+faceZ(4.28,2.99,ST.gate-.53,.74,.87,glass,[.67,.72,.64],-1);
+box(6.65,3.83,ST.gate-.40,2.55,.43,.16,plain,[.29,.36,.34]);
+faceZ(6.65,3.86,ST.gate-.485,2.46,.35,gateLabel,[1,1,1],-1);
+stationBlock(ST.l,ST.r,ST.gate-.06,ST.gate+.36);
+// Kiosk at right-hand wall on the intermediate floor, north of the east stairs.
+box(3.03,ST.h,23.99,.75,1.09,1.32,stationPanel,[.68,.59,.45],1,1,true);
+box(3.02,3.14,23.99,.84,.07,1.42,plain,[.50,.41,.30]);
+faceX(2.67,3.60,23.98,1.31,.40,kioskLabel,[1,1,1],1);
+for(let i=0;i<5;i++)for(let j=0;j<2;j++)box(2.94,3.25+j*.18,23.49+i*.24,.23,.14,.17,plain,[[.69,.48,.35],[.76,.72,.45],[.58,.66,.53],[.76,.76,.69],[.43,.56,.58]][(i+j)%5]);
+// Paid side is deliberately recessed and not navigable in this study.
+box(3.56,ST.h,26.73,1.72,2.72,2.26,stationPanel,[.63,.59,.49],1,1);
+faceX(4.425,3.85,26.70,2.04,.45,sobaLabel,[1,1,1],1);
+faceX(4.43,2.96,26.67,1.76,.76,glass,[.64,.61,.47],1);
+box(4.48,2.96,26.68,.28,.09,1.92,plain,[.47,.39,.29]);
+box(6.49,ST.h,28.08,2.02,2.72,.18,stationPanel,[.65,.68,.65]);
+faceZ(6.49,3.89,27.98,.87,.29,wcLabel,[1,1,1],-1);
+box(6.49,ST.h,27.96,.83,1.84,.07,plain,[.32,.36,.34]);
+// North–south platform stair on the left, seen only as a short flight disappearing into shadow.
+for(let i=0;i<9;i++){
+ let yy=ST.h+(i+1)*.16;box(9.31,ST.h,26.0+i*.29,1.97,yy-ST.h,.29,concrete,[.54,.55,.51],1,1);
+}
+beam([8.45,2.91,25.86],[8.45,4.29,28.45],.045,metal,ST_RAIL);
+box(8.23,ST.h,27.53,.16,2.72,2.00,stationPanel,[.69,.69,.63]);
+function stationHeight(x,z,fallback){
+ if(x<ST.l-.13||x>ST.r+.13||z<ST.s-.20||z>ST.n)return fallback;
+ if(z<ST.s)return ST.base;
+ if(z<ST.landing)return ST.base+(ST.h-ST.base)*Math.min(1,(z-ST.s)/(ST.landing-ST.s));
+ if(z>=ST.eastS&&z<ST.eastN&&x<ST.eastTop)return ST.base+(ST.h-ST.base)*Math.max(0,(x-ST.l)/(ST.eastTop-ST.l));
+ return ST.h;
+}
 // Station blade sign: perpendicular to the abutment, readable from both approaches.
 const SX=6.8,SZ=13.35,SW=1.72,SH=.68,SY=3.66;
 box(SX,SY,SZ,.14,SH,SW,plain,[.14,.20,.25]);
@@ -736,11 +840,6 @@ faceX(SX-.072,SY+.022,SZ,SW-.045,SH-.044,stationSign,[1,1,1],-1);
 // Two short steel mounting brackets attach to the near face of the concrete beam.
 for(let h of [SY+.12,SY+SH-.10])beam([SX,h,SZ+SW/2-.02],[SX,h,14.49],.055,plain,[.31,.33,.32]);
 box(SX,SY+SH,SZ+.65,.055,.37,.055,plain,[.32,.33,.30]);
-for(let z of [17.4,22.3]){
- box(2.69,0,z,.20,3.6,3.75,stationBrick,[.98,.97,.94],1,2);
- faceX(2.575,.26,z,1.58,2.33,glass,[.75,.73,.68],-1);
- for(let off of [-.76,.02,.76])box(2.54,.2,z+off,.075,2.40,.06,plain,[.49,.43,.34]);
-}
  // north-side slot building, moved beyond the preserved 4.7m parallel alley
 const SLOT_X=-8.45,SLOT_FRONT=15.0;
 box(SLOT_X,0,21.0,9.6,12.1,12,stucco,[.9,.84,.74],3,2,true);
@@ -1261,13 +1360,13 @@ function mul(a,b){let r=new Float32Array(16);for(let c=0;c<4;c++)for(let j=0;j<4
 
 function perspective(f,aspect,near,far){let t=1/Math.tan(f/2);return [t/aspect,0,0,0,0,t,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
 function view(x,y,z,yaw,pitch){let F=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];let R=[Math.cos(yaw),0,Math.sin(yaw)], V=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),Math.cos(yaw)*Math.sin(pitch)];let dot=(v)=>v[0]*x+v[1]*y+v[2]*z;return [R[0],V[0],-F[0],0,R[1],V[1],-F[1],0,R[2],V[2],-F[2],0,-dot(R),-dot(V),dot(F),1]}
-const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let viewpoint=document.querySelector('#viewpoint');viewpoint.onchange=()=>{let presets={'1':[-1.2,1.1,Math.PI+.27],'2':[-39,7,Math.PI/2],'3':[-67,7,Math.PI/2],'4':[-.55,-1.5,0],'5':[-2.3,4.0,Math.PI/2],'6':[24.2,5.5,Math.PI/2],'7':[51,5.5,-Math.PI/2],'8':[-23,7,Math.PI/2]};let p=presets[viewpoint.value];if(p){x=p[0];z=mapZ(p[1]);yaw=p[2];pitch=viewpoint.value==='8'?.20:0;phase=0;groundY=0;}viewpoint.value='';viewpoint.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let viewpoint=document.querySelector('#viewpoint');viewpoint.onchange=()=>{let presets={'1':[-1.2,1.1,Math.PI+.27],'2':[-39,7,Math.PI/2],'3':[-67,7,Math.PI/2],'4':[-.55,-1.5,0],'5':[-2.3,4.0,Math.PI/2],'6':[24.2,5.5,Math.PI/2],'7':[51,5.5,-Math.PI/2],'8':[-23,7,Math.PI/2],'9':[6.60,12.85,Math.PI],'10':[7.25,22.22,Math.PI],'11':[.55,21.75,Math.PI/2]};let p=presets[viewpoint.value];if(p){x=p[0];z=mapZ(p[1]);yaw=p[2];pitch=viewpoint.value==='8'?.20:0;phase=0;groundY=stationHeight(p[0],p[1],0);}viewpoint.value='';viewpoint.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key)}
 let dragging=false,px=0,py=0;cv.onpointerdown=e=>{dragging=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dragging)return;yaw-=(e.clientX-px)*.0045;pitch=Math.max(-.65,Math.min(.65,pitch+(e.clientY-py)*.004));px=e.clientX;py=e.clientY};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>dragging=false;
 function allowed(x,z){if(x<-125||x>120||z<-155||z>mapZ(165))return false;z=unmapZ(z);let ox=x-bend(z);if(ox>=RIVER_W-.08&&ox<=RIVER_E+.08&&(z<-.23||z>14.22))return false;return !collision.some(b=>ox>b[0]&&ox<b[1]&&z>b[2]&&z<b[3])}
 let time=document.querySelector('#time'), weather=document.querySelector('#weather'),clock=document.querySelector('#clock'), cycleStart=performance.now(), cycleH=15;time.onchange=()=>{cycleStart=performance.now();cycleH=15;time.blur()};weather.onchange=()=>weather.blur();function getHour(){if(time.value==='day')return 14.5;if(time.value==='night')return 21.5;if(time.value==='cycle')return (cycleH+(performance.now()-cycleStart)/30000)%24;let t=new Date(Date.now()+9*3600000);return t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600}
 let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(5500000/Math.max(1,innerWidth*innerHeight))),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
-let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
+let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=stationHeight(ox,zz,mainWalk||crossWalk||riverWalk?FOOT_Y:0);groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
 let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);let sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
 gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
 pose(0,0,0);for(let m of batches)drawMesh(m);drawTraffic(x,z);drawRail(x,z,hour);
