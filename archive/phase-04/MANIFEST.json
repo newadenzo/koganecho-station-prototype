@@ -1,0 +1,1811 @@
+{
+  "project": "IDIOLECT — 黄金町1996",
+  "phase": "phase-04 / セッション3",
+  "range": "v0.20.0–v0.29.0",
+  "base_commit": "4223d21b6b0f8d66e20aa44a5d43d115867118ad",
+  "created": "2026-12-26",
+  "captures_zip": {
+    "sha256": "c171cb0fc7c386b771b38f09587f7d73c6cb1e3a087f48e253447814742c68ca",
+    "bytes": 32181528,
+    "parts": 22,
+    "original_files": 3316,
+    "unique_objects": 595
+  },
+  "entries": [
+    {
+      "path": "renders/ao290-map0.png",
+      "bytes": 49594,
+      "sha256": "63e6020f1da206891c2523efa2a1b2eeb46ea6d5881d28b7f4742c955ebd46c6",
+      "git_sha": "966008a9865d18c4d13fd3ed552191af7fdf5d2f",
+      "source_name": "ao290-map0.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "SSAO遮蔽係数の診断マップ",
+      "resolution_px": [
+        500,
+        300
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-map1.png",
+      "bytes": 49594,
+      "sha256": "63e6020f1da206891c2523efa2a1b2eeb46ea6d5881d28b7f4742c955ebd46c6",
+      "git_sha": "966008a9865d18c4d13fd3ed552191af7fdf5d2f",
+      "source_name": "ao290-map1.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "SSAO遮蔽係数の診断マップ",
+      "resolution_px": [
+        500,
+        300
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-map2.png",
+      "bytes": 69929,
+      "sha256": "b7bc4d5db453d873d3e53af6abbb50f7ccc6f735067d38817b7acea3ab68f477",
+      "git_sha": "82708ec8251a39a1a12527dcadc0e048e4a70034",
+      "source_name": "ao290-map2.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "SSAO遮蔽係数の診断マップ",
+      "resolution_px": [
+        500,
+        300
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-map3.png",
+      "bytes": 69929,
+      "sha256": "b7bc4d5db453d873d3e53af6abbb50f7ccc6f735067d38817b7acea3ab68f477",
+      "git_sha": "82708ec8251a39a1a12527dcadc0e048e4a70034",
+      "source_name": "ao290-map3.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "SSAO遮蔽係数の診断マップ",
+      "resolution_px": [
+        500,
+        300
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-map4.png",
+      "bytes": 9527,
+      "sha256": "e74b5ad48b56631355eebecdc89018569d35fa3b06a0685534c9c4ee744943f9",
+      "git_sha": "9923e768b696ddf4c1a98ed82810a9aad991ec69",
+      "source_name": "ao290-map4.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "SSAO遮蔽係数の診断マップ",
+      "resolution_px": [
+        500,
+        300
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-map5.png",
+      "bytes": 9527,
+      "sha256": "e74b5ad48b56631355eebecdc89018569d35fa3b06a0685534c9c4ee744943f9",
+      "git_sha": "9923e768b696ddf4c1a98ed82810a9aad991ec69",
+      "source_name": "ao290-map5.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "SSAO遮蔽係数の診断マップ",
+      "resolution_px": [
+        500,
+        300
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-view0.png",
+      "bytes": 922317,
+      "sha256": "c972d1040c7d192c932a481617785500644d6ee43636a34e8a83162c9c96104f",
+      "git_sha": "626003adb6400bc56e22013ac5de4e7418aaef1a",
+      "source_name": "ao290-view0.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "なし",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-view1.png",
+      "bytes": 918641,
+      "sha256": "3248ccc856deeb7dbdda8504cd30520e51311cf4463192c7d92158be4976e72e",
+      "git_sha": "16789a776782223ec8c210b317c7558e3ed84b5c",
+      "source_name": "ao290-view1.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "あり",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-view2.png",
+      "bytes": 848529,
+      "sha256": "5fc4aeaf4f0a27d98693b79b5897ce6cb5b5f84502ec6813e1aff5d9ddff8e09",
+      "git_sha": "81693c7f0e606e91b6f99c260315137de032d46a",
+      "source_name": "ao290-view2.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "なし",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-view3.png",
+      "bytes": 851096,
+      "sha256": "f86935cedd3504c9797fdabf9a6dd662baac6b6aae8d47e735fdb99dece7d25f",
+      "git_sha": "a0697e80767a5260a4e84ea0a254e2bcbe254681",
+      "source_name": "ao290-view3.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "あり",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-view4.png",
+      "bytes": 825495,
+      "sha256": "8a1c702df05d8e158e4ffe8db2ff3edbcd0b1c48fb5d9b542258fc15aec001ee",
+      "git_sha": "841904a994a2d5678bd95c1a2d9862437ea832fa",
+      "source_name": "ao290-view4.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "なし",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-view5.png",
+      "bytes": 825494,
+      "sha256": "4c5f57bbcca3c79dc4be72d3a9a16afaa7753c29924c4cee387880d1d7dbefb6",
+      "git_sha": "ee2ca1df55e5718cb018e945aa636bc15af650cb",
+      "source_name": "ao290-view5.png",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "あり",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/avenue254-view0.png",
+      "bytes": 523318,
+      "sha256": "f372ea443a6b6ee5ac95f2bbb7d708b48bf27f042d67fd994704b20761043965",
+      "git_sha": "f202e976b72b99a5d7d0e1dbc2bc4d447e0ca410",
+      "source_name": "avenue254-view0.png",
+      "version": "v0.25.4",
+      "purpose": "幹線道路の看板多様化",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/avenue254-view1.png",
+      "bytes": 383879,
+      "sha256": "a8a5ab4a495db8175e62f0fd1e5a945bbb0718120c97824d860e1a985e1416a8",
+      "git_sha": "04bec31ffa21c1776c57603a9fa119c5483a42b6",
+      "source_name": "avenue254-view1.png",
+      "version": "v0.25.4",
+      "purpose": "幹線道路の看板多様化",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city210-view0.png",
+      "bytes": 672950,
+      "sha256": "b216514d1f68cb28b69630e526ac9534a55671340334e4274980b37eca7a0c62",
+      "git_sha": "15ef4bc04ae2442aefcf6e8d44c3e2edfd655c41",
+      "source_name": "city210-view0.png",
+      "version": "v0.21.0",
+      "purpose": "街路構成・歩行範囲",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city210-view1.png",
+      "bytes": 701215,
+      "sha256": "b7a2a4436fb4aac9a738e106540612b43befcf8db02b604c3240f5cfefef617a",
+      "git_sha": "f045952676790b1efb0b609560a30b0d8109a2ff",
+      "source_name": "city210-view1.png",
+      "version": "v0.21.0",
+      "purpose": "街路構成・歩行範囲",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city210-view2.png",
+      "bytes": 675039,
+      "sha256": "8be78ed639e9095e7e2fb701bc8a22dc517ddc8e255c2fdd009496d9f9e6f1af",
+      "git_sha": "471d309f1304838bb2905da1b67115e58e7fe87a",
+      "source_name": "city210-view2.png",
+      "version": "v0.21.0",
+      "purpose": "街路構成・歩行範囲",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city220-night0.png",
+      "bytes": 534315,
+      "sha256": "7b85ac188ba63168a55a1e5fc9b928532f70f760d4c0ef69686454e7079a5655",
+      "git_sha": "d8c4b7f7d863476d9137ce44c5d351522f0f584f",
+      "source_name": "city220-night0.png",
+      "version": "v0.22.0",
+      "purpose": "街区の生活設備および昼夜の描画",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city220-night1.png",
+      "bytes": 552710,
+      "sha256": "10bee923025dbe328661ac9eef9ae29dfd8df4a78ac605a15b5771f051cab202",
+      "git_sha": "90a720e3f6574357702c644ff7d6081358017d90",
+      "source_name": "city220-night1.png",
+      "version": "v0.22.0",
+      "purpose": "街区の生活設備および昼夜の描画",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city220-night2.png",
+      "bytes": 542853,
+      "sha256": "f0a6136024aaef20623cbcd8653d2ae5427283dbb45e2db3fe22c7961af1a9d5",
+      "git_sha": "e4fce0641e8007cb960f03d33cf56dc195cda9e0",
+      "source_name": "city220-night2.png",
+      "version": "v0.22.0",
+      "purpose": "街区の生活設備および昼夜の描画",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city220-view0.png",
+      "bytes": 677032,
+      "sha256": "33eef29176281f5c5d788e0e5eaf236a6d278e311915fbe6978f665f01221cad",
+      "git_sha": "2ebb92e0f4d4f7b358f522d120264135752eb764",
+      "source_name": "city220-view0.png",
+      "version": "v0.22.0",
+      "purpose": "街区の生活設備および昼夜の描画",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city220-view1.png",
+      "bytes": 701670,
+      "sha256": "50c65930b4033bb5c1300945e8698d8957dbc13771b6759e850c7fbb5327e3f8",
+      "git_sha": "7aa6707f0b4fdd8451e4d4e4f22a6f2721278a15",
+      "source_name": "city220-view1.png",
+      "version": "v0.22.0",
+      "purpose": "街区の生活設備および昼夜の描画",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/city220-view2.png",
+      "bytes": 685785,
+      "sha256": "a7fc09488da87c4498b8e124095f661caf4113ba084190c8a342224032658108",
+      "git_sha": "4265b8d9513f099fd08616c0c886398c623e8a0b",
+      "source_name": "city220-view2.png",
+      "version": "v0.22.0",
+      "purpose": "街区の生活設備および昼夜の描画",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/clutter241-view0.png",
+      "bytes": 724186,
+      "sha256": "5f90dd3828c571c4a67cbfa678e6dc957d997ab948cad6d37cd55b28bd920558",
+      "git_sha": "d88625b26d610cf4007b70c03a1e026670ce7de0",
+      "source_name": "clutter241-view0.png",
+      "version": "v0.24.1",
+      "purpose": "生活痕・ゴミ・小物",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/clutter241-view1.png",
+      "bytes": 539726,
+      "sha256": "81ff5a5725c8627683b8ec969784f0cac6cb4357a038d3606f786b3ff5e48826",
+      "git_sha": "ecdb0a89f73593168ee8acd4a38344770e0577b1",
+      "source_name": "clutter241-view1.png",
+      "version": "v0.24.1",
+      "purpose": "生活痕・ゴミ・小物",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/clutter241-view2.png",
+      "bytes": 666198,
+      "sha256": "a10fb4fb128e8f8e96753ec0352c0381c24b337f2883bfa2f85a637bb52deddf",
+      "git_sha": "746a900a6087aef1edf57df28e1dd6034fd053ad",
+      "source_name": "clutter241-view2.png",
+      "version": "v0.24.1",
+      "purpose": "生活痕・ゴミ・小物",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/correct252-view0.png",
+      "bytes": 607329,
+      "sha256": "fa0f605f70e5d1f34ba4b8105380679000c77e609c82e7be2d82a3c311462e76",
+      "git_sha": "1b48634717a1fb766f0776c0c192748eda27bbd8",
+      "source_name": "correct252-view0.png",
+      "version": "v0.25.2",
+      "purpose": "黒面表示等の補正",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/correct252-view1.png",
+      "bytes": 752796,
+      "sha256": "377b4bcb734ac2d7f2d6ab34f76e40f076c4bc451a7d92da82e47c8f7128104a",
+      "git_sha": "61b92366d48c5b1c534e2778928342e7d3e541db",
+      "source_name": "correct252-view1.png",
+      "version": "v0.25.2",
+      "purpose": "黒面表示等の補正",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/correct252-view2.png",
+      "bytes": 770316,
+      "sha256": "46218ebec6c3eb770ae0d27d3c968c9182e7b9cba9e201392d9c4bf178ac44e2",
+      "git_sha": "1d634b58a2fffaba1fe1c978a32752cb7515eb6d",
+      "source_name": "correct252-view2.png",
+      "version": "v0.25.2",
+      "purpose": "黒面表示等の補正",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/equip250-view0.png",
+      "bytes": 584791,
+      "sha256": "6de543525f4fd603487e80ab42441016987234561bb868d1f094b44bc996b79b",
+      "git_sha": "791209a2fb939092a8a87de02ecdbedd201e8d1c",
+      "source_name": "equip250-view0.png",
+      "version": "v0.25.0",
+      "purpose": "設備・看板・材質",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/equip250-view1.png",
+      "bytes": 736813,
+      "sha256": "c854b96c08a31b7643ed699d59172e04344b74ee254f0aebd20fd61897edb392",
+      "git_sha": "31a96f86726347c20b46c2fd1dfaaab0d7b58b44",
+      "source_name": "equip250-view1.png",
+      "version": "v0.25.0",
+      "purpose": "設備・看板・材質",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/equip250-view2.png",
+      "bytes": 757092,
+      "sha256": "c1aa27285f6228ad6a1ece8b504badc68317f77c0aea265efe9e91d83b48be0a",
+      "git_sha": "5aa76d224debf137ba871d6b1920fd5fc9799548",
+      "source_name": "equip250-view2.png",
+      "version": "v0.25.0",
+      "purpose": "設備・看板・材質",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/laundry242-view0.png",
+      "bytes": 540953,
+      "sha256": "ecd05184f26dee9913bdc25158851fe20806230c51e66ba3c698b9d94641aef1",
+      "git_sha": "567ab5322512ae5feed904ecd50fedd59cf6e3e5",
+      "source_name": "laundry242-view0.png",
+      "version": "v0.24.2",
+      "purpose": "洗濯機・物干し",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/laundry242-view1.png",
+      "bytes": 715195,
+      "sha256": "9e35abb8981eaacd63534140a2a1722ca9d4b1d31fba0acb85c756e47c457f20",
+      "git_sha": "af224c9e8a143616c10c193b3f6ac1d0e2682a80",
+      "source_name": "laundry242-view1.png",
+      "version": "v0.24.2",
+      "purpose": "洗濯機・物干し",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/laundry242-view2.png",
+      "bytes": 736644,
+      "sha256": "d286e4ec38cf999ad22bb4b2ec20c0f4ae2bd22baed0a936c843f8ac88abfd04",
+      "git_sha": "18476578b0b2b9d8a39ce73965b8b229564b1ece",
+      "source_name": "laundry242-view2.png",
+      "version": "v0.24.2",
+      "purpose": "洗濯機・物干し",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/light254-view0.png",
+      "bytes": 682174,
+      "sha256": "0a17489b05567d0ba028cd4cae51a38705cc49cb36a7b6bcdb7060fda15a3395",
+      "git_sha": "72efadf393c08d5c43368b377e119e7fbdce7638",
+      "source_name": "light254-view0.png",
+      "version": "v0.25.4",
+      "purpose": "点灯差・経年表現",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/light254-view1.png",
+      "bytes": 530324,
+      "sha256": "7738cfe99eca339997e36b8badc81f928e6de59cf5789c67805f917a7a557acf",
+      "git_sha": "499a9c75b2478b0a45735c7e4bb8bc229e36a7f0",
+      "source_name": "light254-view1.png",
+      "version": "v0.25.4",
+      "purpose": "点灯差・経年表現",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/light254-view2.png",
+      "bytes": 577387,
+      "sha256": "157b373a3021ce88c2407f7a9211eab8144fcd11f5a834348033c7f8372c7a57",
+      "git_sha": "1b0e2c70cadbf101c65ca4907c6c3334cac19946",
+      "source_name": "light254-view2.png",
+      "version": "v0.25.4",
+      "purpose": "点灯差・経年表現",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/meshview.png",
+      "bytes": 64991,
+      "sha256": "a554a11c572584983563d10a0d7ee082e7ad179dff6b3f5b70a0ad4a9e686599",
+      "git_sha": "4ee1f6db00fb05d259471ef50e6d44761f30f6d1",
+      "source_name": "meshview.png",
+      "version": "v0.20.0",
+      "purpose": "車種別の形状・設計検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1200,
+        720
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/pachi253-view0.png",
+      "bytes": 508120,
+      "sha256": "7102f48a37a5bcac713e2965ad10d46dd09e525b2357aa72a197c4eb7e6b6b40",
+      "git_sha": "35cfd64561ce601e998aa6d08b1206fc0486924e",
+      "source_name": "pachi253-view0.png",
+      "version": "v0.25.3",
+      "purpose": "パチンコ店照明・標識等",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/pachi253-view1.png",
+      "bytes": 431926,
+      "sha256": "65affc23897e2a2012c687c5e82cf3fff01b5e5d2f256e3e8dabde3d9d995dbc",
+      "git_sha": "afccb6e04b98a6ed94f124494b152c0469ecdff5",
+      "source_name": "pachi253-view1.png",
+      "version": "v0.25.3",
+      "purpose": "パチンコ店照明・標識等",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/pachi253-view2.png",
+      "bytes": 543842,
+      "sha256": "f898d4591c261f454e75fe9910bf7289f36664d0b35d1a6bdd33afcf1aa78875",
+      "git_sha": "8b2f9cec22a076e3cc8e39bc0686e65794cd853e",
+      "source_name": "pachi253-view2.png",
+      "version": "v0.25.3",
+      "purpose": "パチンコ店照明・標識等",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/plant240-view0.png",
+      "bytes": 621694,
+      "sha256": "b87d4e9e28d265a784dbdbc5612a5218dbe3bd3e4b13ce5f18b9494ce02530f4",
+      "git_sha": "cb02da9890337fe047cd829bb671c8f7561bb124",
+      "source_name": "plant240-view0.png",
+      "version": "v0.24.0",
+      "purpose": "植栽・雑草・樹木",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/plant240-view1.png",
+      "bytes": 729456,
+      "sha256": "8f28f8850cdf3f94851d003d13de252b41996642ebcec932a5e85cb1badd2dac",
+      "git_sha": "ce84ac8e6c520bbe001e07bf6f1a85e3a0360653",
+      "source_name": "plant240-view1.png",
+      "version": "v0.24.0",
+      "purpose": "植栽・雑草・樹木",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/plant240-view2.png",
+      "bytes": 486999,
+      "sha256": "10e64f1d329846e23356753298541a46c2779d13060768efc30dbdce5aecc0af",
+      "git_sha": "109e3a09d7728070d05d4e3d4ec6f32ebd204b59",
+      "source_name": "plant240-view2.png",
+      "version": "v0.24.0",
+      "purpose": "植栽・雑草・樹木",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-view0.png",
+      "bytes": 927831,
+      "sha256": "0d54a6c73423b34a7affa2758f530a4e113f244755c1c318918dc0eafa223624",
+      "git_sha": "94dec8678ab7656cd0331e5de85e9d77a3db6690",
+      "source_name": "shadow280-view0.png",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "なし",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-view1.png",
+      "bytes": 922315,
+      "sha256": "200cb8024a67c4cbfdc26b54cb5cf96d8e7a0b5e55590e78fd0c03d90b71369c",
+      "git_sha": "c219ed89146a73182554d08df5d8c1f3807e9fd0",
+      "source_name": "shadow280-view1.png",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "あり",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-view2.png",
+      "bytes": 868594,
+      "sha256": "14bbcedc7561ecf6fd41ce55b20519f7fdc92b5911319dc1f3c98327c4700d28",
+      "git_sha": "c91eef68cd3a2e3d9bfcd505eae523c0e4776708",
+      "source_name": "shadow280-view2.png",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "なし",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-view3.png",
+      "bytes": 848603,
+      "sha256": "98a41a4ef8fa4571bd6ee6e6c92efcfb0c9012eb28c88c81ce1f44e202ae0b86",
+      "git_sha": "4ec788d8fc133b6f02cc76058dfed7239401b9dc",
+      "source_name": "shadow280-view3.png",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "あり",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-view4.png",
+      "bytes": 816542,
+      "sha256": "54b3b818cd49a55d6e3f18aa3325917b0f5984a36b6287145ba3458eadc1e2c0",
+      "git_sha": "204f3d70b3e231f840942861746ac9884d6e1c3d",
+      "source_name": "shadow280-view4.png",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "なし",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-view5.png",
+      "bytes": 825454,
+      "sha256": "1cad727b7346ad6a39b25e9dbbf9488d8e9bc7493f8b4fb28ae40dc6df98b305",
+      "git_sha": "cd0ba994b8f0b73fb9fa8455a293cf698e81ec0e",
+      "source_name": "shadow280-view5.png",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "condition": "あり",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-mosaic.png",
+      "bytes": 1048763,
+      "sha256": "73baa813517c1c0392bbbc4ed4ab0aac7624e75baaa813bb25a08fecde6f88df",
+      "git_sha": "52fce2c3f92f6c0a2e6b5d8b06a77391ec3bbd0e",
+      "source_name": "sky230-mosaic.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・複数レンダーの比較合成画像",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        900
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-view0.png",
+      "bytes": 561208,
+      "sha256": "c5b7aaeac4e6224e4b7ca55bfcf90e10281f47fde4b178a501c288d0d2581a31",
+      "git_sha": "f02a5cf577d7148515527735dab689cd2b454e79",
+      "source_name": "sky230-view0.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-view1.png",
+      "bytes": 570509,
+      "sha256": "07b2ad069c79fd5141963ca1eee7bd9e0d58555778b43ab70e44949374c1fa06",
+      "git_sha": "d558c32069c3550392c2115094bb186f316811a3",
+      "source_name": "sky230-view1.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-view2.png",
+      "bytes": 662284,
+      "sha256": "76feca62bd577302badde4a4f92cdd274db1cd259c0be84401837215131d76f2",
+      "git_sha": "034e5531b29fdb5c7e4d6dcabb56108ed6afc9d1",
+      "source_name": "sky230-view2.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-view3.png",
+      "bytes": 713453,
+      "sha256": "37a799eecb4b43bed8589c7971b86a91c7d53bf7bb4fd87f34cd6ffc113e592c",
+      "git_sha": "39cc01f507096cc8f112b950a3375ccd6940cb52",
+      "source_name": "sky230-view3.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-view4.png",
+      "bytes": 599664,
+      "sha256": "3e7b91a9fa78802930b0bcfc867060b1bc565a9c9f194974eea167d82ba79189",
+      "git_sha": "ec1cc127c6b436870b9f8e23413189d0dcf7d80b",
+      "source_name": "sky230-view4.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/sky230-view5.png",
+      "bytes": 560980,
+      "sha256": "2e739c6853fa42a58f8878a3b2baf1470a2a0faa9c46ea249fb14d7bf0dce3d1",
+      "git_sha": "929d4c82ccb7e014a9d967055b40723c3ab50897",
+      "source_name": "sky230-view5.png",
+      "version": "v0.23.0",
+      "purpose": "時刻・空色・薄明の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-view0.png",
+      "bytes": 769473,
+      "sha256": "227fcc72aac2e20acfa9a9e3e09a4fbc986faa02bec9f73a0e43b07d9d9da73b",
+      "git_sha": "9490d6a433d6567ddf338550f2c8384ab4a9266a",
+      "source_name": "tone270-view0.png",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-view1.png",
+      "bytes": 751110,
+      "sha256": "3020b1b999ebb13b6e34f989e7206b92b9818ab875352af6562fcf7fa0312a21",
+      "git_sha": "88ce64b845613c4b3a56685f3f6de2585b633574",
+      "source_name": "tone270-view1.png",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-view2.png",
+      "bytes": 580818,
+      "sha256": "7cf5ee652ed039a03aec91d92428f5e5f5702878c160d7d410ee77eefe46da8f",
+      "git_sha": "57f6fed472eacfb6ad186e31bff54f55bafc83f3",
+      "source_name": "tone270-view2.png",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-view3.png",
+      "bytes": 581234,
+      "sha256": "235c3f2796045e43ce80a04dd011ef312e4353131e18664ea0a0c3324913701b",
+      "git_sha": "c96a609033345fabd4c652daa614e5208c3b811b",
+      "source_name": "tone270-view3.png",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-view4.png",
+      "bytes": 484621,
+      "sha256": "77a29b43495630d0ce7cd84295b86ba149f2c96b64e0e16099320b39e2826572",
+      "git_sha": "0cfee24793dd2c257fb5d8be513c97d93546db8f",
+      "source_name": "tone270-view4.png",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-view5.png",
+      "bytes": 451204,
+      "sha256": "7cb3a289d76203e4d9b19589135936e7e4ad58b6181a0351d0896cf4e64f4465",
+      "git_sha": "8d38fda12e72aea5446ef996587db2907e982171",
+      "source_name": "tone270-view5.png",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-view0.png",
+      "bytes": 751110,
+      "sha256": "3020b1b999ebb13b6e34f989e7206b92b9818ab875352af6562fcf7fa0312a21",
+      "git_sha": "88ce64b845613c4b3a56685f3f6de2585b633574",
+      "source_name": "tone271-view0.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・調整前の比較資料（最終版とは区別）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-view1.png",
+      "bytes": 930075,
+      "sha256": "ce15452ca7be7bb8a4fafd0f7ef5ffeac61c479a2f4097141932e32cff489af8",
+      "git_sha": "019a0477a9674838bcf74c4b82e4173e4e456ede",
+      "source_name": "tone271-view1.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・調整前の比較資料（最終版とは区別）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-view2.png",
+      "bytes": 581234,
+      "sha256": "235c3f2796045e43ce80a04dd011ef312e4353131e18664ea0a0c3324913701b",
+      "git_sha": "c96a609033345fabd4c652daa614e5208c3b811b",
+      "source_name": "tone271-view2.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・調整前の比較資料（最終版とは区別）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-view3.png",
+      "bytes": 782093,
+      "sha256": "f7a9a4efefaafb9d9f6718f0e7b093cf634e082f61966a852206a1f59f377f43",
+      "git_sha": "3c24b18859f9bf35b473abab216fead482c7b793",
+      "source_name": "tone271-view3.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・調整前の比較資料（最終版とは区別）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-view4.png",
+      "bytes": 451204,
+      "sha256": "7cb3a289d76203e4d9b19589135936e7e4ad58b6181a0351d0896cf4e64f4465",
+      "git_sha": "8d38fda12e72aea5446ef996587db2907e982171",
+      "source_name": "tone271-view4.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・調整前の比較資料（最終版とは区別）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-view5.png",
+      "bytes": 815527,
+      "sha256": "4259ea2e468dc5fc57832fe592814d477f7b3ab13d8a52413d91c99aa56dd658",
+      "git_sha": "07effbdf6083fbcc56b471f01761c89e95d26bb5",
+      "source_name": "tone271-view5.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・調整前の比較資料（最終版とは区別）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-sky.png",
+      "bytes": 220421,
+      "sha256": "2bd59212250e1803fe865a0876960f02f7f1d268cd0e034a164dfbbcd408947c",
+      "git_sha": "31f2fae1c70a9337dda5629048cc1a8ead1071fa",
+      "source_name": "tone271final-sky.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        800,
+        220
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-view0.png",
+      "bytes": 751110,
+      "sha256": "3020b1b999ebb13b6e34f989e7206b92b9818ab875352af6562fcf7fa0312a21",
+      "git_sha": "88ce64b845613c4b3a56685f3f6de2585b633574",
+      "source_name": "tone271final-view0.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-view1.png",
+      "bytes": 927831,
+      "sha256": "0d54a6c73423b34a7affa2758f530a4e113f244755c1c318918dc0eafa223624",
+      "git_sha": "94dec8678ab7656cd0331e5de85e9d77a3db6690",
+      "source_name": "tone271final-view1.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-view2.png",
+      "bytes": 581234,
+      "sha256": "235c3f2796045e43ce80a04dd011ef312e4353131e18664ea0a0c3324913701b",
+      "git_sha": "c96a609033345fabd4c652daa614e5208c3b811b",
+      "source_name": "tone271final-view2.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-view3.png",
+      "bytes": 781921,
+      "sha256": "c61db5c68553e43ea8fc718a92ad7583ebec3f45f07feb534de386e0ce75b67a",
+      "git_sha": "8e21cf204cd54e9ed352c3fdb246317805a2bf58",
+      "source_name": "tone271final-view3.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-view4.png",
+      "bytes": 451204,
+      "sha256": "7cb3a289d76203e4d9b19589135936e7e4ad58b6181a0351d0896cf4e64f4465",
+      "git_sha": "8d38fda12e72aea5446ef996587db2907e982171",
+      "source_name": "tone271final-view4.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271final-view5.png",
+      "bytes": 803125,
+      "sha256": "a96376b97d2e3fbcb16c59e017f5ec378d6a06a2a43c0d468b2d380d9ed49690",
+      "git_sha": "0da1b69dd188387a5c94d27204d813e5e720d8fe",
+      "source_name": "tone271final-view5.png",
+      "version": "v0.27.1",
+      "purpose": "フィルム最終補正と空の検証",
+      "status": "検討・比較用（採用実装を含む）",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        600
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/ao290-compare.jpg",
+      "bytes": 105583,
+      "sha256": "4b5bcc87a723ad58a090ba72d66a250602eaa9338548ed36697f8b7afd1f57e4",
+      "git_sha": "8b92761741389f68bb5cb7c128b854830a4dd800",
+      "source_name": "ao290-compare.jpg",
+      "version": "v0.29.0",
+      "purpose": "SSAOあり／なし・深度法線由来遮蔽マップ",
+      "status": "検討・複数レンダーの比較合成画像",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1200,
+        720
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/shadow280-mosaic.jpg",
+      "bytes": 141034,
+      "sha256": "81f87e7d6fa4ae0247b6250d1fd7e787b7fe6f4e4e70cd282ed01dea00d600e0",
+      "git_sha": "dc857f7ab7ba63984fa441f8a4383112ba633513",
+      "source_name": "shadow280-mosaic.jpg",
+      "version": "v0.28.0",
+      "purpose": "投影影あり／なしの比較",
+      "status": "検討・複数レンダーの比較合成画像",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        930
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone270-mosaic.jpg",
+      "bytes": 120618,
+      "sha256": "ceb4210d671a5f84320438054a08580dcbe1e2034f06f1e028e457bf09f49ac2",
+      "git_sha": "f1d665e856579eff8f3e5029428925020c2bc030",
+      "source_name": "tone270-mosaic.jpg",
+      "version": "v0.27.0",
+      "purpose": "既存色調と線形フィルミック処理の比較",
+      "status": "検討・複数レンダーの比較合成画像",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        930
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "renders/tone271-mosaic.jpg",
+      "bytes": 120543,
+      "sha256": "1df5be23399a8ccc013a3f38f2372185877badc70de0278ef6eecfe96e445348",
+      "git_sha": "e023031d4aa27f72d2a3fa90b0089f42e3c05ede",
+      "source_name": "tone271-mosaic.jpg",
+      "version": "v0.27.1",
+      "purpose": "フィルム初期比較・調整前",
+      "status": "検討・複数レンダーの比較合成画像",
+      "provenance": "自作WebGL実装から生成した検証レンダー。歴史写真ではない。",
+      "resolution_px": [
+        1000,
+        930
+      ],
+      "preservation": "元ファイルのバイト列を保持。既存のJPEG合成画像はそのまま。"
+    },
+    {
+      "path": "materials/atlas-1-embedded.webp",
+      "bytes": 315832,
+      "sha256": "0782524fe79c333b6d044635ed5aa08206b17e2961d96f0c3ef17c646aca5f23",
+      "git_sha": "1ee653373cdac47f278ffd3e7d2e0347dd08d456",
+      "source_name": "phase04_stage/atlas-1-embedded.webp",
+      "version": "v0.20.0〜v0.29.0（継承素材）",
+      "purpose": "HTML内の写真風生成材質アトラス",
+      "status": "採用（既存実装内に埋込）",
+      "provenance": "既存コードがオリジナル写真風生成素材として記録。実写の街路画像ではない。",
+      "preservation": "v0.29.0の連結Base64から復号した正確なWebP。生成時の非圧縮原画は本セッションには現存しない。",
+      "resolution_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "materials/atlas-2-embedded.webp",
+      "bytes": 345452,
+      "sha256": "37662499a0b76d6122e6517b1638ce97c5f14047834fe95fb99c31e7536c694e",
+      "git_sha": "3c20a3c450401f4a93e5db8ea6621148b5c4b381",
+      "source_name": "phase04_stage/atlas-2-embedded.webp",
+      "version": "v0.20.0〜v0.29.0（継承素材）",
+      "purpose": "HTML内の写真風生成材質アトラス",
+      "status": "採用（既存実装内に埋込）",
+      "provenance": "既存コードがオリジナル写真風生成素材として記録。実写の街路画像ではない。",
+      "preservation": "v0.29.0の連結Base64から復号した正確なWebP。生成時の非圧縮原画は本セッションには現存しない。",
+      "resolution_px": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "path": "experiments/experiments.zip",
+      "bytes": 273024,
+      "sha256": "b543596b1a598502881b618911f643a6a57e6cdb8f449da0f60fece4435f1337",
+      "git_sha": "26efbcd7b95cebe5575e357fcf332fe47b1a24dd",
+      "source_name": "phase04_stage/experiments.zip",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "制作スクリプト、パッチ、シェーダー、模擬検証ログ等",
+      "status": "採用・検討混在、実装・比較の作業記録",
+      "preservation": "ZIPの可逆圧縮。元のファイル名とバイト列を保存。",
+      "members": [
+        "ao_native.txt",
+        "aogeomfrag.glsl",
+        "aogeomvert.glsl",
+        "aoquadfrag.glsl",
+        "aoquadvert.glsl",
+        "build.py",
+        "capture220.cjs",
+        "capture240.cjs",
+        "capture241.cjs",
+        "capture242.cjs",
+        "capture250.cjs",
+        "capture252.cjs",
+        "capture253.cjs",
+        "capture254.cjs",
+        "capture254final.cjs",
+        "capture270.cjs",
+        "capture270.log",
+        "capture290.cjs",
+        "capture290.log",
+        "capturecity.cjs",
+        "check.cjs",
+        "citynight220.py",
+        "cityview.py",
+        "cityview220.py",
+        "cityview230.py",
+        "cityview240.py",
+        "cityview241.py",
+        "cityview242.py",
+        "cityview250.py",
+        "cityview252.py",
+        "cityview253.py",
+        "cityview254.py",
+        "cityview254final.py",
+        "cityview270.py",
+        "cityview271.py",
+        "cityview271final.py",
+        "cityview280.py",
+        "cityview290.py",
+        "clutter241.py",
+        "detail220.py",
+        "eglcheck.py",
+        "laundry242.py",
+        "meshcapture.cjs",
+        "meshview.py",
+        "mock.cjs",
+        "mock201.cjs",
+        "mock210.cjs",
+        "mock220.cjs",
+        "mock230.cjs",
+        "mock240.cjs",
+        "mock241.cjs",
+        "mock242.cjs",
+        "mock250.cjs",
+        "mock250.log",
+        "mock251.cjs",
+        "mock251.log",
+        "mock252.cjs",
+        "mock252.log",
+        "mock252base.cjs",
+        "mock252base.log",
+        "mock252final.log",
+        "mock253.cjs",
+        "mock253.log",
+        "mock254.cjs",
+        "mock254.log",
+        "mock254final.log",
+        "mock260.cjs",
+        "mock260.log",
+        "mock270.cjs",
+        "mock270.log",
+        "mock270final.log",
+        "mock271.cjs",
+        "mock271.log",
+        "mock271final.log",
+        "mock280.cjs",
+        "mock280.log",
+        "mock290.cjs",
+        "mock290.log",
+        "mock_verify.cjs",
+        "patch.json",
+        "patch210.json",
+        "patch220.json",
+        "patch230.json",
+        "patch240.json",
+        "patch241.json",
+        "patch242.json",
+        "patch250.json",
+        "patch252.json",
+        "patch253.json",
+        "patch254.json",
+        "patch260.json",
+        "patch270.json",
+        "patch271.json",
+        "patch280.json",
+        "plants240.py",
+        "shader1.glsl",
+        "shader2.glsl",
+        "shadowfrag.glsl",
+        "shadowvert.glsl",
+        "sky230-states.json",
+        "sky230.py",
+        "skyfrag.glsl",
+        "skyvert.glsl",
+        "stage250.py",
+        "stage252.py",
+        "stage253.py",
+        "stage254.py",
+        "stage260.py",
+        "stage270.py",
+        "stage271.py",
+        "stage280.py",
+        "stage290.py",
+        "street_patch.py",
+        "vehicle.js"
+      ]
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-00",
+      "bytes": 1500000,
+      "sha256": "79a69830aa8be1a2b500c5c4c206f3b8d409eef7aaf81055019c7155527fa29e",
+      "git_sha": "debc64e6d8009f11d96507aad8e2838ff510b021",
+      "source_name": "phase04_stage/captures-dedup.zip.part-00",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-01",
+      "bytes": 1500000,
+      "sha256": "e68f65ab1225864b8bb536a03cc294d750885b99eecd57e0e1f45be6b3f175ee",
+      "git_sha": "6c516ec2e3eda5cef53ba135900a8bec019f673d",
+      "source_name": "phase04_stage/captures-dedup.zip.part-01",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-02",
+      "bytes": 1500000,
+      "sha256": "a5250deca66eaf91821eca089437539c1eed50406eda848de0ce2b4e5d8237c9",
+      "git_sha": "d169ca089aa82e9fbbdbb4cd42aedd85e962d6c0",
+      "source_name": "phase04_stage/captures-dedup.zip.part-02",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-03",
+      "bytes": 1500000,
+      "sha256": "71ffdfcfcca665159eee210b96ef1169e772bf4fc19f15b01f152c215bbcd54e",
+      "git_sha": "24593a5192315cf6f860370f8700e4e89d1d375f",
+      "source_name": "phase04_stage/captures-dedup.zip.part-03",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-04",
+      "bytes": 1500000,
+      "sha256": "6319cb0382f24b225d8bea1833670e9ef2f5bdb994a5f362cb9220d4e84044e1",
+      "git_sha": "53361cb34b84f7d529435082ebc7497467288736",
+      "source_name": "phase04_stage/captures-dedup.zip.part-04",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-05",
+      "bytes": 1500000,
+      "sha256": "b188708a77517ac174dcd5927a44e195144306cf8d8b219f5c2a29219a011036",
+      "git_sha": "3e7dbf89f00736240b8dcc365512db4505ab7dfe",
+      "source_name": "phase04_stage/captures-dedup.zip.part-05",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-06",
+      "bytes": 1500000,
+      "sha256": "86fd0474847d63468e6d3eaffdcea74169d07a40ca672f1c86fd7fed276ed9a5",
+      "git_sha": "e2508ba010204e8fa64c1f1b40fa8bf9b255fb0d",
+      "source_name": "phase04_stage/captures-dedup.zip.part-06",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-07",
+      "bytes": 1500000,
+      "sha256": "cb1a50913dc11e5449df35eaa917ac605903ee3ebee914b0547c35abe8e8b05a",
+      "git_sha": "5c412f78abd956218bb5682d615611e16282cc90",
+      "source_name": "phase04_stage/captures-dedup.zip.part-07",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-08",
+      "bytes": 1500000,
+      "sha256": "747f5aa148fd3a58847fec57dafdb84d2572e133d95bec2b6b7f7006aaffe8f4",
+      "git_sha": "21143231b22ca1fd2d74272b3671f1f2c6a8450a",
+      "source_name": "phase04_stage/captures-dedup.zip.part-08",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-09",
+      "bytes": 1500000,
+      "sha256": "54ca21e662afcf36741c56787276a1eadfa8f78cf3abd1739f0b9dc10c6ee3be",
+      "git_sha": "976f34a38d080a55f0ffa219eb070c6c5baf1cb7",
+      "source_name": "phase04_stage/captures-dedup.zip.part-09",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-10",
+      "bytes": 1500000,
+      "sha256": "efaa3d44e759da7e3b93208fd962e543b09a93fa45b780454763931531dca783",
+      "git_sha": "69c0df19710a738ee7e3a00497b71c0e26cf5007",
+      "source_name": "phase04_stage/captures-dedup.zip.part-10",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-11",
+      "bytes": 1500000,
+      "sha256": "5d81d4ee35addac45b2d1cb1dbc0514a2d5041c0dddc63ffb2e17477022a7614",
+      "git_sha": "ce68eda9375f0cfc60cd315d803aed1cdfde2597",
+      "source_name": "phase04_stage/captures-dedup.zip.part-11",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-12",
+      "bytes": 1500000,
+      "sha256": "0d27dbfa15faf519c24518b01d0719ef60a74859322598a6a0f4557311848d54",
+      "git_sha": "a3c64576eaea663fa6f2417ccce7340592f1f4ba",
+      "source_name": "phase04_stage/captures-dedup.zip.part-12",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-13",
+      "bytes": 1500000,
+      "sha256": "f9699c4041e25267f78c52c623d29f1bca12e5290eab751e2015bb324fa7b2b8",
+      "git_sha": "a997a11ab556dbcc2f2e0b7fcb8656d8e66708d5",
+      "source_name": "phase04_stage/captures-dedup.zip.part-13",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-14",
+      "bytes": 1500000,
+      "sha256": "5013ebee7dbd6449cbfefc57353d176cd13b98c0903a272b7fff895087166e65",
+      "git_sha": "8f85730e390e2d27818fba21a3795256b61fb323",
+      "source_name": "phase04_stage/captures-dedup.zip.part-14",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-15",
+      "bytes": 1500000,
+      "sha256": "169342a0078bd9f42fabb2dad0f86598f9fd01a2b3388675b88865fd66722745",
+      "git_sha": "4312ec872ae881d8695eee4b69d12a09e987d65c",
+      "source_name": "phase04_stage/captures-dedup.zip.part-15",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-16",
+      "bytes": 1500000,
+      "sha256": "e850ec1f36ca14bc960b98caf76fbecd190c1d5e65e65f19ef56c8994c5f6ec7",
+      "git_sha": "b85c6701d98a2f077d5ef9723dc8c3706334ac73",
+      "source_name": "phase04_stage/captures-dedup.zip.part-16",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-17",
+      "bytes": 1500000,
+      "sha256": "840355847c7fbc80005ac33b5ee55b05b6bfad7b88a2ea85ddbf1ed2f8966ac9",
+      "git_sha": "99e6d5b94a7f5434d28fd653f0d8dbcde4ec6640",
+      "source_name": "phase04_stage/captures-dedup.zip.part-17",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-18",
+      "bytes": 1500000,
+      "sha256": "88f9ceaba9c55937608c75e03095406af68709de4299bf429006bc9482d89e8e",
+      "git_sha": "d9433a103e872671c39e956b2e5e432855b6e729",
+      "source_name": "phase04_stage/captures-dedup.zip.part-18",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-19",
+      "bytes": 1500000,
+      "sha256": "5aaeda0512e5d55b60097fdbb2ff231367f49ad8876f5ab1ff920232c45ea57c",
+      "git_sha": "b6d57ddf6e9930c02b076dfd232b8d7d37766330",
+      "source_name": "phase04_stage/captures-dedup.zip.part-19",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-20",
+      "bytes": 1500000,
+      "sha256": "4242e476f4b20c87728a12e5e6b5c15ca7749483d664a44f1511798312df12a0",
+      "git_sha": "bd712f77109f60fff7564cc743fcebb3f7649e8a",
+      "source_name": "phase04_stage/captures-dedup.zip.part-20",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "captures/captures-dedup.zip.part-21",
+      "bytes": 681528,
+      "sha256": "3dfb577fb883a282a8aa7e5c4219f04812221d4954a3e9cad09f0de95263ed34",
+      "git_sha": "985cc850f3776f28a448cc9e016ffb54abf31bdb",
+      "source_name": "phase04_stage/captures-dedup.zip.part-21",
+      "version": "v0.20.0〜v0.29.0",
+      "purpose": "キャプチャ済み頂点バッファ、材質PNG、対応メタデータ等を収録した分割ZIP",
+      "status": "実装から抽出した検証データ（全世界の完全な3Dモデルではない）",
+      "preservation": "バイト同一データをSHA-256で重複排除、可逆ZIP、転送のため分割。capture-paths.jsonで復元。"
+    },
+    {
+      "path": "review/image(20261224-092248).webp",
+      "bytes": 74618,
+      "sha256": "3096b545c597e3a6c55e4a3cd740bab3d2cf9f1fbac87176f9d0fdc11f6b9e42",
+      "git_sha": "3ef8a4b41819f08b591d2ce18532ad54b71a71c3",
+      "source_name": "upload/image(20261224-092248).webp",
+      "version": "v0.28.0頃",
+      "purpose": "井筒屋看板の不自然な位置の指摘",
+      "status": "作者レビュー・修正前の記録",
+      "provenance": "作者が提示した作品の画面キャプチャ。日時と会話順から対応版を推定。歴史写真ではない。",
+      "preservation": "提示されたWebPを変更せず保存",
+      "resolution_px": [
+        1342,
+        774
+      ]
+    },
+    {
+      "path": "review/image(20261224-070650).webp",
+      "bytes": 61192,
+      "sha256": "f39de88f6bb61fe99928d72655a7597a0024246fbf4b2778cbee6ca33998946e",
+      "git_sha": "2b95e463cd944d819f131c5c5d59dc9f96eede7a",
+      "source_name": "phase04_stage/review/image(20261224-070650).webp",
+      "version": "v0.22.0頃",
+      "purpose": "駅前・鉄橋・車両の外観確認",
+      "status": "作者レビュー・修正前の記録",
+      "provenance": "作者が提示した作品の画面キャプチャ。日時と会話順から対応版を推定。歴史写真ではない。",
+      "preservation": "提示されたWebPを変更せず保存",
+      "resolution_px": [
+        742,
+        980
+      ]
+    },
+    {
+      "path": "review/image(20261224-082440).webp",
+      "bytes": 5672,
+      "sha256": "7b1a586090b68d5bf63e71b68388a38efeedd98b39726044d1dafa3f59543f47",
+      "git_sha": "2efe1e96e6739999970fdec27d7f96c5f79c7464",
+      "source_name": "phase04_stage/review/image(20261224-082440).webp",
+      "version": "v0.25.3頃",
+      "purpose": "未加工設備の汚し指示",
+      "status": "作者レビュー・修正前の記録",
+      "provenance": "作者が提示した作品の画面キャプチャ。日時と会話順から対応版を推定。歴史写真ではない。",
+      "preservation": "提示されたWebPを変更せず保存",
+      "resolution_px": [
+        639,
+        372
+      ]
+    },
+    {
+      "path": "review/image(20261224-083045).webp",
+      "bytes": 39752,
+      "sha256": "10b79206d0644e443d74af993c02c496eec8274f03ee91f9541ac989e681bcf6",
+      "git_sha": "247d905652425156a284a108f7a62bd7dff77675",
+      "source_name": "phase04_stage/review/image(20261224-083045).webp",
+      "version": "v0.25.3頃",
+      "purpose": "幹線道路沿道看板の反復・黄一色の指摘",
+      "status": "作者レビュー・修正前の記録",
+      "provenance": "作者が提示した作品の画面キャプチャ。日時と会話順から対応版を推定。歴史写真ではない。",
+      "preservation": "提示されたWebPを変更せず保存",
+      "resolution_px": [
+        1242,
+        308
+      ]
+    },
+    {
+      "path": "review/image(20261224-084153).webp",
+      "bytes": 6846,
+      "sha256": "b6192ac27f1516bdc7a0095bbfb631858f45d2481e9a6bec71739f66c73127a1",
+      "git_sha": "0520cc872af59aba01539cc8f3f6b6e4626e0264",
+      "source_name": "phase04_stage/review/image(20261224-084153).webp",
+      "version": "v0.25.4頃",
+      "purpose": "プロパン設備の不自然な配置指摘",
+      "status": "作者レビュー・修正前の記録",
+      "provenance": "作者が提示した作品の画面キャプチャ。日時と会話順から対応版を推定。歴史写真ではない。",
+      "preservation": "提示されたWebPを変更せず保存",
+      "resolution_px": [
+        398,
+        284
+      ]
+    }
+  ]
+}
