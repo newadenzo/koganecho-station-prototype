@@ -1,0 +1,1 @@
+attribute vec2 screen;varying vec2 uv;void main(){uv=screen*.5+.5;gl_Position=vec4(screen,0.,1.);}
