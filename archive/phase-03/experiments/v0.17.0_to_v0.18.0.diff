@@ -1,0 +1,208 @@
+--- koganecho_v0.17.0.html
++++ koganecho_v0.18.0.html
+@@ -1,6 +1,6 @@
+ <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
+ <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
+-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路</option><option value="11">駅舎・右側階段</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>駅舎スタディ 03.2・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
++</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路</option><option value="11">駅舎・右側階段</option><option value="12">初音町・自販機前</option><option value="13">小路・生活感</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>街路スタディ 03.3・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+ <script>
+ 'use strict';
+ const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
+@@ -927,7 +927,30 @@
+  box(-15.8,y-.12,-.77,10.85,.20,.14,plain,[.31,.34,.33]);}
+ for(let x=-21.0;x<-10.45;x+=1.5)box(x,2.87,-.75,.075,11.75,.12,plain,[.36,.39,.36]);
+ building(-24.7,-7.35,6.3,13,9.2,1);
+-building(-20.2,21.05,13.0,12.7,12.8,-1);
++// Chamfer the corner closest to the railway at the Hatsunecho intersection.
++const CORNER={l:-26.7,r:-13.7,f:14.70,b:27.4,cutX:4.70,cutZ:4.35,h:12.8};
++function hatsuneCorner(){
++ let {l,r,f,b,cutX,cutZ,h}=CORNER,mat=rand()<.5?tile:stucco,tint=[ri(.76,1),ri(.76,.95),ri(.71,.87)];
++ let p=[[l,f+cutZ],[l+cutX,f],[r,f],[r,b],[l,b]];
++ for(let i=0;i<p.length;i++){let a=p[i],q=p[(i+1)%p.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz),n=[dz/len,0,-dx/len];
++  quad(mat,[a[0],0,a[1]],[q[0],0,q[1]],[q[0],h,q[1]],[a[0],h,a[1]],n,tint,Math.max(1,len/2),3);
++  for(let y=2.9;y<h-1;y+=2.5)for(let d=1;d<len-.5;d+=1.85){
++   let xx=a[0]+dx*d/len,zz=a[1]+dz*d/len,off=.018,ux=dx/len*.55,uz=dz/len*.55;
++   quad(win,[xx-ux+n[0]*off,y,zz-uz+n[2]*off],[xx+ux+n[0]*off,y,zz+uz+n[2]*off],[xx+ux+n[0]*off,y+1.25,zz+uz+n[2]*off],[xx-ux+n[0]*off,y+1.25,zz-uz+n[2]*off],n,[.9,.9,.83]);}
++ }
++ for(let i=1;i<p.length-1;i++)quad(mat,[p[0][0],h,p[0][1]],[p[i][0],h,p[i][1]],[p[i+1][0],h,p[i+1][1]],[p[i+1][0],h,p[i+1][1]],[0,1,0],tint);
++ for(let xx=l+cutX+1;xx<r-.5;xx+=2)faceZ(xx,.15,f-.02,1.8,2.25,glass,[.88,.9,.87],-1);
++ let t=sign(pick(['喫茶','井筒屋','食堂','薬局','そば・うどん','カラオケ']),'#d5b263','#78352c',.25);
++ faceZ((l+cutX+r)/2,2.45,f-.03,(r-l-cutX)*.94,.55,t,[1,1,1],-1);
++ // collision uses the actual polygon, approximated by narrow rectangular strips.
++ collision.push([l-.24,r+.24,f+cutZ,b+.24]);
++ for(let j=0;j<16;j++){let z=f+j*cutZ/16,edge=l+cutX*(1-j/16);collision.push([edge-.18,r+.24,z-.13,z+cutZ/16+.13]);}
++ // paved cut-out leaves the street-side waiting area open.
++ let a=[JFE,FOOT_Y+.004,14.44],c=[l+cutX,FOOT_Y+.004,f],d=[l,FOOT_Y+.004,f+cutZ],e=[JFE,FOOT_Y+.004,f+cutZ];
++ quad(sidewalk,a,c,d,e,[0,1,0],[.94,.93,.89],3,3);
++}
++function cornerApron(x,z){return z>=14.44&&z<=CORNER.f+CORNER.cutZ&&x>=JFE&&x<=CORNER.l+CORNER.cutX*(1-Math.max(0,z-CORNER.f)/CORNER.cutZ);}
++hatsuneCorner();
+ building(-57.4,-8.3,12.6,15.0,14.0,1);
+ building(-57.4,22.5,12.8,15.3,12.5,-1);
+ building(-71,-7.8,12.5,15,17.3,1);building(-71,22.5,12.5,15,14.2,-1);
+@@ -1055,7 +1078,7 @@
+  for(let i=0;i<7;i++){let xx=x+ri(-.60,.60)*scale,zz=z+ri(-.55,.55)*scale,y=ri(2.25,3.24)*scale;crown(xx,y,zz,ri(.56,.88)*scale,ri(.65,.9)*scale,ri(.54,.87)*scale);}
+ }
+ for(let x of [-64,-55,-24,22,82,110])for(let z of [1.0,13.25]){
+- if((x+z)%3<1){box(x,.02,z,1.48,.18,1.00,concrete,[.75,.72,.65]);ground(x,z,1.28,.8,plain,[.32,.30,.22],.205);tree(x,z,.80);}
++ if((x+z)%3<1){if(x===-24&&z===13.25){for(let i=0;i<7*(6+4*8);i++)rand();continue;}box(x,.02,z,1.48,.18,1.00,concrete,[.75,.72,.65]);ground(x,z,1.28,.8,plain,[.32,.30,.22],.205);tree(x,z,.80);}
+ }
+ for(let x of [JFW+.8,JFE-.8])for(let z of [-37,38,67])tree(x,z,.85);
+ // Riverside trees are clustered and leave broad views along the water.
+@@ -1080,6 +1103,140 @@
+ }
+ // Parked vans away from the active carriageways: a few quiet vehicles on service frontages.
+ car(-46.7,47,true);car(-31.3,-34,true);
++
++// Phase 3.3: inhabited street furniture, placed in stable slots. A separate random stream
++// keeps all prior building, rail, weather and traffic random sequences intact.
++const lifeSeed=seed;seed=19961224;
++const propSlots=[];
++const drinkFront=texture(256,256,(c,w,h)=>{
++ c.fillStyle='#e7e5d8';c.fillRect(0,0,w,h);c.fillStyle='#3c4141';c.fillRect(12,13,232,135);
++ c.fillStyle='#cacfcb';c.fillRect(17,18,222,125);
++ for(let row=0;row<3;row++){for(let j=0;j<9;j++){
++  let x=22+j*24,y=23+row*42;c.fillStyle=['#bb4035','#d7b45d','#54806c','#486e99','#e5dfc1','#90694c'][(j+row*3)%6];c.fillRect(x+4,y,13,26);
++  c.fillStyle='#f3e9cd';c.fillRect(x+4,y+8,13,6);c.fillStyle='#85857e';c.fillRect(x+5,y-2,11,3);
++  c.fillStyle='#343a36';c.fillRect(x+3,y+29,15,6);c.fillStyle='#d7e9e1';c.fillRect(x+8,y+31,6,2);
++ }}
++ c.fillStyle='#4191a2';c.fillRect(10,151,236,17);c.fillStyle='#fff8e5';c.font='bold 11px sans-serif';c.textAlign='center';c.fillText('つめた～い　あたたか～い',128,163);
++ c.fillStyle='#343735';c.fillRect(186,176,45,32);c.fillStyle='#c3c5bc';c.fillRect(190,179,12,12);c.fillStyle='#dad0a5';c.fillRect(211,178,11,16);
++ c.fillStyle='#353632';c.fillRect(25,211,144,28);c.fillStyle='#676761';c.fillRect(31,215,132,15);
++},.34);
++const propSigns=['営業中','休憩処','珈琲','スナック','お食事'].map((t,i)=>sign(t,['#d1c1a0','#a65242','#dbc780','#587a79','#c7c6b6'][i],i===1||i===3?'#f7e7c9':'#43362d',.12));
++function rotatedProp(x,z,angle,y,draw){
++ const before=batches.map(m=>m.v.length),c=Math.cos(angle),s=Math.sin(angle);draw();
++ for(let j=0;j<batches.length;j++){let v=batches[j].v;for(let i=before[j]||0;i<v.length;i+=11){
++  let xx=v[i],zz=v[i+2],nx=v[i+3],nz=v[i+5];v[i]=x+xx*c-zz*s;v[i+1]+=y;v[i+2]=z+xx*s+zz*c;v[i+3]=nx*c-nz*s;v[i+5]=nx*s+nz*c;
++ }}
++}
++function cyl(x,y,z,r,h,col,n=12){
++ for(let j=0;j<n;j++){let a=j*Math.PI*2/n,b=(j+1)*Math.PI*2/n,p=[x+r*Math.cos(a),y,z+r*Math.sin(a)],q=[x+r*Math.cos(b),y,z+r*Math.sin(b)],pt=[p[0],y+h,p[2]],qt=[q[0],y+h,q[2]],m=(a+b)/2;
++ quad(plain,p,q,qt,pt,[Math.cos(m),0,Math.sin(m)],col);quad(plain,[x,y+h,z],pt,qt,qt,[0,1,0],col);}
++}
++function vending(col=[.78,.76,.70]){
++ box(0,0,0,.88,1.82,.62,plain,col);box(0,0,.002,.80,.09,.64,plain,[.32,.34,.33]);
++ faceZ(0,.10,.313,.80,1.66,drinkFront,[1,1,1]);box(.39,.13,.32,.045,1.58,.025,plain,[.74,.74,.67]);
++}
++function condenser(){let col=pick([[.73,.73,.67],[.81,.80,.73],[.66,.69,.65]]);
++ for(let x of [-.29,.29])box(x,0,0,.12,.07,.39,concrete,[.52,.53,.50]);
++ box(0,.07,0,.77,.51,.34,plain,col);faceZ(0,.093,.172,.73,.46,ac,[.94,.93,.87]);
++ beam([-.29,.42,-.14],[-.40,.44,-.30],.042,plain,[.48,.47,.40]);
++}
++function sandwich(i){let col=[.36,.36,.30];for(let x of [-.25,.25]){
++ beam([x,.02,-.23],[x,.90,0],.043,metal,col);beam([x,.02,.23],[x,.90,0],.043,metal,col);}
++ box(0,.19,.075,.53,.66,.055,plain,[.35,.31,.25]);faceZ(0,.23,.105,.49,.57,propSigns[i%propSigns.length],[.94,.94,.90]);
++}
++function gasBottles(n){for(let j=0;j<n;j++){let x=(j-(n-1)/2)*.30,col=pick([[.57,.62,.60],[.69,.71,.66],[.64,.64,.57]]);cyl(x,.02,0,.135,.80,col);cyl(x,.82,0,.10,.085,col);cyl(x,.91,0,.045,.08,[.39,.43,.38]);cyl(x,.95,0,.08,.045,[.54,.55,.49]);faceZ(x,.38,.137,.14,.10,plain,[.72,.69,.52]);}beam([-.28,.79,-.13],[.28,.79,-.13],.032,metal,[.31,.34,.30]);}
++function greenery(x,y,z,r,h,kind=0){
++ let greens=[[.27,.35,.15],[.38,.43,.19],[.43,.46,.23],[.23,.34,.17],[.49,.46,.24]];
++ for(let j=0;j<(kind===2?9:15);j++){
++  let a=ri(0,Math.PI*2),d=ri(.015,r),xx=x+Math.cos(a)*d*.3,zz=z+Math.sin(a)*d*.3,hh=ri(.4,1)*h,l=kind===1?ri(.08,.14):ri(.017,.038),tx=x+Math.cos(a)*d,tz=z+Math.sin(a)*d;
++  let u=Math.cos(a+Math.PI/2)*l,v=Math.sin(a+Math.PI/2)*l;
++  quad(plain,[xx-u,y,zz-v],[xx+u,y,zz+v],[tx+u*.64,y+hh*.65,tz+v*.64],[tx-u*.64,y+hh*.65,tz-v*.64],[Math.sin(a),.55,Math.cos(a)],pick(greens));
++  quad(plain,[tx-u*.64,y+hh*.65,tz-v*.64],[tx+u*.64,y+hh*.65,tz+v*.64],[tx+Math.cos(a)*r*.24,y+hh,tz+Math.sin(a)*r*.24],[tx+Math.cos(a)*r*.24,y+hh,tz+Math.sin(a)*r*.24],[Math.sin(a),.55,Math.cos(a)],pick(greens));
++ }
++}
++function pot(){let kind=Math.floor(ri(0,3)),col=pick([[.43,.28,.19],[.54,.45,.35],[.46,.47,.42],[.66,.61,.48]]);
++ if(kind===1){box(0,0,0,.52,.23,.29,plain,col);ground(0,0,.46,.23,plain,[.24,.22,.16],.233);greenery(-.12,.23,0,.15,.24,1);greenery(.12,.23,0,.17,.30,1);}
++ else{cyl(0,0,0,.17,.23,col);cyl(0,.21,0,.185,.045,col);cyl(0,.257,0,.15,.012,[.23,.21,.14]);greenery(0,.27,0,.23,kind===0?.44:.28,kind===0?1:2);}
++}
++function bicycle(){
++ let frame=pick([[.26,.35,.37],[.55,.51,.41],[.47,.24,.20],[.36,.37,.34],[.68,.66,.55]]),tire=[.11,.12,.11],rim=[.56,.59,.56],r=.325;
++ for(let x of [-.58,.58]){
++  for(let i=0;i<22;i++){let a=i*Math.PI*2/22,b=(i+1)*Math.PI*2/22,A=[x+r*Math.cos(a),r+.018+r*Math.sin(a),0],B=[x+r*Math.cos(b),r+.018+r*Math.sin(b),0];beam(A,B,.041,plain,tire);}
++  for(let i=0;i<9;i++){let a=i*Math.PI*2/9;beam([x,r+.018,0],[x+(r-.021)*Math.cos(a),r+.018+(r-.021)*Math.sin(a),0],.008,metal,rim);}
++  beam([x,r+.018,-.048],[x,r+.018,.048],.055,metal,rim);
++ }
++ let A=[-.58,.345,0],B=[.58,.345,0],C=[-.26,.78,0],D=[.05,.34,0],E=[.36,.79,0];
++ for(let [a,b] of [[A,C],[A,D],[C,D],[D,E],[C,E],[E,B]])beam(a,b,.036,metal,frame);
++ beam([-.26,.78,0],[-.29,.94,0],.025,metal,rim);box(-.30,.94,0,.25,.055,.12,plain,[.18,.17,.15]);
++ beam(E,[.40,1.04,0],.026,metal,rim);beam([.40,1.04,-.23],[.40,1.04,.23],.024,metal,rim);
++ for(let z of [-.20,.20])beam([.38,1.04,z],[.47,1.04,z],.039,plain,tire);
++ beam([.05,.34,-.105],[.05,.34,.105],.025,metal,rim);beam([-.04,.35,.12],[.12,.35,.12],.04,plain,tire);
++ // Rear rack and wire basket: distinctive everyday Japanese city bicycle.
++ for(let z of [-.10,.10])beam([-.78,.72,z],[-.38,.72,z],.018,metal,rim);
++ for(let i=0;i<5;i++)beam([-.78+i*.09,.72,-.10],[-.78+i*.09,.72,.10],.015,metal,rim);
++ if(rand()<.65){let x=.61,y=.79;for(let z of [-.17,.17])for(let i=0;i<5;i++)beam([x-.14+i*.065,y,z],[x-.14+i*.065,y+.22,z],.011,metal,rim);
++ for(let z of [-.17,.17])for(let h of [0,.10,.22])beam([x-.16,y+h,z],[x+.16,y+h,z],.014,metal,rim);
++ for(let xx of [x-.16,x+.16])for(let h of [0,.10,.22])beam([xx,y+h,-.17],[xx,y+h,.17],.014,metal,rim);}
++ beam([-.19,.31,0],[-.35,.027,.16],.018,metal,[.38,.39,.36]);
++}
++function looseTrash(x,z,y){
++ let kind=Math.floor(ri(0,5));
++ if(kind===0){rotatedProp(x,z,ri(0,6.28),y,()=>cyl(0,.003,0,.034,.107,[.65,.61,.43],9));}
++ else if(kind===1){rotatedProp(x,z,ri(0,6.28),y,()=>{box(0,.005,0,.075,.016,.12,plain,[.59,.55,.44]);box(0,.015,.02,.066,.005,.048,plain,[.75,.72,.64]);});}
++ else if(kind===2){rotatedProp(x,z,ri(0,6.28),y,()=>box(0,.003,0,.06,.012,.009,plain,[.73,.65,.47]));}
++ else{let w=ri(.045,.12),d=ri(.05,.15),a=ri(0,6.28);rotatedProp(x,z,a,y,()=>quad(plain,[-w,.008,-d],[w,.009,-d*.8],[w*.75,.025,d],[-w*.6,.012,d*.9],[0,1,0],pick([[.67,.65,.57],[.51,.48,.39],[.76,.73,.65]])));}
++}
++function reserveProp(x,z,hw,hd,kind,angle,y,draw){
++ let b=[x-hw-.09,x+hw+.09,z-hd-.09,z+hd+.09];
++ if(collision.some(c=>b[0]<c[1]&&b[1]>c[0]&&b[2]<c[3]&&b[3]>c[2]))return false;
++ rotatedProp(x,z,angle,y,draw);collision.push(b);propSlots.push({x,z,kind});return true;
++}
++// Clutter follows façades, never the central walking strip. Gaps and groups vary.
++for(let [a,b] of [[-152,-2],[16,161]])for(let side of [-1,1]){
++ for(let z=a+ri(1,3);z<b;z+=ri(1.2,4.2)){
++  if(side===1&&z>14&&z<30)continue;
++  let x=side<0?-2.38:1.79,ang=side<0?-Math.PI/2:Math.PI/2,k=rand();
++  if(k<.23)reserveProp(x,z,.22,.40,'ac',ang,0,condenser);
++  else if(k<.38)reserveProp(x,z,.24,.29,'sign',ang,0,()=>sandwich(Math.floor(ri(0,5))));
++  else if(k<.51)reserveProp(x,z,.21,.32,'gas',ang,0,()=>gasBottles(rand()<.55?2:1));
++  else if(k<.65)reserveProp(x,z,.26,.29,'pot',ang,0,pot);
++  else if(k<.79)reserveProp(x,z,.24,.94,'bike',ang+ri(-.10,.10),0,bicycle);
++  else if(k<.84)reserveProp(x,z,.34,.48,'vending',ang,0,()=>vending(pick([[.76,.74,.69],[.58,.64,.67],[.62,.37,.30]])));
++  if(rand()<.53)greenery(x+ri(-.12,.12),.03,z+ri(-.50,.50),ri(.07,.18),ri(.09,.22),2);
++  if(rand()<.52)looseTrash(x+ri(-.24,.24),z+ri(-.5,.5),.012);
++ }
++}
++// Opposite alley and main-road edge: lower density than the shopfront alley.
++for(let z=-145;z<156;z+=ri(3.2,7.1)){
++ if(z>-1&&z<15)continue;
++ let x=rand()<.72?15.62:11.80,ang=x>14?Math.PI/2:-Math.PI/2;
++ if(rand()<.27)reserveProp(x,z,.24,.94,'bike',ang,0,bicycle);
++ else if(rand()<.43)reserveProp(x,z,.24,.34,'pot',ang,0,pot);
++ if(rand()<.55)greenery(x,.022,z+ri(-.6,.6),ri(.07,.19),ri(.08,.23),2);
++ if(rand()<.40)looseTrash(x,z+ri(-.5,.5),.012);
++}
++for(let x=-110;x<117;x+=ri(.7,3.4)){
++ if(junction(x)||inGap(x)||x>RIVER_W-1&&x<RIVER_E+1||x>1.5&&x<16.5||x>-28&&x<-21)continue;
++ for(let z of [CURB_NEAR-.15,CURB_FAR+.15]){
++  if(rand()<.57){for(let j=0;j<Math.floor(ri(1,4));j++)greenery(x+ri(-.45,.45),FOOT_Y+.004,z+ri(-.07,.07),ri(.08,.20),ri(.08,.30),2);}
++  if(rand()<.26)looseTrash(x+ri(-.5,.5),z+(z<5?-.37:.37),FOOT_Y+.004);
++ }
++}
++for(let z=-110;z<116;z+=ri(3,7)){
++ if(z>-8&&z<23)continue;
++ for(let x of [JFW+.32,JFE-.32,RJFW+.34,RJE+.29,RIVER_E+.42]){
++  if(rand()<.49)greenery(x,FOOT_Y+.004,z,ri(.08,.19),ri(.09,.25),2);
++  if(rand()<.23)looseTrash(x,z+.25,FOOT_Y+.004);
++ }
++}
++// Three machines on the chamfered Hatsunecho corner. The clear foreground is for waiting students.
++const chamferMid=[-24.35,16.875],cornerAng=3*Math.PI/4;
++for(let i=-1;i<=1;i++){
++ let x=chamferMid[0]-i*.94*.707-.39*.707,z=chamferMid[1]+i*.94*.707-.39*.707;
++ rotatedProp(x,z,cornerAng,FOOT_Y,()=>vending([[.75,.73,.66],[.67,.75,.76],[.71,.43,.32]][i+1]));
++ collision.push([x-.51,x+.51,z-.51,z+.51]);propSlots.push({x,z,kind:'corner-vending'});
++}
++seed=lifeSeed;
+ 
+ // avenue metric correction: 14m original cross-section becomes 17.2m; all related geometry shares one transform.
+ const ROAD_END=14,ROAD_SCALE=1.23;function mapZ(z){return z<=0?z:z<ROAD_END?z*ROAD_SCALE:z+ROAD_END*(ROAD_SCALE-1)}function unmapZ(z){return z<=0?z:z<ROAD_END*ROAD_SCALE?z/ROAD_SCALE:z-ROAD_END*(ROAD_SCALE-1)}
+@@ -1394,13 +1551,13 @@
+ 
+ function perspective(f,aspect,near,far){let t=1/Math.tan(f/2);return [t/aspect,0,0,0,0,t,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]}
+ function view(x,y,z,yaw,pitch){let F=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];let R=[Math.cos(yaw),0,Math.sin(yaw)], V=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(pitch),Math.cos(yaw)*Math.sin(pitch)];let dot=(v)=>v[0]*x+v[1]*y+v[2]*z;return [R[0],V[0],-F[0],0,R[1],V[1],-F[1],0,R[2],V[2],-F[2],0,-dot(R),-dot(V),dot(F),1]}
+-const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let viewpoint=document.querySelector('#viewpoint');viewpoint.onchange=()=>{let presets={'1':[-1.2,1.1,Math.PI+.27],'2':[-39,7,Math.PI/2],'3':[-67,7,Math.PI/2],'4':[-.55,-1.5,0],'5':[-2.3,4.0,Math.PI/2],'6':[24.2,5.5,Math.PI/2],'7':[51,5.5,-Math.PI/2],'8':[-23,7,Math.PI/2],'9':[6.60,12.85,Math.PI],'10':[13.85,17.30,-Math.PI/2],'11':[.55,17.30,Math.PI/2]};let p=presets[viewpoint.value];if(p){x=p[0];z=mapZ(p[1]);yaw=p[2];pitch=viewpoint.value==='8'?.20:0;phase=0;groundY=0;}viewpoint.value='';viewpoint.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
++const EYE_HEIGHT=1.67;let x=-.55,z=mapZ(.65),yaw=0,pitch=0,phase=0,groundY=FOOT_Y;const keys=new Set();function reset(){x=-.55;z=mapZ(.65);yaw=0;pitch=0;phase=0;groundY=FOOT_Y}document.querySelector('#reset').onclick=e=>{reset();e.currentTarget.blur()};let viewpoint=document.querySelector('#viewpoint');viewpoint.onchange=()=>{let presets={'1':[-1.2,1.1,Math.PI+.27],'2':[-39,7,Math.PI/2],'3':[-67,7,Math.PI/2],'4':[-.55,-1.5,0],'5':[-2.3,4.0,Math.PI/2],'6':[24.2,5.5,Math.PI/2],'7':[51,5.5,-Math.PI/2],'8':[-23,7,Math.PI/2],'9':[6.60,12.85,Math.PI],'10':[13.85,17.30,-Math.PI/2],'11':[.55,17.30,Math.PI/2],'12':[-28.2,12.7,Math.PI*.76],'13':[-.55,-12,0]};let p=presets[viewpoint.value];if(p){x=p[0];z=mapZ(p[1]);yaw=p[2];pitch=viewpoint.value==='8'?.20:0;phase=0;groundY=0;}viewpoint.value='';viewpoint.blur()};let keymap={'arrowup':'w','arrowdown':'s','arrowleft':'left','arrowright':'right'};addEventListener('keydown',e=>{if(['SELECT','BUTTON'].includes(e.target.tagName))return;let k=keymap[e.key.toLowerCase()]||e.key.toLowerCase();if(['w','s','a','d','left','right'].includes(k)){e.preventDefault();keys.add(k)}});addEventListener('keyup',e=>keys.delete(keymap[e.key.toLowerCase()]||e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
+ for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete(b.dataset.key)}
+ let dragging=false,px=0,py=0;cv.onpointerdown=e=>{dragging=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dragging)return;yaw-=(e.clientX-px)*.0045;pitch=Math.max(-.65,Math.min(.65,pitch+(e.clientY-py)*.004));px=e.clientX;py=e.clientY};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>dragging=false;
+ function allowed(x,z){if(x<-125||x>120||z<-155||z>mapZ(165))return false;z=unmapZ(z);let ox=x-bend(z);if(ox>=RIVER_W-.08&&ox<=RIVER_E+.08&&(z<-.23||z>14.22))return false;return !collision.some(b=>ox>b[0]&&ox<b[1]&&z>b[2]&&z<b[3])}
+ let time=document.querySelector('#time'), weather=document.querySelector('#weather'),clock=document.querySelector('#clock'), cycleStart=performance.now(), cycleH=15;time.onchange=()=>{cycleStart=performance.now();cycleH=15;time.blur()};weather.onchange=()=>weather.blur();function getHour(){if(time.value==='day')return 14.5;if(time.value==='night')return 21.5;if(time.value==='cycle')return (cycleH+(performance.now()-cycleStart)/30000)%24;let t=new Date(Date.now()+9*3600000);return t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600}
+ let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(5500000/Math.max(1,innerWidth*innerHeight))),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
+-let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
++let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk||cornerApron(ox,zz)?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
+ let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);let sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
+ gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
+ pose(0,0,0);for(let m of batches)drawMesh(m);drawTraffic(x,z);drawRail(x,z,hour);

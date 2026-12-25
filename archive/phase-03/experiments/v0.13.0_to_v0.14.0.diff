@@ -1,0 +1,123 @@
+--- koganecho_v0.13.0.html
++++ koganecho_v0.14.0.html
+@@ -1,6 +1,6 @@
+ <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
+ <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
+-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02.4・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
++</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02.5・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+ <script>
+ 'use strict';
+ const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
+@@ -11,7 +11,7 @@
+ #else
+ precision mediump float;
+ #endif
+-varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular;
++varying vec3 vP,vN,vC;varying vec2 vUV;uniform sampler2D tex;uniform vec3 cam,sky,sun;uniform float daylight,cloud,wet,emissive,dirt,photo,irregular,facade;
+ uniform vec3 photoMean;
+ float rnd(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+ float smoothNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1.,0.)),f.x),mix(rnd(i+vec2(0.,1.)),rnd(i+1.),f.x),f.y);}
+@@ -38,17 +38,23 @@
+ }
+ void main(){
+  float distanceToEye=length(vP-cam);
++ // Stucco carries normalized face coordinates separately from metric grain.
++ // The roof/base masks therefore occur once per wall, not once per texture tile.
++ vec2 uv=vUV;
++ if(facade>.5){
++  uv=(abs(vN.y)>.7?vP.xz:vec2(abs(vN.x)>abs(vN.z)?vP.z:vP.x,vP.y))/1.8;
++ }
+  vec2 dx=vec2(0.),dy=vec2(0.);
+  float footprint=0.;
+ #ifdef HAS_DERIVATIVE
+- dx=dFdx(vUV);dy=dFdy(vUV);
++ dx=dFdx(uv);dy=dFdy(uv);
+  footprint=max(length(dx),length(dy));
+ #endif
+  float grid=1.-irregular;
+  float bias=photo*(.13+grid*(.28+.49*smoothstep(5.,26.,distanceToEye)));
+- vec3 surface=texture2D(tex,vUV,bias).rgb;
++ vec3 surface=texture2D(tex,uv,bias).rgb;
+  if(photo>.5&&irregular>.5){
+-  surface=irregularSurface(vUV,bias,dx,dy);
++  surface=irregularSurface(uv,bias,dx,dy);
+  }
+  // Repetitive masonry is never rotated or overlaid with a second grid. Suppress
+  // unresolved joints at grazing angles as well as by distance.
+@@ -71,9 +77,24 @@
+  float streak=smoothNoise(wallCoord*vec2(2.9,.35)+vec2(9.3,4.6))-.5;
+  float nearDetail=(smoothNoise(mix(plan,wallCoord,wall)*41.0)-.5)*(1.-smoothstep(2.0,11.,distanceToEye));
+  base*=1.+photo*(macro*.13+patch2*.075+wall*streak*.085+nearDetail*.055);
++ if(facade>.5&&wall>.5){
++  // Age an entire facade rather than painting a tiled stain. Long runoff
++  // is confined to intermittent roof-edge paths; large intact areas remain.
++  float u=wallCoord.x;
++  float along=smoothNoise(vec2(u*.72,vP.x*.06+vP.z*.039+19.3));
++  float fineRun=smoothNoise(vec2(u*3.2+7.1,vP.y*.18+14.5));
++  float top=1.-clamp(vUV.y,0.,1.);
++  float roof=(1.-smoothstep(.005,.055+.22*along,top))*
++      smoothstep(.24,.90,.70*along+.30*fineRun);
++  float foot=(1.-smoothstep(.02,.23,clamp(vUV.y,0.,1.)))*
++      smoothNoise(vec2(u*.48+23.,vP.y*.76));
++  float isolated=smoothstep(.56,.89,smoothNoise(wallCoord*vec2(.42,.31)+vec2(13.7,28.1)));
++  float runoff=roof*(.12+.17*fineRun)+foot*.13+isolated*.12;
++  base*=vec3(1.-runoff,1.-runoff*1.05,1.-runoff*1.13);
++ }
+ float d=max(dot(normalize(vN),sun),0.);float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.50+(1.-cloud*.55)*d*.40))*under;vec3 color=base*shade+base*emissive*(.18+(1.-daylight)*.95);float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=vec3(.035,.044,.055)*(1.-daylight)+base*vec3(.42,.33,.18)*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15){color=mix(color,color*.65+sky*.14,wet*.85);}float dist=length(vP-cam);float fog=max(1.-exp(-dist*(.0055+cloud*.0025)),smoothstep(115.,240.,dist));color=mix(color,sky,fog);gl_FragColor=vec4(color,1.);}`;
+ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
+-const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','daylight','cloud','wet','emissive','dirt','photo','irregular','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
++const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','daylight','cloud','wet','emissive','dirt','photo','irregular','facade','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+ let seed=921;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}function ri(a,b){return a+rand()*(b-a)}function pick(a){return a[Math.floor(rand()*a.length)]}
+ const batches=[],collision=[];const bend=z=>-0.00012*Math.max(0,-z-20)**2;function texture(w,h,draw,emit=0){let c=document.createElement('canvas');c.width=w;c.height=h;let ctx=c.getContext('2d');draw(ctx,w,h);let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);let o={tex:t,v:[],emit};batches.push(o);return o}
+ function noise(ctx,w,h,amount=15,count=9000){for(let i=0;i<count;i++){let a=ri(0,amount)/100;ctx.fillStyle=rand()<.53?'rgba(0,0,0,'+a+')':'rgba(255,255,255,'+a+')';ctx.fillRect(ri(0,w),ri(0,h),ri(1,5),ri(1,5))}}
+@@ -214,6 +235,22 @@
+   ctx.putImageData(im,0,0);
+  }
+  if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,w,h);}
++ if(m.facade){
++  // Preserve the photographic mortar grain, but strip the baked top/bottom
++  // stain bands from this particular source. Rebuild those in world space.
++  const small=document.createElement('canvas');small.width=16;small.height=16;
++  const sc=small.getContext('2d');sc.imageSmoothingEnabled=true;sc.imageSmoothingQuality='high';sc.drawImage(c,0,0,16,16);
++  const tiny=sc.getImageData(0,0,16,16).data,mean=[0,0,0];
++  for(let i=0;i<tiny.length;i+=4)for(let k=0;k<3;k++)mean[k]+=tiny[i+k]/256;
++  const blur=document.createElement('canvas');blur.width=w;blur.height=h;
++  const bc=blur.getContext('2d');bc.imageSmoothingEnabled=true;bc.imageSmoothingQuality='high';bc.drawImage(small,0,0,w,h);
++  const low=bc.getImageData(0,0,w,h).data,original=ctx.getImageData(0,0,w,h);
++  for(let i=0;i<original.data.length;i+=4)for(let k=0;k<3;k++){
++   const detail=original.data[i+k]-low[i+k];
++   original.data[i+k]=mean[k]+9+detail*.92+(low[i+k]-mean[k])*.10;
++  }
++  ctx.putImageData(original,0,0);
++ }
+  const meanCanvas=document.createElement('canvas');meanCanvas.width=32;meanCanvas.height=32;
+  const meanCtx=meanCanvas.getContext('2d');meanCtx.drawImage(c,0,0,32,32);
+  const pixels=meanCtx.getImageData(0,0,32,32)?.data;
+@@ -227,7 +264,8 @@
+  if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(16,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+ }
+ // Material-specific weathering: concrete infrastructure is distinct from tiled/rendered building facades.
+-for(const [m,d,ir] of [[asphalt,.10,1],[concrete,1,1],[tile,.65,0],[stucco,.65,1],[sidewalk,.65,0],[stationBrick,.72,0],[girderPaint,.88,1],[metal,.62,1],[shutter,.66,0]]){m.dirt=d;m.irregular=ir;}
++for(const [m,d,ir] of [[asphalt,.10,1],[concrete,1,1],[tile,.65,0],[stucco,.48,1],[sidewalk,.65,0],[stationBrick,.72,0],[girderPaint,.88,1],[metal,.62,1],[shutter,.66,0]]){m.dirt=d;m.irregular=ir;}
++stucco.facade=1;
+ function loadPhotoAtlas(data,entries){
+  if(typeof Image==='undefined')return;
+  const img=new Image();
+@@ -455,7 +493,7 @@
+ 'DRFRLk/3voS8VzGd06AXqADVSVgmFzcG7sh4/H1Y+wAdUyn5s//r/fPxDbQ/WjAlTRUJFWea+f7u3PKARTyBsqskcb3NRu0gC9AAQqUKDS42oT0F3jsq2ZQHjBH26wQKsABm4llXufqiCDmrPIq7VeB6BA0GCW7KeTmtRKCPpYPUdnR3t2v3HLdMDSmBXiv78m9TdjwEzIfxDRgA5oAA4AazxI8G9ONzt5v82+kYqFacB9Ug3QCDX6hJNm+PaRwEHRye9qEuZADwBlNqSgAlIlKl0cwtCQ7QVKpgN6h8jtlKcRnrfEDHf9Uyb0qADnwQC6weWGkspa7Q0AVEo7/JHahI79ZCC6BD1p0+XGL4LkDYABn6i8cr5lY5Th2sCSYl7Y/jfyhBqJSR4XKOmZHNe1KZDuBsMq8WLITwQGyNGDh144Fcs0z9iksJQ7uiNB2R9ARaNrGwDjZiEKFu4ybENBEv4Ue4AHcR8Oov9qhqSOgvh6s1HYMxAPezwYp4ogHP9rmVTMVWDnRFlWQD6yOBZP64ZgVUxvUN7cXB0FBHdMEZKzy2C5Lw2G/BkE0sazAB+cqRlR/IZ1DNDgN0YSeYC6qed4c+T0HOy5vTyVJqMN7iG7kZR5uFQKwpAlVwDbmzWPnk1lWfUuoZMhsjt9g9nZjCVeDIj7T7joR4bECMegmY/EGyHPl51ToH1JTkBlaUeshhjl20Mu2pe0Rd7IUpnr3c5MFJIMnIiXuPueH525UV04s0BL4kGMN03nOnKwnxYxPKi1ImRgy5DIhkQNF8QRHTYFfAa3BjhOkhZ9HWfP94LuC1zptrQ24RqSZ8tIQ2IiNzJ8FCAgsvQbcLk56ne5qC0OYfd643TizpWXMMWuUuFdmmH+4lQDF8F5RA4nKcCW6P0SQDn73cC4CluP+GtTKrMF8Ov0ZrHDxRohZhjoc0ETLdiOqTfq95AVkAHVGtAjKEkJxQLYZJDfn+uGPvv8xfjrKT69MlQ2g2P0cd2S5vPT2xsGRwASbsewHQiAlckkYE0j6Bat7l3tnoY5k5bNZb7autF5gyW2ldbWNxhcPgdOAAA2M5kcmUd5d4RDjX3R2H7Oq2W9yumeIGPV2vVs7ltnJGEFvW13HN2r8gydd54ssAE11wiORhxGZRHAczLait0vqbvVWGzgf9xIrYA5WA/RJOxJqb2H2uY7umxksE4EdvJ9+iPamHqPQCw9Fiw2Rvqvh8oKhAs7kDWUqHTwWM/QwvlnUK5TigZ4FEABbXGJH6FprJYP4EC6RywdnrdS0Ta5LyiNuUHajD4v8AtxT1BWCQ7OkGnteDOIBSEzAAnCrC509549yLOGGmmOLn/ItO1C7BI9l9wGG4K0ZlxjoXKuEwc4zAUoXhv1obRemcbGI1WBbTnC45aJ4l8jzgmw/eKkGgcRSoBsLuEjpTwW05k+jbTv1su2aF1iWfxfmMId87NxZl1biq4ABtxEj3dWKEDrNg2j8ruo04apoydoZ48Rk7BybwgBE4DAJIktA1wQBM487Y4aGB6sngjWsgDy4TjhXXl7PAc/JQyMptQDR2yLkzAnOIYHr/bn+HRnAAAljFfgt2fnJJlX/MTXmnxSjDRXShtFc6RBARZyk6SNfRzBX+TRe7sAUZAT/3R0Tlcg6WKhFDtqWhY97VQnyN1lSPeqaGd/ry5aMJjG9WEwHpq74dVFJ4rkz1albWNfG4zak6JFjjllJ2YyNKaafrLVClJRtPMweNjABjeklFPQ6pAMI8NVcU1dAZ/9kXzM2Is8WA2UhzOCeLoIL0t1pSffCy4V4wBSme//P4WvqEGZHNZSReH2PHsDH+wygaCn35wF4q0A6R2hSAAAA=',[[sidewalk,0,0],[stationBrick,1,0],[shutter,0,1],[stucco,1,1,true,"rgba(173,167,150,.08)"]]);
+ 
+ 
+-function quad(m,a,b,c,d,n,color=[1,1,1],u=1,v=1){let pts=[a,b,c,d],uv=[[0,0],[u,0],[u,v],[0,v]];if(m.metric){let [su,sv]=m.metric;let ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);uv=pts.map(p=>ay>=ax&&ay>=az?[p[0]/su,p[2]/sv]:ax>=az?[p[2]/su,p[1]/sv]:[p[0]/su,p[1]/sv]);}for(let i of [0,1,2,0,2,3])m.v.push(...pts[i],...n,...uv[i],...color)}
++function quad(m,a,b,c,d,n,color=[1,1,1],u=1,v=1){let pts=[a,b,c,d],uv=[[0,0],[u,0],[u,v],[0,v]];if(m.facade){uv=[[0,0],[1,0],[1,1],[0,1]];}else if(m.metric){let [su,sv]=m.metric;let ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);uv=pts.map(p=>ay>=ax&&ay>=az?[p[0]/su,p[2]/sv]:ax>=az?[p[2]/su,p[1]/sv]:[p[0]/su,p[1]/sv]);}for(let i of [0,1,2,0,2,3])m.v.push(...pts[i],...n,...uv[i],...color)}
+ function box(x,y,z,w,h,d,m=plain,col=[1,1,1],tileU=1,tileV=1,block=false){let a=x-w/2,b=x+w/2,l=z-d/2,r=z+d/2,t=y+h;quad(m,[a,y,r],[b,y,r],[b,t,r],[a,t,r],[0,0,1],col,tileU,tileV);quad(m,[b,y,l],[a,y,l],[a,t,l],[b,t,l],[0,0,-1],col,tileU,tileV);quad(m,[a,y,l],[a,y,r],[a,t,r],[a,t,l],[-1,0,0],col,tileU,tileV);quad(m,[b,y,r],[b,y,l],[b,t,l],[b,t,r],[1,0,0],col,tileU,tileV);quad(m,[a,t,r],[b,t,r],[b,t,l],[a,t,l],[0,1,0],col,tileU,tileV);quad(m,[a,y,l],[b,y,l],[b,y,r],[a,y,r],[0,-1,0],col);if(block)collision.push([a-.24,b+.24,l-.24,r+.24])}
+ function ground(x,z,w,d,m,color=[1,1,1],y=.01){quad(m,[x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2],[x-w/2,y,z-d/2],[0,1,0],color,w/3,d/3)}
+ function faceX(x,y,z,w,h,m,c=[1,1,1],side=1){let a=z-w/2,b=z+w/2;if(side===1)quad(m,[x,y,b],[x,y,a],[x,y+h,a],[x,y+h,b],[1,0,0],c);else quad(m,[x,y,a],[x,y,b],[x,y+h,b],[x,y+h,a],[-1,0,0],c)}
+@@ -1032,7 +1070,7 @@
+  }
+  traffic=traffic.filter(c=>!c.done);
+ }
+-function drawMesh(m){if(!m.count)return;gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1f(U.emissive,m.emit);gl.uniform1f(U.dirt,m.dirt||0);gl.uniform1f(U.photo,m.photo||0);gl.uniform1f(U.irregular,m.irregular||0);gl.uniform3fv(U.photoMean,m.photoMean||[.5,.5,.5]);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);for(let i=0;i<4;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,3,2,3][i],gl.FLOAT,false,44,[0,12,24,32][i])}gl.drawArrays(gl.TRIANGLES,0,m.count)}
++function drawMesh(m){if(!m.count)return;gl.bindTexture(gl.TEXTURE_2D,m.tex);gl.uniform1f(U.emissive,m.emit);gl.uniform1f(U.dirt,m.dirt||0);gl.uniform1f(U.photo,m.photo||0);gl.uniform1f(U.irregular,m.irregular||0);gl.uniform1f(U.facade,m.facade||0);gl.uniform3fv(U.photoMean,m.photoMean||[.5,.5,.5]);gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);for(let i=0;i<4;i++){gl.enableVertexAttribArray(attrs[i]);gl.vertexAttribPointer(attrs[i],[3,3,2,3][i],gl.FLOAT,false,44,[0,12,24,32][i])}gl.drawArrays(gl.TRIANGLES,0,m.count)}
+ function pose(x,y,z,angle=0,tint=[1,1,1]){gl.uniform3f(U.offset,x,y,z);gl.uniform2f(U.rot,Math.cos(angle),Math.sin(angle));gl.uniform3fv(U.tint,tint);}
+ function drawTraffic(cx,cz){
+  for(let c of traffic){let q=c.pos;if(Math.hypot(q.x-cx,q.z-cz)>190)continue;pose(q.x,0,q.z,q.angle);for(let m of c.model.meshes)drawMesh(m);}

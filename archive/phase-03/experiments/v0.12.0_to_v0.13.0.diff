@@ -1,0 +1,140 @@
+--- koganecho_v0.12.0.html
++++ koganecho_v0.13.0.html
+@@ -1,11 +1,12 @@
+ <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>黄金町 1996 — Idiolect</title>
+ <style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#242a2b;color:#eee;font:13px system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}#rain{position:absolute;inset:0;pointer-events:none}#hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;gap:8px}header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}h1{font-size:21px;font-weight:500;letter-spacing:.12em;margin:0 0 4px;text-shadow:0 2px 8px #000}small{letter-spacing:.15em;color:#e6e2db;text-shadow:0 1px 5px #000}.panel{pointer-events:auto;background:#161918b8;border:1px solid #ffffff2a;border-radius:8px;padding:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;backdrop-filter:blur(8px)}select,button{background:#252927;color:#faf7ef;border:1px solid #ffffff30;border-radius:5px;padding:7px;font:12px system-ui;touch-action:none}button:active{background:#6f7868}#clock{font-variant-numeric:tabular-nums;font-size:15px;min-width:46px;text-align:center}footer{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}#info{color:#faf5e9;background:#131713a8;padding:8px 12px;border-radius:6px;line-height:1.5;max-width:95vw}#touch{display:grid;grid-template-columns:repeat(3,46px);gap:5px;pointer-events:auto}#touch button{height:42px;font-size:19px}#touch .empty{visibility:hidden}#hint{position:absolute;top:50%;left:50%;width:6px;height:6px;border:1px solid #fff9;border-radius:50%;pointer-events:none}#err{display:none;position:absolute;inset:30%;background:#111;padding:24px;z-index:5}@media(pointer:fine){#touch{display:none}}@media(max-width:600px){#hud{padding:10px}header{flex-direction:column}h1{font-size:18px}.panel{gap:3px}#info{font-size:10px;max-width:58vw}#touch{grid-template-columns:repeat(3,40px)}#touch button{height:38px}}
+-</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02.3・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
++</style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hint"></div><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div class="panel"><span id="clock">--:--</span><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="night">夜</option></select><select id="weather" aria-label="天候"><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><button id="reset">開始位置</button><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点</option><option value="3">交差点の遠景</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側</option><option value="7">太田橋から駅</option><option value="8">京急線・鉄橋</option></select></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>質感スタディ 02.4・記憶による再構成</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
+ <script>
+ 'use strict';
+ const cv=document.querySelector('#gl'),gl=cv.getContext('webgl',{antialias:true,alpha:false});if(!gl){document.querySelector('#err').style.display='block';throw Error('WebGL unavailable')}
+ const vert=`attribute vec3 p,n; attribute vec2 uv;attribute vec3 col;uniform mat4 vp;uniform vec3 offset,tint;uniform vec2 rot;varying vec3 vP,vN,vC;varying vec2 vUV;void main(){vP=vec3(p.x*rot.x-p.z*rot.y,p.y,p.x*rot.y+p.z*rot.x)+offset;vN=vec3(n.x*rot.x-n.z*rot.y,n.y,n.x*rot.y+n.z*rot.x);vC=col*tint;vUV=uv;gl_Position=vp*vec4(vP,1.);}`;
+-const frag=`#ifdef GL_FRAGMENT_PRECISION_HIGH
++const derivativeSupport=!!gl.getExtension('OES_standard_derivatives'),gradSupport=derivativeSupport&&!!gl.getExtension('EXT_shader_texture_lod');
++const frag=(derivativeSupport?'#extension GL_OES_standard_derivatives : enable\n#define HAS_DERIVATIVE 1\n':'')+(gradSupport?'#extension GL_EXT_shader_texture_lod : enable\n#define HAS_GRADIENT 1\n':'')+`#ifdef GL_FRAGMENT_PRECISION_HIGH
+ precision highp float;
+ #else
+ precision mediump float;
+@@ -14,17 +15,46 @@
+ uniform vec3 photoMean;
+ float rnd(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+ float smoothNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1.,0.)),f.x),mix(rnd(i+vec2(0.,1.)),rnd(i+1.),f.x),f.y);}
++// Material coordinates remain in metres. Randomly shifted overlapping samples remove
++// the fixed repeated motif without mixing two different-frequency grids.
++vec2 sampleShift(vec2 cell){return vec2(rnd(cell+vec2(13.2,7.1)),rnd(cell+vec2(3.7,29.4)));}
++vec3 surfaceTap(vec2 uv,vec2 shift,float bias,vec2 dx,vec2 dy){
++#ifdef HAS_GRADIENT
++ return texture2DGradEXT(tex,uv+shift,dx*exp2(bias),dy*exp2(bias)).rgb;
++#else
++ return texture2D(tex,uv+shift,bias).rgb;
++#endif
++}
++vec3 irregularSurface(vec2 uv,float bias,vec2 dx,vec2 dy){
++ vec2 p=uv*.43,cell=floor(p),f=fract(p);
++ f=f*f*(3.-2.*f);
++ vec4 w=vec4((1.-f.x)*(1.-f.y),f.x*(1.-f.y),(1.-f.x)*f.y,f.x*f.y);
++ vec3 c=surfaceTap(uv,sampleShift(cell),bias,dx,dy)*w.x+
++  surfaceTap(uv,sampleShift(cell+vec2(1.,0.)),bias,dx,dy)*w.y+
++  surfaceTap(uv,sampleShift(cell+vec2(0.,1.)),bias,dx,dy)*w.z+
++  surfaceTap(uv,sampleShift(cell+1.),bias,dx,dy)*w.w;
++ // Preserve weathering contrast when several samples blend.
++ return clamp(photoMean+(c-photoMean)*mix(1.,inversesqrt(max(dot(w,w),.25)),.72),0.,1.);
++}
+ void main(){
+  float distanceToEye=length(vP-cam);
+- // Bias the mip level for photos. Bricks and paving retain their physical grid close up,
+- // but their repetitive detail gradually tends toward the actual texture mean in the distance.
+- float bias=photo*.8;
++ vec2 dx=vec2(0.),dy=vec2(0.);
++ float footprint=0.;
++#ifdef HAS_DERIVATIVE
++ dx=dFdx(vUV);dy=dFdy(vUV);
++ footprint=max(length(dx),length(dy));
++#endif
++ float grid=1.-irregular;
++ float bias=photo*(.13+grid*(.28+.49*smoothstep(5.,26.,distanceToEye)));
+  vec3 surface=texture2D(tex,vUV,bias).rgb;
+- if(irregular>.5){
+-   float blend=.25+.50*smoothNoise(vUV*.21);
+-   surface=mix(surface,texture2D(tex,vUV*1.173+vec2(.317,.731),bias).rgb,blend);
+- }
+- surface=mix(surface,photoMean,photo*.90*smoothstep(9.,54.,distanceToEye));
++ if(photo>.5&&irregular>.5){
++  surface=irregularSurface(vUV,bias,dx,dy);
++ }
++ // Repetitive masonry is never rotated or overlaid with a second grid. Suppress
++ // unresolved joints at grazing angles as well as by distance.
++ float farBlend=mix(.72*smoothstep(21.,85.,distanceToEye),.96*smoothstep(6.,43.,distanceToEye),grid);
++ float projectedBlend=grid*.85*smoothstep(.026,.14,footprint);
++ surface=mix(surface,photoMean,photo*max(farBlend,projectedBlend));
+  vec3 base=surface*vC;
+  float wall=1.-smoothstep(.45,.85,abs(vN.y));
+  float low=1.-smoothstep(.05,2.1,vP.y);
+@@ -34,6 +64,13 @@
+  float vertical=smoothNoise(wallCoord*vec2(1.6,.19)+vec2(3.4,8.2));
+  float grime=dirt*(.022+patch*.09+wall*low*vertical*.14);
+  base*=1.-grime;
++ // Independent world-space patches of weathering: larger than the photo repeat,
++ // directional on vertical surfaces, with subtle aggregate detail only nearby.
++ float macro=smoothNoise(plan*.16+vec2(8.1,11.3))-.5;
++ float patch2=smoothNoise(plan*.67+vec2(2.8,14.1))-.5;
++ float streak=smoothNoise(wallCoord*vec2(2.9,.35)+vec2(9.3,4.6))-.5;
++ float nearDetail=(smoothNoise(mix(plan,wallCoord,wall)*41.0)-.5)*(1.-smoothstep(2.0,11.,distanceToEye));
++ base*=1.+photo*(macro*.13+patch2*.075+wall*streak*.085+nearDetail*.055);
+ float d=max(dot(normalize(vN),sun),0.);float under=1.;if(vP.x>1.8-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.x<11.5-0.00012*pow(max(0.,-vP.z-20.),2.)&&vP.y<5.7)under=.57;float shade=(.27+daylight*(.50+(1.-cloud*.55)*d*.40))*under;vec3 color=base*shade+base*emissive*(.18+(1.-daylight)*.95);float lampDist=length(vec2(mod(vP.x+9.+12.,24.)-12.,min(abs(vP.z-1.4),abs(vP.z-16.))));float streetGlow=pow(max(0.,1.-lampDist/12.),2.);float crossGlow=pow(max(0.,1.-length(vec2(min(abs(vP.x+49.),abs(vP.x+28.)),mod(vP.z+15.,27.)-13.5))/13.),2.);float alleyGlow=(1.-smoothstep(1.,5.,abs(vP.x+.7)))*pow(max(0.,1.-abs(mod(vP.z+10.,20.)-10.)/10.),2.);color+=vec3(.035,.044,.055)*(1.-daylight)+base*vec3(.42,.33,.18)*max(streetGlow,max(crossGlow,alleyGlow*.55))*pow(1.-daylight,1.7);if(vN.y>.8&&vP.y<.15){color=mix(color,color*.65+sky*.14,wet*.85);}float dist=length(vP-cam);float fog=max(1.-exp(-dist*(.0055+cloud*.0025)),smoothstep(115.,240.,dist));color=mix(color,sky,fog);gl_FragColor=vec4(color,1.);}`;
+ function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}let prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);gl.useProgram(prog);
+ const attrs=['p','n','uv','col'].map(k=>gl.getAttribLocation(prog,k)), U={};for(let k of ['vp','tex','cam','sky','sun','daylight','cloud','wet','emissive','dirt','photo','irregular','photoMean','offset','rot','tint'])U[k]=gl.getUniformLocation(prog,k);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
+@@ -153,18 +190,29 @@
+ 
+ // PHASE 2 refinement — original photographic-style surface atlases.
+ // Crop the atlas in memory; no network fetch, location imagery or external asset dependency.
+-// Mirror non-directional granular surfaces to avoid borders; retain true courses for masonry and shutters.
++// Use the whole source crop once, not four mirrored copies. So a motif keeps
++// native image detail. Blend only a narrow border on non-grid materials for wrap.
+ function photoSurface(img,m,col,row,mirror=false,tint=null,region=null){
+- const w=1024,h=1024, c=document.createElement('canvas'); c.width=w;c.height=h;
++ const w=1024,h=1024,c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d'),sw=img.naturalWidth/2,sh=img.naturalHeight/2;
+  const inset=2;let sx=col*sw+inset,sy=row*sh+inset,cw=sw-2*inset,ch=sh-2*inset;if(region){sx+=cw*region[0];sy+=ch*region[1];cw*=region[2];ch*=region[3];}
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
++ ctx.drawImage(img,sx,sy,cw,ch,0,0,w,h);
+  if(mirror){
+-  for(let y=0;y<2;y++)for(let x=0;x<2;x++){
+-   ctx.save();ctx.translate(x*w/2+(x?w/2:0),y*h/2+(y?h/2:0));ctx.scale(x?-1:1,y?-1:1);
+-   ctx.drawImage(img,sx,sy,cw,ch,0,0,w/2,h/2);ctx.restore();
++  // Crossfade opposing edges toward the same value. No mirrored repetition.
++  const im=ctx.getImageData(0,0,w,h),p=im.data,edge=64;
++  for(let y=0;y<h;y++)for(let x=0;x<edge;x++){
++   let t=.5*(1-x/(edge-1));t=t*t*(3-2*t);
++   let a=(y*w+x)*4,b=(y*w+w-1-x)*4;
++   for(let k=0;k<3;k++){let l=p[a+k],r=p[b+k];p[a+k]=l+(r-l)*t;p[b+k]=r+(l-r)*t;}
+   }
+- }else ctx.drawImage(img,sx,sy,cw,ch,0,0,w,h);
++  for(let y=0;y<edge;y++)for(let x=0;x<w;x++){
++   let t=.5*(1-y/(edge-1));t=t*t*(3-2*t);
++   let a=(y*w+x)*4,b=((h-1-y)*w+x)*4;
++   for(let k=0;k<3;k++){let l=p[a+k],r=p[b+k];p[a+k]=l+(r-l)*t;p[b+k]=r+(l-r)*t;}
++  }
++  ctx.putImageData(im,0,0);
++ }
+  if(tint){ctx.fillStyle=tint;ctx.fillRect(0,0,w,h);}
+  const meanCanvas=document.createElement('canvas');meanCanvas.width=32;meanCanvas.height=32;
+  const meanCtx=meanCanvas.getContext('2d');meanCtx.drawImage(c,0,0,32,32);
+@@ -176,7 +224,7 @@
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  const ext=gl.getExtension('EXT_texture_filter_anisotropic')||gl.getExtension('WEBKIT_EXT_texture_filter_anisotropic');
+- if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
++ if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(16,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+ }
+ // Material-specific weathering: concrete infrastructure is distinct from tiled/rendered building facades.
+ for(const [m,d,ir] of [[asphalt,.10,1],[concrete,1,1],[tile,.65,0],[stucco,.65,1],[sidewalk,.65,0],[stationBrick,.72,0],[girderPaint,.88,1],[metal,.62,1],[shutter,.66,0]]){m.dirt=d;m.irregular=ir;}
+@@ -1155,7 +1203,7 @@
+ let dragging=false,px=0,py=0;cv.onpointerdown=e=>{dragging=true;px=e.clientX;py=e.clientY;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!dragging)return;yaw-=(e.clientX-px)*.0045;pitch=Math.max(-.65,Math.min(.65,pitch+(e.clientY-py)*.004));px=e.clientX;py=e.clientY};cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>dragging=false;
+ function allowed(x,z){if(x<-125||x>120||z<-155||z>mapZ(165))return false;z=unmapZ(z);let ox=x-bend(z);if(ox>=RIVER_W-.08&&ox<=RIVER_E+.08&&(z<-.23||z>14.22))return false;return !collision.some(b=>ox>b[0]&&ox<b[1]&&z>b[2]&&z<b[3])}
+ let time=document.querySelector('#time'), weather=document.querySelector('#weather'),clock=document.querySelector('#clock'), cycleStart=performance.now(), cycleH=15;time.onchange=()=>{cycleStart=performance.now();cycleH=15;time.blur()};weather.onchange=()=>weather.blur();function getHour(){if(time.value==='day')return 14.5;if(time.value==='night')return 21.5;if(time.value==='cycle')return (cycleH+(performance.now()-cycleStart)/30000)%24;let t=new Date(Date.now()+9*3600000);return t.getUTCHours()+t.getUTCMinutes()/60+t.getUTCSeconds()/3600}
+-let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,1.6),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
++let wc='clear',next=performance.now()+ri(60000,120000),cl=0,wet=0;let rc=document.querySelector('#rain'),ctx=rc.getContext('2d'),drops=Array.from({length:160},()=>[rand(),rand(),ri(.45,1.4)]);function resize(){let dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(5500000/Math.max(1,innerWidth*innerHeight))),w=Math.round(innerWidth*dpr),h=Math.round(innerHeight*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;rc.width=w;rc.height=h;gl.viewport(0,0,w,h)}}
+ let last=performance.now();function frame(now){resize();let dt=Math.min((now-last)/1000,.05);last=now;if(keys.has('left'))yaw-=1.5*dt;if(keys.has('right'))yaw+=1.5*dt;let f=(keys.has('w')?1:0)-(keys.has('s')?1:0),s=(keys.has('d')?1:0)-(keys.has('a')?1:0);let step=1.65*dt/Math.max(1,Math.hypot(f,s)),dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*step,dz=(-Math.cos(yaw)*f+Math.sin(yaw)*s)*step;if(allowed(x+dx,z))x+=dx;if(allowed(x,z+dz))z+=dz;let moving=!!(f||s);if(moving)phase+=dt*10;let zz=unmapZ(z);let ox=x-bend(zz);let mainWalk=x>MAIN_W&&x<MAIN_E&&!junction(ox)&&((zz>=-.44&&zz<CURB_NEAR)||(zz>CURB_FAR&&zz<=14.44));let crossWalk=(zz<-.44||zz>14.44)&&zz>-112&&zz<116&&((ox>=JFW&&ox<JW)||(ox>JE&&ox<=JFE));let riverWalk=(zz<-.44||zz>14.44)&&((ox>RJFW&&ox<RJW)||(ox>RJE&&ox<RIVER_W)||(ox>RIVER_E&&ox<RIVER_E+2));let walkHeight=mainWalk||crossWalk||riverWalk?FOOT_Y:0;groundY+=(walkHeight-groundY)*Math.min(1,dt*12);let y=EYE_HEIGHT+groundY+(moving?Math.sin(phase)*.028:0);
+ let hour=getHour();trafficUpdate(dt,hour);railUpdate(dt,hour);let sunH=Math.sin((hour-6)/12*Math.PI),light=Math.max(.10,Math.min(1,sunH*1.14+.16));clock.textContent=String(Math.floor(hour)).padStart(2,'0')+':'+String(Math.floor(hour%1*60)).padStart(2,'0');if(now>next){wc=pick(['clear','cloud','rain']);next=now+ri(60000,120000)}let w=weather.value==='auto'?wc:weather.value;let cloudy=w==='clear'?0:w==='cloud'?.72:1;cl+=(cloudy-cl)*dt*.6;wet+=((w==='rain'?1:0)-wet)*dt*.3;let sky=[.075+.53*light,.095+.61*light,.145+.64*light].map(v=>v*(1-cl*.24));let sun=[-.62,Math.max(.28,sunH),.45],sl=Math.hypot(...sun);sun=sun.map(v=>v/sl);
+ gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniformMatrix4fv(U.vp,false,mul(perspective(Math.PI/3.05,cv.width/cv.height,.08,285),view(x,y,z,yaw,pitch)));gl.uniform3f(U.cam,x,y,z);gl.uniform3fv(U.sky,sky);gl.uniform3fv(U.sun,sun);gl.uniform1f(U.daylight,light);gl.uniform1f(U.cloud,cl);gl.uniform1f(U.wet,wet);
