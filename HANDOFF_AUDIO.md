@@ -1,3 +1,16 @@
+# IDIOLECT — 黄金町1996／音響校了・次工程への追加申し送り
+
+2026-12-26 JST／**v0.38.13-audio18 作者校了・公開承認済み**。
+
+- 最新基準：`index.html` と `archive/v0.38.13-audio18/index.html`。HTML 8,896,716 bytes、SHA-256 `84b83ad676e5f0078b75a9a5082f133dd9d1b9454c0973300c5b48d507eb5fff`、Git blob `1e9e073a24e19b19f8883716bc53aee780144738`。
+- 公開URL：https://newadenzo.github.io/koganecho-station-prototype/ 。初期値はデモモード、天候自動。環境音は操作でON。
+- 空間校了版v0.38.13は従来の世代保存にて維持。環境音校了版は原本を変更なしで採用。
+- フェーズ7：Claude試作6号bのリアルタイムEngineの統合、64BPM・歩行位置に基づく編成、シード／周回変異、4状態での性能比較。tapeモードは移植しない。環境音校了版のバランスは作者の指示がない限り変更しない。開発版の一般公開は別途承認。
+- 詳細： [環境音響校了記録](https://github.com/newadenzo/koganecho-station-prototype/blob/archive/phase-06/archive/phase-06/AUDIO18_APPROVAL.md)。
+- 以下は過去の申し送り。バージョン・公開状況は上記を優先する。
+
+---
+
 # IDIOLECT — 黄金町1996／セッション6追補・音響統合への申し送り
 
 2026-12-25／**v0.38.13 作者校了・公開承認済み（空間の一里塚）**

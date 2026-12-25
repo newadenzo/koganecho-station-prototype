@@ -1,18 +1,17 @@
 # 黄金町 1996 — IDIOLECT
 
-## 現行制作版：v0.38.13（空間作品・作者校了）
+## 現行制作版・公開版：v0.38.13-audio18（環境音響・作者校了）
 
-- [音響セッションへの申し送り](HANDOFF_AUDIO.md)
-- 制作版 main の `index.html` と `archive/v0.38.13/index.html` は同一原本。フェーズ5校了のv0.38.0、GPU補修版v0.38.0-gpu2も世代保存。
-
-## 現行公開版：v0.38.13
-
+2026-12-26 作者校了・公開承認。映像・空間の基準はv0.38.13。
 - [作品を鑑賞する](https://newadenzo.github.io/koganecho-station-prototype/)
+- [環境音響校了版の固定URL](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.38.13-audio18/)
+- [旧公開版 v0.38.13（音響なし）](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.38.13/)
 - [旧公開版 v0.37.2](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.37.2/)
 - [旧公開版 v0.35.7](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.35.7/)
-- 初期状態はデモモード（約7分14秒で24時間、天候60秒間隔）。設定で現在時刻に戻せる。
-- 無限循環、4段階の街並み変異を実装。音響は今後の工程。
-- main＝制作、gh-pages＝作者承認済み公開版。自動的な開発版公開は行わない。
+- 初期状態：デモモード（約7分14秒で24時間）、天候自動。環境音はブラウザ上の「音 OFF」ボタンを押して有効化（自動再生制限のため）。
+- 環境音：足音、雨、街音、車両、列車、室外機、店舗生活音、鳥などを映像、時刻、距離・高さに同期。次工程は64BPMのリアルタイム生成シーケンサー。今回は未統合。
+- [次工程への申し送り](https://github.com/newadenzo/koganecho-station-prototype/blob/main/HANDOFF_AUDIO.md)
+- main＝制作、gh-pages＝作者承認済み公開版。開発版は自動公開しない。
 
 現地取材を行わず、ウェブ上に残る景観資料と作家の記憶を手がかりに、1996年頃の黄金町駅周辺を再構成する歩行可能な空間作品。正確な歴史的復元ではなく、記憶による虚構の空間。
 
