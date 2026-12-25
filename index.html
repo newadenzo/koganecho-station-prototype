@@ -14,7 +14,7 @@ body.settings-open #perfPanel{left:12px;right:auto}
 @media(max-width:600px){header{flex-direction:row;align-items:flex-start}#settingsPanel{width:calc(100vw - 20px);max-height:60vh}#controls{min-width:0}#perfPanel{top:58px;max-height:calc(100vh - 74px)}}
 
 </style><canvas id="gl"></canvas><canvas id="rain"></canvas><div id="hud"><header><div><h1>黄金町 1996</h1><small>IDIOLECT — spatial study 01</small></div><div id="controls"><div id="controlBar"><span id="clock">--:--</span><button id="settingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel">設定</button></div><div class="panel" id="settingsPanel" hidden aria-label="設定"><button id="perfToggle" type="button">FPS・性能計測（P）</button><select id="time" aria-label="時刻"><option value="real">現在時刻</option><option value="demo" selected>デモ（約7分で24時間・天候1分）</option><option value="cycle">24時間巡回</option><option value="day">昼</option><option value="dusk">夕暮れ</option><option value="scatterReview">夕方 16:48（固定）</option><option value="night">夜</option><option value="dawn">夜明け</option></select><select id="weather" aria-label="天候" disabled><option value="auto">天候 自動</option><option value="clear">晴れ</option><option value="cloud">曇り</option><option value="rain">雨</option></select><select id="renderStyle" aria-label="描画方式"><option value="filmic" selected>光学 フィルム（昼夜調整）</option><option value="filmicStrong">光学 フィルム（強め固定）</option><option value="filmicClassic">光学 フィルム（従来）</option><option value="soft">光学 フィルム弱</option><option value="legacy">光学 従来</option></select><select id="fogStyle" aria-label="空気遠近"><option value="height" selected>空気 距離＋高さ</option><option value="legacy">空気 従来</option></select><select id="bloomStyle" aria-label="光の滲み"><option value="auto" selected>ブルーム ON</option><option value="off">ブルーム OFF</option></select><select id="halationStyle" aria-label="暖色の光の滲み"><option value="auto" selected>ハレーション ON</option><option value="off">ハレーション OFF</option></select><select id="nightStyle" aria-label="夜間照明"><option value="local" selected>夜間照明 局所</option><option value="legacy">夜間照明 従来</option></select><select id="scatterStyle" aria-label="太陽散乱光"><option value="auto">散乱光 標準</option><option value="strong">散乱光 強め</option><option value="subtle" selected>散乱光 弱（従来）</option><option value="off">散乱光 OFF</option></select><select id="shadowStyle" aria-label="投影影"><option value="auto">投影影 自動</option><option value="off">投影影 なし</option></select><select id="aoStyle" aria-label="アンビエントオクルージョン"><option value="auto">AO 自動</option><option value="off">AO なし</option></select><select id="resolutionScale" aria-label="内部描画解像度"><option value="1">描画 100%（原画）</option><option value=".85">描画 85%</option><option value=".75" selected>描画 75%（標準）</option><option value=".60">描画 60%（軽量）</option></select><span style="font-size:12px" id="gpuPreference">GPU：自動（PC優先・携帯標準）</span><select id="fpsLimit" aria-label="描画FPS上限"><option value="0" selected>FPS 上限なし</option><option value="60">FPS 上限60</option><option value="30">FPS 上限30（静音）</option></select><select id="variationStyle" aria-label="街並み変異"><option value="life" selected>変異4：生活痕まで</option><option value="composition">変異3：区画構成まで</option><option value="shape">変異2：外観＋形態</option><option value="on">変異1：外観のみ</option><option value="off">変異 OFF（基準比較）</option></select><button id="reset">開始位置</button><fieldset id="entranceReview" style="flex-basis:100%;border:1px solid #ffffff38;padding:7px;display:flex;gap:6px;flex-wrap:wrap"><legend>入口モデル確認（開発用）</legend><select id="gateReview" aria-label="アーチ"><option value="0">アーチ：基準版</option><option value="1">A：時計付き金属</option><option value="2">B：内照式</option><option value="3">C：木造</option><option value="4">D：縦看板のみ</option></select><select id="signReview" aria-label="標識"><option value="0">標識：基準版（止まれ）</option><option value="1">A：通学路</option><option value="2">B：駐車禁止</option><option value="3">C：消火栓</option><option value="4">D：一方通行</option></select><select id="buildingReview" aria-label="角ビル"><option value="0">角ビル：基準版</option><option value="1">A：灰白タイル・エリカ</option><option value="2">B：木造・みつ</option><option value="3">C：黄土色・あけみ</option><option value="4">D：曲面タイル・パール</option></select><button id="cornerLook" type="button">角ビルへ（設定を閉じる）</button><button id="applyEntrance" type="button">入口へ（設定を閉じる）</button><button id="entranceAuto" type="button">自動変異に戻す</button><button id="entrancePrev" type="button">逆方向の周（入口）</button><button id="entranceNext" type="button">順方向の周（入口）</button><small style="flex-basis:100%;letter-spacing:0">通常は周回シードに連動。手動選択は基準区画での確認用。変異OFFで基準版。周ボタンは時刻を保って入口へ移動。</small></fieldset><select id="viewpoint" aria-label="確認視点"><option value="">確認視点</option><option value="1">駅・パチ屋</option><option value="2">初音町交差点（観察）</option><option value="3">交差点の遠景（観察）</option><option value="4">日ノ出町小路</option><option value="5">鉄橋直下</option><option value="6">太田橋北側（観察）</option><option value="7">太田橋から駅（観察）</option><option value="8">京急線・鉄橋（観察）</option><option value="9">駅舎・正面入口</option><option value="10">駅舎・反対側小路（観察）</option><option value="11">駅舎・右側階段（観察）</option><option value="12">初音町・自販機前（観察）</option><option value="13">小路・生活感</option><option value="14">駅前・逆方向小路入口</option><option value="15">大岡川側・日ノ出町方面（観察）</option><option value="16">対岸・店舗街の入口</option><option value="17">大岡川側・駅側小路入口</option><option value="18">大岡川側・日ノ出町小路入口</option><option value="19">散乱光・鉄橋東側（観察）</option><option value="20">接合A・日ノ出町側（順走）</option><option value="21">接合B・駅反対側（逆走）</option><option value="22">同地点比較・基準版</option><option value="23">同地点比較・変異1周目</option><option value="24">同地点比較・変異2周目</option></select><output id="layoutReadout" aria-label="配置シード" style="font-size:11px;white-space:normal;flex-basis:100%;padding:3px 0;color:inherit"></output></div></div></header><footer><div id="info">↑↓ / W S：歩く　←→：振り向く<br>ドラッグ：視点　A D：横移動<br>循環試作 05.10</div><div id="touch"><button class="empty"></button><button data-key="w">↑</button><button class="empty"></button><button data-key="left">↶</button><button data-key="s">↓</button><button data-key="right">↷</button></div></footer></div><div id="err">WebGLを起動できません。対応ブラウザで開いてください。</div>
-<aside id="perfPanel" hidden><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><strong>PERFORMANCE / v0.38.0-gpu2</strong><button id="perfHide">隠す P</button></div><canvas id="perfGraph" width="340" height="48"></canvas><pre id="perfText">計測準備中…</pre><label style="display:block;margin-bottom:5px"><input id="chunkCull" type="checkbox" checked> 空間カリング ON</label><label style="display:block;margin-bottom:5px"><input id="fastMode" type="checkbox" checked> 動体・シェーダー最適化 ON</label><label style="display:block;margin-bottom:5px"><input id="passMerge" type="checkbox" checked> 影・AO専用バッチ ON</label><label style="display:block;margin-bottom:5px"><input id="frontSort" type="checkbox" checked> 手前優先描画 ON</label><label style="display:block;margin:8px 0">光学比較 <select id="opticsPreset" aria-label="光学比較" style="font-size:11px"><option value="final" selected>校正版</option><option value="before">仕上げ前相当</option><option value="custom" disabled>個別設定</option></select></label><button id="perfReset">計測リセット</button> <button id="perfSave">結果を保存 JSON</button><br><small>実機計測・直近120フレーム / GPU時間は対応端末でサンプリング</small></aside><script>
+<aside id="perfPanel" hidden><div style="display:flex;align-items:center;justify-content:space-between;gap:6px"><strong>PERFORMANCE / v0.38.13</strong><button id="perfHide">隠す P</button></div><canvas id="perfGraph" width="340" height="48"></canvas><pre id="perfText">計測準備中…</pre><label style="display:block;margin-bottom:5px"><input id="chunkCull" type="checkbox" checked> 空間カリング ON</label><label style="display:block;margin-bottom:5px"><input id="fastMode" type="checkbox" checked> 動体・シェーダー最適化 ON</label><label style="display:block;margin-bottom:5px"><input id="passMerge" type="checkbox" checked> 影・AO専用バッチ ON</label><label style="display:block;margin-bottom:5px"><input id="frontSort" type="checkbox" checked> 手前優先描画 ON</label><label style="display:block;margin:8px 0">光学比較 <select id="opticsPreset" aria-label="光学比較" style="font-size:11px"><option value="final" selected>校正版</option><option value="before">仕上げ前相当</option><option value="custom" disabled>個別設定</option></select></label><button id="perfReset">計測リセット</button> <button id="perfSave">結果を保存 JSON</button><br><small>実機計測・直近120フレーム / GPU時間は対応端末でサンプリング</small></aside><script>
 'use strict';
 // GPU preference is a creation-time hint, not a clock/overclock control.
 // Auto keeps the authored browser default on mobile; desktop asks for performance.
@@ -42,7 +42,7 @@ function sceneGPUInfo(){
  gpuInfoCache={mode:gpuBoot.mode,mobile:gpuBoot.mobile,requested:gpuBoot.request,reported,fallback:gpuResult.fallback,renderer,vendor,unmasked};
  return {...gpuInfoCache};
 }
-// v0.38.0-gpu2: presentation-first HUD; close settings and diagnostics on startup.
+// v0.38.13: presentation-first HUD; close settings and diagnostics on startup.
 // Phase 5.9: independent live review meshes. No navigation or storage required.
 let entranceGate=0,entranceSign=0,entranceBuilding=0,entranceReviewActive=false;
 const gateReviewSelect=document.querySelector('#gateReview'),signReviewSelect=document.querySelector('#signReview'),buildingReviewSelect=document.querySelector('#buildingReview');
@@ -73,13 +73,13 @@ function perfPassEnd(){if(!perf.current)return;const p=perf.current.pass[perf.st
 function perfPollGPU(){const e=perf.gpu;if(!e)return;try{if(gl.getParameter(e.GPU_DISJOINT_EXT)){for(const a of perf.gpuPending)e.deleteQueryEXT(a.q);perf.gpuPending=[];perf.gpuLatest={};return;}perf.gpuPending=perf.gpuPending.filter(a=>{if(!e.getQueryObjectEXT(a.q,e.QUERY_RESULT_AVAILABLE_EXT))return true;const ms=e.getQueryObjectEXT(a.q,e.QUERY_RESULT_EXT)/1e6;if(a.epoch===perf.gpuEpoch&&Number.isFinite(ms))perf.gpuLatest[a.name]=ms;e.deleteQueryEXT(a.q);return false;});}catch(err){perf.gpu=null;perf.gpuPending=[];}}
 function perfMean(a){return a.length?a.reduce((s,n)=>s+n,0)/a.length:null;}
 function perfP95(a){return a.length?[...a].sort((x,y)=>x-y)[Math.ceil(a.length*.95)-1]:null;}
-function perfSnapshot(){const f=perf.frames,interval=f.map(x=>x.interval).filter(n=>n!==null&&n>0),mean=perfMean(interval);const passes={};for(const name of perfNames){passes[name]={draws:perfMean(f.map(v=>v.pass[name].draw)),vertices:perfMean(f.map(v=>v.pass[name].vertices)),cpuMs:perfMean(f.map(v=>v.pass[name].cpu)),gpuSampleMs:perf.gpuLatest[name]??null};}return {version:'v0.38.0-gpu2',rail:{...railStats,live:trains.length},entities:entitySummary,appearance:mutationStats,shape:shapeStats,loop:{...loopStats,layout:layoutSnapshot(),period:LOOP_LENGTH,offsetX:LOOP_X},frames:f.length,totalFrames:perf.total,elapsedSeconds:(performance.now()-perf.started)/1000,fps:mean?1000/mean:null,frameMs:mean,p95FrameMs:perfP95(interval),cpuMs:perfMean(f.map(x=>x.cpu)),updateMs:perfMean(f.map(x=>x.update)),rainMs:perfMean(f.map(x=>x.rain)),setupMs:perfMean(f.map(x=>x.setup)),draws:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.draw,0))),triangles:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.vertices/3,0))),passes,vertexBufferMiB:perf.vertexBytes/1048576,frontSort:{enabled:frontSortEnabled(),commands:perfMean(f.map(x=>x.sortedCommands||0)),materialBinds:perfMean(f.map(x=>x.sortedBinds||0)),bins:perfMean(f.map(x=>x.sortedBins||0))},passMesh:{enabled:passMergeEnabled(),groups:passGeometry.groups.length,triangles:passGeometry.triangles,bufferMiB:passGeometry.bytes/1048576,uniqueVertices:passGeometry.unique},staticBatches:batches.filter(m=>m.count).length,dynamic:{enabled:fastEnabled(),tested:perfMean(f.map(x=>x.dynamicTested||0)),culled:perfMean(f.map(x=>x.dynamicCulled||0))},spatial:{enabled:cullEnabled(),cellSize:CHUNK_SIZE,regions:chunkStats.cells.size,ranges:chunkStats.ranges,visible:perfMean(f.map(x=>x.visibleRanges||0)),tested:perfMean(f.map(x=>x.testedRanges||0))},canvas:[cv.width,cv.height],renderScale:Number(resolutionScale.value)||1,fpsLimit:Number(fpsLimit.value)||0,aoResolution:[aoState.w,aoState.h],bloomResolution:bloomState.active?[bloomState.w,bloomState.h]:[0,0],shadowResolution:shadowState.size,scatterResolution:scatterState.active?[scatterState.w,scatterState.h]:[0,0],shadowUpdates:f.reduce((s,x)=>s+(x.shadowUpdated?1:0),0),aoUpdates:f.reduce((s,x)=>s+(x.aoUpdated?1:0),0),gpuSupported:!!perf.gpu,gpuPreference:sceneGPUInfo(),settings:{opticalProfile:opticalProfile(),hour:getHour(),weather:weather.value,activeWeather:weather.value==='auto'?wc:weather.value,render:renderStyle.value,contrastStrength:renderStyle.value.startsWith('filmic')?filmContrast(atmosphere(getHour(),cl).light):null,nightLighting:nightStyle.value,fog:fogStyle.value,bloom:bloomStyle.value,bloomActive:bloomState.active&&bloomState.bloom,halation:halationStyle.value,halationActive:bloomState.active&&bloomState.halation,scatter:scatterStyle.value,scatterActive:scatterState.active,scatterStrength:scatterState.strength,scatterGain:scatterState.gain,scatterStatus:scatterState.status,shadow:shadowStyle.value,ao:aoStyle.value},camera:{x,z,yaw,pitch},device:{userAgent:navigator.userAgent,dpr:devicePixelRatio}};}
+function perfSnapshot(){const f=perf.frames,interval=f.map(x=>x.interval).filter(n=>n!==null&&n>0),mean=perfMean(interval);const passes={};for(const name of perfNames){passes[name]={draws:perfMean(f.map(v=>v.pass[name].draw)),vertices:perfMean(f.map(v=>v.pass[name].vertices)),cpuMs:perfMean(f.map(v=>v.pass[name].cpu)),gpuSampleMs:perf.gpuLatest[name]??null};}return {version:'v0.38.13',rail:{...railStats,live:trains.length},entities:entitySummary,appearance:mutationStats,shape:shapeStats,loop:{...loopStats,layout:layoutSnapshot(),period:LOOP_LENGTH,offsetX:LOOP_X},frames:f.length,totalFrames:perf.total,elapsedSeconds:(performance.now()-perf.started)/1000,fps:mean?1000/mean:null,frameMs:mean,p95FrameMs:perfP95(interval),cpuMs:perfMean(f.map(x=>x.cpu)),updateMs:perfMean(f.map(x=>x.update)),rainMs:perfMean(f.map(x=>x.rain)),setupMs:perfMean(f.map(x=>x.setup)),draws:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.draw,0))),triangles:perfMean(f.map(x=>Object.values(x.pass).reduce((s,p)=>s+p.vertices/3,0))),passes,vertexBufferMiB:perf.vertexBytes/1048576,frontSort:{enabled:frontSortEnabled(),commands:perfMean(f.map(x=>x.sortedCommands||0)),materialBinds:perfMean(f.map(x=>x.sortedBinds||0)),bins:perfMean(f.map(x=>x.sortedBins||0))},passMesh:{enabled:passMergeEnabled(),groups:passGeometry.groups.length,triangles:passGeometry.triangles,bufferMiB:passGeometry.bytes/1048576,uniqueVertices:passGeometry.unique},staticBatches:batches.filter(m=>m.count).length,dynamic:{enabled:fastEnabled(),tested:perfMean(f.map(x=>x.dynamicTested||0)),culled:perfMean(f.map(x=>x.dynamicCulled||0))},spatial:{enabled:cullEnabled(),cellSize:CHUNK_SIZE,regions:chunkStats.cells.size,ranges:chunkStats.ranges,visible:perfMean(f.map(x=>x.visibleRanges||0)),tested:perfMean(f.map(x=>x.testedRanges||0))},canvas:[cv.width,cv.height],renderScale:Number(resolutionScale.value)||1,fpsLimit:Number(fpsLimit.value)||0,aoResolution:[aoState.w,aoState.h],bloomResolution:bloomState.active?[bloomState.w,bloomState.h]:[0,0],shadowResolution:shadowState.size,scatterResolution:scatterState.active?[scatterState.w,scatterState.h]:[0,0],shadowUpdates:f.reduce((s,x)=>s+(x.shadowUpdated?1:0),0),aoUpdates:f.reduce((s,x)=>s+(x.aoUpdated?1:0),0),gpuSupported:!!perf.gpu,gpuPreference:sceneGPUInfo(),settings:{opticalProfile:opticalProfile(),hour:getHour(),weather:weather.value,activeWeather:weather.value==='auto'?wc:weather.value,render:renderStyle.value,contrastStrength:renderStyle.value.startsWith('filmic')?filmContrast(atmosphere(getHour(),cl).light):null,nightLighting:nightStyle.value,fog:fogStyle.value,bloom:bloomStyle.value,bloomActive:bloomState.active&&bloomState.bloom,halation:halationStyle.value,halationActive:bloomState.active&&bloomState.halation,scatter:scatterStyle.value,scatterActive:scatterState.active,scatterStrength:scatterState.strength,scatterGain:scatterState.gain,scatterStatus:scatterState.status,shadow:shadowStyle.value,ao:aoStyle.value},camera:{x,z,yaw,pitch},device:{userAgent:navigator.userAgent,dpr:devicePixelRatio}};}
 function perfPaint(now){const d=perfSnapshot();opticsPreset.value=d.settings.opticalProfile;const fmt=(v,n=1)=>v===null?'—':v.toFixed(n);perfText.textContent=['FPS '+fmt(d.fps)+'   frame '+fmt(d.frameMs,2)+' ms   P95 '+fmt(d.p95FrameMs,2)+' ms','CPU '+fmt(d.cpuMs,2)+' ms  update '+fmt(d.updateMs,2)+'  rain '+fmt(d.rainMs,2)+'  setup '+fmt(d.setupMs,2),'Draws '+fmt(d.draws,0)+'  Triangles '+fmt(d.triangles,0),'Pass             Draw  CPU ms  GPU ms',...perfNames.map(n=>n.padEnd(15)+fmt(d.passes[n].draws,0).padStart(5)+fmt(d.passes[n].cpuMs,2).padStart(8)+fmt(d.passes[n].gpuSampleMs,2).padStart(8)),'GPU timer: '+(d.gpuSupported?'sampled (latest per pass)':'N/A'),'GPU request '+d.gpuPreference.requested+' / '+(d.gpuPreference.reported??'不明')+(d.gpuPreference.fallback?' (fallback)':''),'GPU renderer '+(d.gpuPreference.renderer??'非公開')+(d.gpuPreference.unmasked?'':' (masked)'),'GL '+d.canvas.join('×')+'  AO '+d.aoResolution.join('×')+'  Shadow '+d.shadowResolution,'Optics '+(d.settings.bloomActive||d.settings.halationActive?d.bloomResolution.join('×'):'OFF')+'  B '+(d.settings.bloomActive?'ON':'OFF')+' H '+(d.settings.halationActive?'ON':'OFF'),'Scatter '+(d.settings.scatterActive?d.scatterResolution.join('×'):'OFF')+'  '+d.settings.scatterStatus,'Render '+Math.round(d.renderScale*100)+'%  FPS limit '+(d.fpsLimit||'off')+'  Fog '+d.settings.fog,'Static batches '+d.staticBatches+'   Geometry '+fmt(d.vertexBufferMiB)+' MiB','Pass mesh '+d.passMesh.groups+' groups  +'+fmt(d.passMesh.bufferMiB)+' MiB','Front sort '+(d.frontSort.enabled?'ON':'OFF')+'  batches '+fmt(d.frontSort.materialBinds,0)+'  bins '+fmt(d.frontSort.bins,0),'Chunks '+d.spatial.regions+' / ranges '+d.spatial.ranges+'  visible '+fmt(d.spatial.visible,0)+'/'+fmt(d.spatial.tested,0),'Dynamic culled '+fmt(d.dynamic.culled,0)+'/'+fmt(d.dynamic.tested,0),'Shadow updates '+d.shadowUpdates+'/'+d.frames+'  AO '+d.aoUpdates+'/'+d.frames,'Frames '+d.totalFrames+'  '+d.settings.activeWeather+'  '+d.settings.hour.toFixed(2)+'h'].join('\n');const g=perfGraph,w=g.canvas.width,h=g.canvas.height;g.clearRect(0,0,w,h);g.strokeStyle='#42675c';g.beginPath();g.moveTo(0,h-16.67/60*h);g.lineTo(w,h-16.67/60*h);g.stroke();g.strokeStyle='#a1e3cb';g.beginPath();perf.frames.forEach((f,i)=>{if(f.interval===null)return;const x=i*w/119,y=h-Math.min(60,f.interval)/60*h;i===0?g.moveTo(x,y):g.lineTo(x,y);});g.stroke();}
 function perfFinish(now){if(!perf.current)return;const f=perf.current;f.cpu=performance.now()-f.begin;delete f.begin;perf.frames.push(f);if(perf.frames.length>120)perf.frames.shift();perf.total++;perf.current=null;perfPollGPU();if(now-perf.lastPaint>500){perf.lastPaint=now;perfPaint(now);}}
 document.querySelector('#perfHide').onclick=e=>{perfToggleState(false);e.currentTarget.blur();};
 perfToggle.onclick=e=>{perfToggleState(true);e.currentTarget.blur();};
 document.querySelector('#perfReset').onclick=e=>{perfReset();e.currentTarget.blur();};
-document.querySelector('#perfSave').onclick=e=>{const blob=new Blob([JSON.stringify(perfSnapshot(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='koganecho_v0.38.0-gpu2_perf_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);e.currentTarget.blur();};
+document.querySelector('#perfSave').onclick=e=>{const blob=new Blob([JSON.stringify(perfSnapshot(),null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='koganecho_v0.38.13_perf_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);e.currentTarget.blur();};
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='p'&&!e.repeat)perfToggleState(!perf.enabled);});
 addEventListener('visibilitychange',()=>{perf.lastRAF=null;if(!document.hidden)perfReset();});
 window.koganechoPerformance={snapshot:perfSnapshot,reset:perfReset};
@@ -1855,7 +1855,48 @@ function sideAlley(z,w,index,side){
 }
 // storefront generation
 const awningSigns=shopTex.map(src=>{const m={tex:src.tex,v:[],emit:0};batches.push(m);return m;});
-function shop(z,index,left,span,corner=false,spec=null){let s=left?1:-1,x=left?-2.98:2.94,w=span,h=left?((index<3&&z<0?5.4:ri(4.9,6.8))):3.12;let deep=left?6.8:3.8;if(spec){x=spec.x;w=spec.w;h=spec.h||h;deep=spec.deep||deep;}let center=x-s*deep/2;let tint=rgb(pick(['#c9bba5','#b3ab9e','#b6aa98','#d5c8ae','#b3b3ab','#c5bfb2']));const tiled=rand()<.35;if(left&&!corner)tint=parcelColor(index,z);box(center,0,z,deep,h,w-.08,left&&!corner?(tiled?streetTile:streetPlaster):(tiled?tile:stucco),tint,2,2,true);
+// Sparse period paper lanterns, shared material and stable placement.
+// Each shop uses its real awning projection; no random-stream consumption.
+const chouchinMats=[
+  {color:[179,54,42],label:'酒'},
+  {color:[205,158,62],label:'小料理'}
+].map((spec,k)=>{
+ const m=texture(256,256,(c,W,H)=>{
+  pixels(c,W,H,(u,v,x,y)=>{
+   const rib=.075*Math.cos(v*2*Math.PI*15),n=(hash2(x,y,3850+k)-.5)*10+field(u,v,3853+k)*14;
+   return spec.color.map(a=>a*(1+rib)+n);
+  });
+  c.fillStyle='#38261f';c.textAlign='center';c.textBaseline='middle';
+  c.font='bold '+(k===0?'88':'55')+'px "Yu Mincho","MS Mincho",serif';
+  if(k===0)c.fillText(spec.label,128,128);
+  else [...spec.label].forEach((a,i)=>c.fillText(a,128,64+62*i));
+  entranceGrain(c,W,H,38520+k,.76);
+ },.54);
+ m.lightMode=11;m.bloomEmitter=true;return m;
+});
+function shopLantern(front,z,w,out,index,side){
+ if(Math.abs(z)>170||z<LOOP_A+15||z>LOOP_B-15||w<1.8)return;
+ const q=parcelNoise(Math.round(z*101)+index,side,385);
+ if(q>(z<0&&z>-85?.24:.16))return;
+ const R=plantRandom(plantKey(front,2.4,z,1996385));
+ const kind=R()<.62?0:1,mat=chouchinMats[kind],dir=R()<.5?-1:1;
+ const zz=z+dir*w*.265,xx=front+side*(out+.16),rad=.118+R()*.028;
+ const bottom=2.10+R()*.035,H=.31+R()*.075,top=bottom+H;
+ const ring=[.54,.79,.96,1,1,.96,.79,.54],n=12;
+ // Hanging support fixed to the actual fascia; wire and dark top/bottom caps.
+ beam([front+side*out,2.57,zz],[xx,2.57,zz],.018,agedSteel,[.53,.50,.44]);
+ beam([xx,2.57,zz],[xx,top+.023,zz],.012,agedSteel,[.45,.43,.40]);
+ for(let j=0;j<ring.length-1;j++)for(let i=0;i<n;i++){
+  const vertex=(k,a)=>{
+   const u=a/n,t=(u-.5)*2*Math.PI,v=k/(ring.length-1);
+   return [xx+side*Math.cos(t)*rad*ring[k],bottom+v*H,zz+Math.sin(t)*rad*ring[k],side*Math.cos(t),0,Math.sin(t),u,v,1,1,1];
+  };
+  const a=vertex(j,i),b=vertex(j,i+1),c=vertex(j+1,i+1),d=vertex(j+1,i);
+  for(const v of side===1?[a,c,b,a,d,c]:[a,b,c,a,c,d])mat.v.push(...v);
+ }
+ for(const y of [bottom-.013,top-.009])roundTube([xx,y,zz],[xx,y+.021,zz],rad*.55,rad*.55,agedSteel,[.32,.30,.27],12);
+}
+function shop(z,index,left,span,corner=false,spec=null){let s=left?1:-1,x=left?-2.98:2.94,w=span,h=left?((index<3&&z<0?5.4:ri(4.9,6.8))):3.12;let deep=left?6.8:3.8;if(spec){x=spec.x;w=spec.w;h=spec.h||h;deep=spec.deep||deep;}const dense=!!spec?.dense,joined=!!spec?.joined;let center=x-s*deep/2;let tint=rgb(pick(['#c9bba5','#b3ab9e','#b6aa98','#d5c8ae','#b3b3ab','#c5bfb2']));let tiled=rand()<.35;if((left&&!corner)||dense)tint=parcelColor(index,z);if((dense||joined)&&spec.wallGroup!=null){tiled=parcelNoise(spec.wallGroup,3,19)<.35;tint=parcelColor(spec.wallGroup,-8);}box(center,0,z,deep,h,dense?BAY:joined?span:w-.08,(left&&!corner)||dense?(tiled?streetTile:streetPlaster):(tiled?tile:stucco),tint,2,2,true);
 if(corner&&left){
  // Two-storey street-facing small shop with a recessed entrance and wooden lattice.
  let zz=z+w/2-.04+.022;
@@ -1878,10 +1919,27 @@ let awc=rgb(palette[index%palette.length]),out=left?ri(.35,.60):ri(.25,.43);let 
 if(!corner){quad(awningFabric,[front,y+.42,z1],[front,y+.42,z2],[front+s*out,y,z2],[front+s*out,y,z1],[s*.42/Math.hypot(out,.42),out/Math.hypot(out,.42),0],awc);
 for(const zz of [z1+.035,z2-.035]){beam([front,y+.41,zz],[front+s*out,y-.01,zz],.027,agedSteel,[.72,.68,.60]);beam([front+s*.025,y-.22,zz],[front+s*out,y-.03,zz],.023,agedSteel,[.68,.66,.58]);}
 if(index%3===1)faceX(front+s*out,y-.28,z,w*.78,.28,awningFabric,awc,s);else faceX(front+s*out,y-.28,z,w*.78,.28,awningSigns[index%awningSigns.length],[.94,.93,.89],s);box(front+s*out,y-.28,z,.035,.026,w*.78,awningFabric,awc);}
-if(!corner)faceX(front+s*.020,1.80,z,w*.78,.75,recessMat,[.82,1,1],s);
+if(!corner){shopLantern(front,z,w,out,index,s);faceX(front+s*.020,1.80,z,w*.78,.75,recessMat,[.82,1,1],s);}
 let sg=chooseLight(shopSignBanks[index%shopTex.length],front,2.25,z,46);faceX(front+s*.05,2.25,z,w*.74,.29,sg,[1,1,1],s);
 if(left){for(let zOff of [-w*.24,w*.24]){faceX(front+s*.025,3.4,z+zOff,.85,.88,win,[.91,.88,.8],s);if(h>5.8)faceX(front+s*.025,5.15,z+zOff,.85,.88,win,[.91,.88,.8],s);for(let yy=7.6;yy<h-1.1;yy+=2.6)faceX(front+s*.025,yy,z+zOff,.85,1.05,win,[.91,.88,.8],s)}}
-if(!left){
+if(dense){
+ // Existing opposite-side window, trim, condenser and metal materials, compacted
+ // under the arch. Two low upper windows leave a solid jamb for an AC unit.
+ const q=parcelNoise(index,3,15),yy=3.18+q*.10,ww=1.03+q*.17;
+ for(const k of [-1,1]){
+  const zz=z+k*.96;
+  faceX(front+s*.025,yy,zz,ww,.84,win,[.89,.87,.81],s);
+  box(front+s*.045,yy-.045,zz,.10,.055,ww+.10,plain,[.55,.54,.49]);
+ }
+ const az=z+(q>.5?-.10:.10),ay=3.08+q*.08;
+ for(const zz of [az-.23,az+.23])box(front+s*.15,ay-.055,zz,.33,.055,.075,agedSteel,[.65,.61,.54]);
+ box(front+s*.17,ay,az,.33,.50,.68,utilityEnamel,[.88,.87,.81]);
+ faceX(front+s*.35,ay,az,.65,.49,ac,[1,1,1],s);
+ beam([front+s*.075,ay+.08,az],[front+s*.075,ay+.08,z+w*.43],.023,agedSteel,[.60,.57,.52]);
+ beam([front+s*.075,ay+.08,z+w*.43],[front+s*.075,.22,z+w*.43],.025,agedSteel,[.60,.57,.52]);
+ // A modest horizontal eave below the concrete deck, not a new roof structure.
+ box(front+s*.055,h-.21,z,.15,.09,w*.92,agedSteel,[.63,.61,.54]);
+}else if(!left){
  // Low shops (both sides of the viaduct) have glass doors at the old 1m mount height. Place condensers
  // on concrete feet beside the entrance instead; skip exceptionally narrow lots.
  if(w>=1.65){
@@ -1895,10 +1953,19 @@ if(!left){
 }
 beam([front+s*.08,.1,z-w*.43],[front+s*.08,h-.2,z-w*.43],.045,agedSteel,[.61,.59,.52]);
 if(index%3!==0){let zz=z-w*.37,yy=left?3.16:2.13;beam([front+s*.05,yy,zz],[front+s*.05,yy,z+w*.34],.024,plain,[.24,.25,.22]);box(front+s*.075,yy-.12,zz,.12,.19,.14,utilityEnamel,[.66,.67,.60]);beam([front+s*.08,yy,zz],[front+s*.08,yy-.70,zz],.023,plain,[.23,.23,.21]);}
-if(index%3===1){box(front+s*.43,.05,z-w*.35,.36,.39,.34,potGrime,[.47,.28,.17]);for(let j=0;j<7;j++){const xx=front+s*.43+ri(-.12,.12),zz=z-w*.35+ri(-.14,.14),h=ri(.15,.38),g=ri(.29,.46);for(let k=0;k<4;k++)plantLeaf(xx,.39,zz,j*2.4+k*1.57,.09+k*.019,h*(.67+k*.09),.035,[.20,g,.15],1);}}
+if(index%3===1){const potOffset=dense?.26:.43;box(front+s*potOffset,.05,z-w*.35,.36,.39,.34,potGrime,[.47,.28,.17]);for(let j=0;j<7;j++){const xx=front+s*potOffset+ri(-.12,.12),zz=z-w*.35+ri(-.14,.14),h=ri(.15,.38),g=ri(.29,.46);for(let k=0;k<4;k++)plantLeaf(xx,.39,zz,j*2.4+k*1.57,.09+k*.019,h*(.67+k*.09),.035,[.20,g,.15],1);}}
 return w}
 // Mixed parcels. Keep the station-facing corner and tower base 100% intact.
 // A double-width house/rear building owns two adjacent former shop slots.
+function introRow(z,index,slots){
+ const w=3,group=Math.floor(index/3)+300,save=seed;
+ for(let j=0;j<slots;j++){
+  const zz=z+(j-(slots-1)/2)*3;
+  seed=plantKey(-2.98,0,zz,1996382);
+  shop(zz,index+j,true,w,false,{x:-2.98,w:2.98,deep:6.55,h:5.52,joined:true,wallGroup:group});
+ }
+ seed=save;
+}
 function streetSide(start,count,dir,offset,keep){
  for(let i=0;i<count;i++){
   let z=start+dir*i*3,index=i+offset,corner=keep&&i===0;const firstSlot=i,before=captureGeometry();
@@ -1912,9 +1979,11 @@ function streetSide(start,count,dir,offset,keep){
   if(keep&&i===10)kind='rear';
   if(!keep&&i===0)kind='shop';
   let x=-2.82-v*(r>.74?1.5:.90);
+  const intro=keep&&i>=3&&i<=9&&i!==6;
   if(kind==='shop'){
    let w=2.70+q*.28,deep=6.1+q*1.2;
-   shop(z,index,true,3,false,{x,w,deep,h:4.75+q*2.12});
+   if(intro){const snap=captureGeometry(),lights={...lightStats};shop(z,index,true,3,false,{x,w,deep,h:4.75+q*2.12});revertGeometry(snap);Object.assign(lightStats,lights);x=-2.98;introRow(z,index,1);}
+   else shop(z,index,true,3,false,{x,w,deep,h:4.75+q*2.12});
    streetParcels.push(identityParcel({z,w:3,x,kind,side:1},'walk',dir,firstSlot,1,before));
    continue;
   }
@@ -1927,7 +1996,12 @@ function streetSide(start,count,dir,offset,keep){
    seed=(271197+index*997+(dir>0?941:0))>>>0;z+=dir*1.50;i++;
   }
   let w=double?5.78:2.73+q*.20;
-  if(kind==='gap'){sideAlley(z,2.80,index,dir);streetParcels.push(identityParcel({z,w:3,x:-2.98,kind,side:1},'walk',dir,firstSlot,1,before));}
+  if(intro){
+   // Preserve the original replacement branch RNG (restored below), but make
+   // the arrival sequence a visually continuous occupied shop row.
+   x=-2.98;introRow(z,index,double?2:1);
+   streetParcels.push(identityParcel({z,w:double?6:3,x,kind:'shop',side:1,joined:true},'walk',dir,firstSlot,double?2:1,before));
+  }else if(kind==='gap'){sideAlley(z,2.80,index,dir);streetParcels.push(identityParcel({z,w:3,x:-2.98,kind,side:1},'walk',dir,firstSlot,1,before));}
   else{
    x=-3.25-v*.80;
    let h=kind==='house'?4.45+q*.56:6.25+q*3.15;
@@ -1940,6 +2014,34 @@ function streetSide(start,count,dir,offset,keep){
 function archParcel(z,index,corner=false){
  const dir=z<0?-1:1,slot=dir<0?index-3:index-10,before=captureGeometry();
  let r=parcelNoise(index,3,1),q=parcelNoise(index,3,2),x=2.94+q*.27;
+ // v0.38.13 pilot: station-to-Hinodecho bays 1..10. Keep the original
+ // corner, transverse passage, bay 6 low shop, bay 8 storage and all other blocks.
+ const introClosed=dir<0&&slot===3;
+ const pilot=dir<0&&slot>=1&&slot<=10&&(!isRiverPass(z,.1)||introClosed);
+ const pair=slot-slot%2,paired=parcelNoise(pair,dir,138)<.36;
+ const extended=!pilot&&!corner&&!isRiverPass(z,.1)&&r>=.19&&z-BAY/2>LOOP_A+12&&z+BAY/2<LOOP_B-12&&parcelNoise(paired?pair:slot,dir,139)<(dir<0?.75:.57);
+ if((pilot&&slot!==6&&slot!==8)||extended){
+  // Consume the original shop's RNG draws, then rebuild using a local seed.
+  const snap=captureGeometry(),lightSaved={...lightStats};
+  if(introClosed)shop(z,index,false,BAY-.94);
+  else shop(z,index,false,BAY-.94,false,{x,w:3.63+q*.40,deep:3.3+q*.38+(2.89+q*1.50-x),h:2.88+q*.28});
+  revertGeometry(snap);Object.assign(lightStats,lightSaved);
+  const saved=seed;seed=plantKey(x,0,z,1996381);
+  const row=pilot?(slot===1||slot===2):paired;
+  // Two adjacent units share a longhouse facade; the remaining two-window
+  // structures vary by 0.13–0.38m in setback and have individual silhouettes.
+  x=pilot?({1:2.22,2:2.22,3:2.28,4:2.24,5:2.60,7:2.38,9:2.25,10:2.56})[slot]:(row?2.24+parcelNoise(pair,dir,140)*.16:2.22+q*.43);
+  const w=4.03+q*.06,h=row?4.96:4.87+q*.19;
+  // The masonry spans the whole bay behind each pier; openings remain within
+  // the clear arch width. Adjacent buildings share their side boundary.
+  shop(z,index,false,w,false,{x,w,deep:7.25-x,h,dense:true,wallGroup:row?(pilot?4:pair+200+(dir>0?100:0)):null});
+  seed=saved;
+  streetParcels.push(identityParcel({z,w:BAY,x,kind:'shop',side:-1,wallWidth:4.12,openingWidth:w,dense:true,denseStyle:row?'row':'stepped',introClosed},'arch',dir,slot,1,before));
+  return;
+ }
+ // Retain the old low facades. A connected rear wall closes only accidental
+ // see-through gaps; it is behind the original storefront and never in a river passage.
+ if(pilot)box(6.97,0,z,.56,4.75,BAY,stucco,[.74,.71,.65],2,2,true);
  if(corner){shop(z,index,false,BAY-.94,true);streetParcels.push(identityParcel({z,w:BAY,x:2.94,kind:'shop',side:-1,wallWidth:BAY-.94-.08,openingWidth:BAY-.94},'arch',dir,slot,1,before));return;}
  if(isRiverPass(z,.1)||r<.19){
   let snap=captureGeometry();shop(z,index,false,BAY-.94);revertGeometry(snap);
@@ -2417,11 +2519,69 @@ function avenueSign(x,z,w,side,seedX=x){
  if(k<.72){avenueSignsStats.entrance++;let cx=x+(R()-.5)*w*.48;R();mountedAvenueSign(cx,z,Math.min(1.90,w*.30),.32,side,m,orig);return;}
  avenueSignsStats.wide++;const sw=w*(.60+R()*.27);let cx=x+(R()-.5)*(w-sw)*.54;R();let sh=.37+R()*.29;mountedAvenueSign(cx,z,sw,Math.min(.40,sh),side,m,orig);
 }
-function building(x,z,w,d,h,front){const before=captureGeometry();box(x,0,z,w,h,d,rand()<.5?tile:stucco,[ri(.76,1),ri(.76,.95),ri(.71,.87)],4,3,true);for(let y=2.9;y<h-1;y+=2.5){for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=1.85){faceZ(xx,y,z-d/2-.015,1.1,1.25,win,[.9,.9,.83],-1);faceZ(xx,y,z+d/2+.015,1.1,1.25,win)}for(let zz=z-d/2+1;zz<z+d/2-.5;zz+=1.85){faceX(x-w/2-.015,y,zz,1.1,1.25,win,[.9,.9,.83],-1);faceX(x+w/2+.015,y,zz,1.1,1.25,win)}}if(front){for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=2)faceZ(xx,.15,z+(front>0?d/2+.02:-d/2-.02),1.8,2.25,glass,[.88,.9,.87],front);avenueSign(x,z+(front>0?d/2+.036:-d/2-.036),w,front)}backgroundIdentity(x,z,w,d,h,front,before);}
+
+// Street-facing midrise relief, built with existing weathered materials.
+// Coordinates and independent layout RNG preserve the approved base scene.
+const avenueReliefStats={buildings:0,balconies:0,hoods:0,sills:0,cornices:0};
+function avenueRelief(x,z,w,d,h,front){
+ if(!front||Math.abs(x)>100)return;
+ const R=plantRandom(plantKey(x,h,z,1996388)),f=z+front*d/2;
+ const style=Math.abs(x+15.8)<.01?0:Math.abs(x+24.7)<.01?1:Math.floor(R()*3);
+ const floorTint=[.73+R()*.11,.70+R()*.10,.64+R()*.10],iron=[.43,.45,.43];
+ const slab=(xx,y,ww,depth,thick=.14)=>box(xx,y,f+front*(depth/2-.025),ww,thick,depth+.05,concrete,floorTint);
+ const cols=[];for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=1.85)cols.push(xx);
+ avenueReliefStats.buildings++;
+ for(let y=2.9,i=0;y<h-1;y+=2.5,i++){
+  for(const xx of cols){
+   slab(xx,y-.095,1.25,.19,.095);avenueReliefStats.sills++;
+   // Old aluminium sash surrounds: projecting head and jambs, without covering the glass.
+   for(const sx of [-1,1])box(xx+sx*.575,y-.025,f+front*.048,.05,1.31,.10,agedSteel,[.62,.61,.57]);
+   box(xx,y+1.25,f+front*.05,1.20,.065,.10,agedSteel,[.60,.59,.55]);
+  }
+  if(style===0&&i>0){
+   // Mixed-use block: two separate balconies across selected window pairs.
+   for(let j=0;j<cols.length-1;j+=3){
+    const ww=3.12,xx=(cols[j]+cols[j+1])/2,dep=.73+(j%2)*.10;
+    slab(xx,y-.19,ww,dep,.19);
+    const railZ=f+front*(dep-.065),bottom=y+.10,top=y+.93;
+    box(xx,bottom,railZ,ww-.12,.72,.08,plain,[.53,.51,.47]);
+    // Solid lower kick plate + iron upper rails.
+    box(xx,bottom+.20,railZ,ww-.10,.54,.09,concrete,[.66,.63,.57]);
+    box(xx,top,railZ,ww,.062,.075,agedSteel,iron);
+    for(let k=0;k<5;k++)box(xx-ww/2+.12+k*(ww-.24)/4,bottom+.70,railZ,.045,.18,.052,agedSteel,iron);
+    for(const sx of [-1,1]){
+     box(xx+sx*(ww/2-.035),bottom,f+front*dep/2,.075,.68,dep-.10,concrete,floorTint);
+     box(xx+sx*(ww/2-.035),top,f+front*dep/2,.06,.06,dep,agedSteel,iron);
+    }
+    avenueReliefStats.balconies++;
+   }
+  }else if(style===1){
+   // Small office: continuous concrete sunshade over the upper-floor windows.
+   slab(x,y+1.31,w-.30,.32+(i%2)*.10,.15);avenueReliefStats.hoods++;
+  }else{
+   for(let j=0;j<cols.length;j++){
+    if((i+j)%3===0||style===0){slab(cols[j],y+1.29,1.42,.29,.11);avenueReliefStats.hoods++;}
+   }
+  }
+  // Understated horizontal floor bands, not identical to the balconies.
+  if(style===2&&i>0&&i%2===0){slab(x,y-.27,w-.14,.17,.12);avenueReliefStats.cornices++;}
+ }
+ // Cap ties the structural silhouette together.
+ slab(x,h-.18,w+.14,.20,.19);avenueReliefStats.cornices++;
+ // The exposed side of the station-side block also receives narrow concrete eyebrows.
+ if(Math.abs(x+15.8)<.01){
+  const side=x+w/2;
+  for(let y=2.9;y<h-1;y+=2.5)for(let zz=z-d/2+1;zz<z+d/2-.5;zz+=1.85){
+   box(side+.095,y-.09,zz,.19,.09,1.24,concrete,floorTint);
+   box(side+.14,y+1.29,zz,.28,.12,1.38,concrete,floorTint);
+   avenueReliefStats.sills++;avenueReliefStats.hoods++;
+  }
+ }
+}
+
+function building(x,z,w,d,h,front){const before=captureGeometry();box(x,0,z,w,h,d,rand()<.5?tile:stucco,[ri(.76,1),ri(.76,.95),ri(.71,.87)],4,3,true);for(let y=2.9;y<h-1;y+=2.5){for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=1.85){faceZ(xx,y,z-d/2-.015,1.1,1.25,win,[.9,.9,.83],-1);faceZ(xx,y,z+d/2+.015,1.1,1.25,win)}for(let zz=z-d/2+1;zz<z+d/2-.5;zz+=1.85){faceX(x-w/2-.015,y,zz,1.1,1.25,win,[.9,.9,.83],-1);faceX(x+w/2+.015,y,zz,1.1,1.25,win)}}if(front){for(let xx=x-w/2+1;xx<x+w/2-.5;xx+=2)faceZ(xx,.15,z+(front>0?d/2+.02:-d/2-.02),1.8,2.25,glass,[.88,.9,.87],front);avenueSign(x,z+(front>0?d/2+.036:-d/2-.036),w,front)}avenueRelief(x,z,w,d,h,front);backgroundIdentity(x,z,w,d,h,front,before);}
 building(-15.8,-7.35,11.1,13,15.5,1);
-for(let y=3.0;y<14;y+=2.65){for(let x=-20.35;x<-10.65;x+=1.50)faceZ(x,y,-.825,1.39,2.08,glass,[.83,.88,.87],1);
- box(-15.8,y-.12,-.77,10.85,.20,.14,plain,[.31,.34,.33]);}
-for(let x=-21.0;x<-10.45;x+=1.5)box(x,2.87,-.75,.075,11.75,.12,plain,[.36,.39,.36]);
+// Original masonry and punched windows preserved; relief now belongs to the building identity.
 building(-24.7,-7.35,6.3,13,9.2,1);
 // Chamfer the corner closest to the railway at the Hatsunecho intersection.
 const CORNER={l:-26.7,r:-13.7,f:14.70,b:27.4,cutX:4.70,cutZ:4.35,h:12.8};
@@ -2499,6 +2659,11 @@ seed=alleySeed;
 // replaced background's geometry is rolled back; its old RNG consumption remains.
 revertGeometry(oldEastGeometry);
 const eastFrontParcels=[];
+ // One fictional placement per loop, behind the Hinodecho-side cross passage.
+ // The street frontage is recessed, not scaled down; the sign stands on the
+ // rear side of the roof to make its visibility from eye height physically possible.
+ const THEATER={id:'K96/landmark/kogane-theater',z:-76.15,x:20.45,w:9.6,d:5.20,h:5.25,
+  passageZ:-77.95,signX:24.75,signZ:-77.86,signW:6.12,signY:5.98,signH:1.34};
 function eastLotColor(i,z){
  const colors=['#c9c4b5','#aeb5b2','#d4c9b8','#afbdc1','#beb4a8','#c9c7bd','#b6b5b0','#c4c7b7','#b5a7a0','#d4d0c2'];
  return rgb(colors[Math.floor(parcelNoise(i,7,12)*colors.length)]);
@@ -2536,26 +2701,41 @@ function eastOrdinary(z,w,front,kind,i,R){
  }
 }
 function eastSpecial(z,w,front,kind,i,R){
- const deep=Math.min(25.72-front,4.8+R()*2.5),h=R()<.23?3.18+R()*.38:4.75+R()*1.2;
+ const deep=Math.min(25.72-front,4.8+R()*2.5),h=4.85+R()*.72;
  if(kind==='yard'){eastYard(z,w,front,R);return;}
  if(kind==='storage'){eastOrdinary(z,w,front,'storage',i,R);return;}
  // Narrow, independently stepped shopfronts: the same authored period materials,
  // doors, curtains/glass and light banks as the other entertainment alley.
  shop(z,i,false,w,false,{x:front,w,h,deep,east:true});
  if(h>4.0){
-   const ww=Math.min(.93,w*.30),f=front-.022;
-   for(let zz of [z-w*.23,z+w*.23]){faceX(f,3.44,zz,ww,Math.min(.92,h-3.68),win,[.91,.88,.82],-1);
-    box(f-.055,3.37,zz,.16,.07,ww+.13,concrete,[.70,.69,.64]);}
-   box(front+deep/2,h,z,deep+.13,.13,w+.14,concrete,[.73,.71,.65]);
+   const ww=Math.min(1.30,w*.34),f=front-.022,yy=3.48;
+   for(let zz of [z-w*.24,z+w*.24]){faceX(f-.025,yy,zz,ww,.92,win,[.91,.88,.82],-1);
+    box(f-.055,yy-.07,zz,.16,.07,ww+.13,concrete,[.70,.69,.64]);}
+   // A wall-mounted condenser, brackets, conduit and a simple low roof edge.
+   const az=z+(i%2===0?-.22:.22)*w,ay=2.94,acW=Math.min(.68,w*.28);
+   box(f-.17,ay,az,.33,.49,acW,utilityEnamel,[.86,.85,.80]);faceX(f-.35,ay+.025,az,acW-.035,.44,ac,[.94,.94,.91],-1);
+   for(const dz of [-acW*.32,acW*.32])beam([f,ay-.095,az+dz],[f-.32,ay-.01,az+dz],.034,agedSteel,[.67,.64,.60]);
+   beam([f-.07,ay+.09,az],[f-.07,ay+.09,z+w*.43],.026,agedSteel,[.58,.57,.51]);
+   box(front+deep/2,h,z,deep+.10,.12,w+.06,concrete,[.73,.71,.65]);
  }
  let zz=z-w*.39;
  beam([front-.08,.14,zz],[front-.08,h-.10,zz],.043,agedSteel,[.64,.59,.52]);
 }
-// Partition the footprint into varying lots, without closing any of the eight
-// existing cross-passages. Near the station, start at the preserved first building.
+// The transverse arch openings remain where authored. The river-side frontage
+// has its own staggered alley mouths, so the view straight through the arch
+// terminates on a low facade instead of looking through an empty urban slot.
+function eastPassZ(p){return p.z<-20&&p.z>LOOP_A+15?p.z-4.8:p.z>30&&p.z<LOOP_B-15?p.z+4.8:p.z;}
+function eastFrontIntervals(a,b){
+ let parts=[[a,b]];
+ for(const p of riverPassages){
+  const center=eastPassZ(p),l=center-p.w/2-.24,r=center+p.w/2+.24;
+  parts=parts.flatMap(([u,v])=>r<=u||l>=v?[[u,v]]:[[u,Math.min(v,l)],[Math.max(u,r),v]].filter(([k,t])=>t-k>.85));
+ }
+ return parts;
+}
 function eastFront(dir){
  const lo=dir<0?-EXTENT:27.4,hi=dir<0?-14.25:EXTENT;
- let spans=removeRiverIntervals(lo,hi);if(dir<0)spans.reverse();
+ let spans=eastFrontIntervals(lo,hi);if(dir<0)spans.reverse();
  let i=0;
  const R=plantRandom(dir<0?19961112:19960317);
  for(const [a,b] of spans){
@@ -2570,12 +2750,18 @@ function eastFront(dir){
    let kind;
    if(dir<0)kind=i===0?'shop':i===1?'shop':R()<.12?'yard':R()<.12?'storage':'shop';
    else kind=i===0?'house':i===1?'storage':i===2?'rear':i===3?'yard':(['house','house','rear','storage','yard'][Math.floor(R()*5)]);
-   const w=Math.max(1.05,lot-(dir<0?.12+R()*.22:.36+R()*.72));
-   let front=16.30+(kind==='yard'?1.00+R()*1.35:dir<0?R()*.93:R()*1.92);
+   // Directly across the open arches, favor narrow occupied two-storey
+   // buildings. Retain setbacks and occasional yards away from the sightline.
+   const facing=riverPassages.some(p=>Math.abs(eastPassZ(p)-p.z)>1&&Math.abs(z-p.z)<lot/2+.70);
+   if(facing)kind=dir<0?'shop':'house';
+   const w=Math.max(1.05,lot-(dir<0&&kind==='shop'?.06+R()*.09:dir<0?.12+R()*.22:.22+R()*.48));
+   let front=16.30+(kind==='yard'?1.00+R()*1.35:dir<0?.12+parcelNoise(Math.floor(i/2),dir,383)*.34:R()*.82);
    // In the most distant blocks keep visual density without unnecessary clutter.
    if(Math.abs(z)>170&&kind==='yard')kind=dir<0?'storage':'house';
    const before=captureGeometry();
    if(dir<0)eastSpecial(z,w,front,kind,i,R);else eastOrdinary(z,w,front,kind,i,R);
+   // Keep original lot sequence and RNG, remove only parcels touching the theater lot.
+   if(Math.abs(z-THEATER.z)<(lot+THEATER.w)/2+.12){revertGeometry(before);continue;}
    eastFrontParcels.push(identityParcel({z,w,front,kind,dir},'east',dir,i,1,before));
   }
  }
@@ -2584,13 +2770,166 @@ const eastSavedSeed=seed;
 seed=19960926;eastFront(-1);seed=19960327;eastFront(1);
 seed=eastSavedSeed;
 
+// Kogane theater: exterior only, an authored landmark, not a random shop.
+// All textures are original vector/painted surfaces based on the author's
+// exterior reference photographs; no photographic assets imported.
+function buildKoganeTheater(){
+ const T=THEATER,x=T.x,z=T.z,w=T.w,d=T.d,h=T.h,F=x-.027;
+ const before=captureGeometry(),saved=seed;seed=19963840;
+ const pink=entranceTexture(512,512,(c,W,H)=>{
+  pixels(c,W,H,(u,v,xx,yy)=>{const n=field(u,v,38411)*31+(hash2(xx,yy,38412)-.5)*13;
+   const drip=Math.max(0,field(u,v*.20,38413)+.19)*50;
+   return [157+n-drip,117+n-drip,114+n-drip];});
+  for(let yy=0;yy<H;yy+=64){c.fillStyle='#6d53504a';c.fillRect(0,yy,W,2);c.fillStyle='#d9aca329';c.fillRect(0,yy+2,W,1);}
+  entranceGrain(c,W,H,38414,1.55);
+  const R=plantRandom(38419);for(let i=0;i<45;i++){
+   const xx=R()*W,yy=R()*H*.72,len=20+R()*H*.30,g=c.createLinearGradient(xx,yy,xx,yy+len);
+   g.addColorStop(0,'rgba(54,43,34,.22)');g.addColorStop(1,'rgba(54,43,34,0)');c.fillStyle=g;c.fillRect(xx,yy,1+R()*4,len);
+  }
+ });
+ const blue=entranceTexture(512,256,(c,W,H)=>{
+  pixels(c,W,H,(u,v,xx,yy)=>{let n=field(u,v,38421)*29+(hash2(xx,yy,38422)-.5)*12;
+   const d=Math.max(0,field(u,v*.22,38423)+.18)*35;return [52+n-d,104+n-d,123+n-d];});
+  entranceGrain(c,W,H,38424,1.6);
+ });
+ const stripe=Array.from({length:3},(_,k)=>entranceTexture(96,256,(c,W,H)=>{
+  const base=[[159,77,68],[202,190,170],[60,135,109]][k];
+  pixels(c,W,H,(u,v,xx,yy)=>{const n=field(u,v,38430+k)*18+(hash2(xx,yy,38434)-.5)*11;
+   const drip=Math.max(0,field(u,v*.25,38436)+.15)*35;return base.map(a=>a+n-drip);});
+  entranceGrain(c,W,H,38440+k,1.25);
+ }));
+ const roofSign=entranceTexture(1024,256,(c,W,H)=>{
+  pixels(c,W,H,(u,v,xx,yy)=>{let n=field(u,v,38451)*35+(hash2(xx,yy,38452)-.5)*13;
+   const rust=Math.max(0,field(u,v*.22,38453)+.12)*49;return [116+n-rust,64+n-rust,50+n-rust];});
+  c.strokeStyle='#8b7753';c.lineWidth=9;c.strokeRect(5,5,W-10,H-10);
+  c.strokeStyle='#40352b';c.lineWidth=3;c.strokeRect(17,17,W-34,H-34);
+  // Exact period sign text, sculpted lettering represented with dimensional shading.
+  c.font='900 168px "MS PGothic","Yu Gothic","Noto Sans CJK JP",sans-serif';c.textAlign='center';c.textBaseline='middle';
+  for(const [dx,dy,col] of [[6,7,'#46332c'],[3,4,'#673f37'],[0,0,'#bb8373'],[-1,-1,'#c19b87']]){
+   [...'ヌード黄金'].forEach((a,i)=>{c.fillStyle=col;c.strokeStyle=col;c.lineWidth=dx===6?9:dx===3?7:3.5;c.lineJoin='round';c.strokeText(a,109+i*201+dx,133+dy,183);c.fillText(a,109+i*201+dx,133+dy,183);});
+  }
+  entranceGrain(c,W,H,38454,1.7);
+ },.02);
+ roofSign.nightKind=6;
+ const blade=entranceTexture(128,512,(c,W,H)=>{
+  c.fillStyle='#c9bba5';c.fillRect(0,0,W,H);c.strokeStyle='#8c7464';c.lineWidth=5;c.strokeRect(3,3,W-6,H-6);
+  [...'黄金劇場'].forEach((a,i)=>entranceText(c,a,64,70+i*124,94,'#944d41','"Yu Mincho",serif'));
+  entranceGrain(c,W,H,38460,1.35);
+ });
+ const bulbMat=entranceTexture(8,8,(c,W,H)=>{c.fillStyle='#ead6a5';c.fillRect(0,0,W,H);},.10);
+ bulbMat.nightKind=7;
+ const steel=[.50,.42,.33],trim=[.67,.65,.57],green=[.32,.53,.43],dark=[.26,.29,.27];
+ ground(18.42,z,4.08,w+.20,asphalt,[.81,.80,.76],.027);
+ box(x+d/2,0,z,d,h,w,pink,[.99,.97,.94],1,1,true);
+ box(x+d/2,h,z,d+.12,.15,w+.16,concrete,[.78,.74,.68]);
+ box(x+d/2,.02,z,d+.04,.22,w+.05,concrete,[.62,.61,.55]);
+ // Ground facade: faded blue ticket counter wall, dark entrance and low green awning.
+ box(F-.035,.20,z-1.6,.07,2.08,5.36,blue,[.92,.95,.91]);
+ faceX(F-.080,.25,z+1.7,1.05,1.99,shutter,[.52,.54,.50],-1);
+ faceX(F-.081,.29,z-2.95,1.34,1.29,glass,[.66,.61,.48],-1);
+ box(F-.12,.26,z-2.95,.12,.10,1.42,agedSteel,[.58,.29,.24]);
+ faceX(F-.08,.54,z-1.3,1.18,.86,shopTex[3],[.75,.63,.55],-1);
+ box(F-.12,1.52,z-1.3,.10,.10,1.25,agedSteel,[.57,.27,.22]);
+ faceX(F-.025,.15,z+3.65,1.30,2.18,glass,[.51,.49,.43],-1);
+ // Awning broad curved profile, made from several sloped strips.
+ const g0=z-4.55,g1=z+.95,profile=[[0,2.68],[-.20,2.68],[-.48,2.57],[-.76,2.42],[-.88,2.32]];
+ for(let j=0;j<profile.length-1;j++){
+  const a=profile[j],b=profile[j+1],dx=b[0]-a[0],dy=b[1]-a[1],ll=Math.hypot(dx,dy);
+  quad(awningFabric,[F+a[0],a[1],g0],[F+a[0],a[1],g1],[F+b[0],b[1],g1],[F+b[0],b[1],g0],[dy/ll,-dx/ll,0],green);
+ }
+ box(F-.88,2.22,(g0+g1)/2,.065,.12,g1-g0,awningFabric,green);
+ // Upper-storey narrow windows; horizontal construction joints and sill rails.
+ for(let zz of [z+2.9,z+.95,z-1.28,z-3.45]){
+  faceX(F-.018,3.35,zz,1.46,1.20,win,[.82,.81,.75],-1);
+  box(F-.073,3.28,zz,.14,.09,1.58,concrete,[.68,.66,.61]);
+ }
+ box(F-.04,4.82,z,.09,.07,w-.10,agedSteel,trim);
+ // Seen from the western alley, +Z is screen-left. The stair climbs toward -Z.
+ // Real zigzag stair: 15 risers in each flight, 1.05m clear width.
+ const sx=F-.66,sw=1.04,steps=15,run=.245,rise=.17,startZ=z+4.16;
+ function flight(startY,startZ,covered){
+  for(let i=0;i<steps;i++){
+   const zz=startZ-(i+.5)*run,yy=startY+(i+1)*rise;
+   box(sx,yy-.075,zz,sw,.075,run+.025,agedSteel,[.54,.55,.51]);
+   if(i%3===0)for(const xx of [sx-sw*.48,sx+sw*.48])beam([xx,yy,zz],[xx,yy+.84,zz],.032,agedSteel,steel);
+  }
+  const endZ=startZ-steps*run,endY=startY+steps*rise;
+  for(const xx of [sx-sw*.50,sx+sw*.50]){
+   beam([xx,startY+.04,startZ],[xx,endY,endZ],.095,agedSteel,steel);
+   beam([xx,startY+.81,startZ],[xx,endY+.81,endZ],.043,agedSteel,steel);
+  }
+  if(covered){
+   // Vertical muted tricolour panels follow the sloping staircase.
+   const xx=sx-sw*.52-.014,n=10;
+   for(let i=0;i<n;i++){
+    let a=i/n,b=(i+1)/n,za=startZ-a*steps*run,zb=startZ-b*steps*run,ya=startY+a*steps*rise,yb=startY+b*steps*rise;
+    quad(stripe[i%3],[xx,yb+.025,zb],[xx,ya+.025,za],[xx,ya+1.27,za],[xx,yb+1.27,zb],[-1,0,0]);
+    // Rounded upper cover / folded edge of the striped staircase casing.
+    quad(stripe[i%3],[xx,yb+1.27,zb],[xx,ya+1.27,za],[xx+.16,ya+1.38,za],[xx+.16,yb+1.38,zb],[-.48,.69,.48]);
+    quad(stripe[i%3],[xx+.16,yb+1.38,zb],[xx+.16,ya+1.38,za],[xx+.32,ya+1.39,za],[xx+.32,yb+1.39,zb],[-.05,.82,.57]);
+   }
+  }
+  return [endY,endZ];
+ }
+ const [y1,z1]=flight(.10,startZ,true);
+ box(sx,y1-.12,z1-.54,1.13,.12,1.08,concrete,[.66,.63,.57]);
+ for(const xx of [sx-.56,sx+.56]){
+  beam([xx,y1,z1],[xx,y1+.83,z1],.036,agedSteel,steel);
+  beam([xx,y1+.83,z1],[xx,y1+.83,z1-1.08],.04,agedSteel,steel);
+ }
+ const [y2,z2]=flight(y1,z1-1.08,false);
+ box(sx,y2-.10,z2-.10,1.13,.10,.48,concrete,[.66,.63,.57]);
+ beam([sx,y2,z2],[x+.14,h,z2],.085,agedSteel,steel);
+ // External vertical sign on the left jamb.
+ const bz=z+4.04;
+ box(F-.18,2.10,bz,.30,2.65,.66,agedSteel,[.67,.61,.50]);
+ faceX(F-.339,2.14,bz,.59,2.57,blade,[.96,.94,.87],-1);
+ // Rooftop lattice, mounted behind the front wall to give the required sightline.
+ const X=T.signX,Z=T.signZ,Y=T.signY,W=T.signW,H=T.signH;
+ for(const zz of [Z-W/2+.15,Z,Z+W/2-.15]){
+  for(const xx of [X,X+.66])beam([xx,h+.14,zz],[xx,Y+H+.045,zz],.074,agedSteel,steel);
+  beam([X,h+.16,zz],[X+.66,Y+.12,zz],.048,agedSteel,steel);
+  beam([X+.66,h+.16,zz],[X,Y+.06,zz],.048,agedSteel,steel);
+ }
+ for(let j=0;j<4;j++){
+  const a=Z-W/2+j*W/4,b=a+W/4;
+  beam([X,h+.14,a],[X,Y,b],.045,agedSteel,steel);
+  beam([X,h+.14,b],[X,Y,a],.045,agedSteel,steel);
+ }
+ for(let yy of [h+.14,Y,Y+H])beam([X,yy,Z-W/2],[X,yy,Z+W/2],.065,agedSteel,steel);
+ box(X,Y,Z,.15,H,W,agedSteel,[.61,.47,.33]);
+ faceX(X-.08,Y+.035,Z,W-.10,H-.07,roofSign,[1,1,1],-1);
+ // Individual small bulbs, some dead. No blinking/glowing wall effect.
+ const R=plantRandom(19963841);
+ for(let j=0;j<=32;j++)for(const yy of [Y+.062,Y+H-.075]){
+  const zz=Z-W*.475+j*(W*.95/32),live=R()>.23;
+  faceX(X-.088,yy-.022,zz,.045,.045,live?bulbMat:plain,live?[1,1,1]:[.37,.32,.26],-1);
+ }
+ for(let j=1;j<7;j++)for(const zz of [Z-W*.475,Z+W*.475]){
+  const yy=Y+j*H/7,live=R()>.30;
+  faceX(X-.088,yy-.022,zz,.045,.045,live?bulbMat:plain,live?[1,1,1]:[.37,.32,.26],-1);
+ }
+ // Conduit, roof drain, weathered service vents, and a few low planters.
+ for(const zz of [z-4.55,z+4.50])beam([F-.08,.15,zz],[F-.08,h-.11,zz],.055,agedSteel,[.55,.51,.47]);
+ for(let j=0;j<5;j++)box(F-.035,2.90+j*.055,z+3.9,.055,.027,.53,agedSteel,trim);
+ for(const zz of [z+3.65,z-2.95,z+2.18]){
+  box(F-.32,.025,zz,.32,.25,.47,potGrime,[.56,.51,.40]);
+  for(let i=0;i<7;i++)plantLeaf(F-.32+ri(-.10,.10),.27,zz+ri(-.17,.17),ri(0,6.28),.13,ri(.13,.29),.032,[.29,.38,.21],1);
+ }
+ seed=saved;
+ registerIdentity({id:T.id,group:'landmark',kind:'theater',x:x+d/2,z,w,d,h,locked:true},before);
+}
+
+buildKoganeTheater();
+
 for(const p of riverPassages){
  // Visible continuation through the arch, east alley and between ordinary buildings.
  ground(6.6,p.z,9.5,p.w,asphalt,[.80,.79,.75],.023);
- ground(21.0,p.z,10.4,p.w,asphalt,[.87,.86,.81],.026);
+ const ez=eastPassZ(p);
+ ground(21.0,ez,10.4,p.w,asphalt,[.87,.86,.81],.026);
  for(let side of [-1,1]){
-  ground(21.0,p.z+side*(p.w/2-.065),10.4,.13,concrete,[.71,.71,.65],.035);
-  for(let xx of [16.9,20.3,24.1])ground(xx,p.z+side*(p.w/2-.13),.34,.11,plain,[.30,.31,.29],.039);
+  ground(21.0,ez+side*(p.w/2-.065),10.4,.13,concrete,[.71,.71,.65],.035);
+  for(let xx of [16.9,20.3,24.1])ground(xx,ez+side*(p.w/2-.13),.34,.11,plain,[.30,.31,.29],.039);
  }
 }
 // Triangular corner forecourt, piecewise terracotta paving between buildings and the riverside road.
@@ -3008,7 +3347,7 @@ function motorbike(){const tire=[.10,.11,.10],chrome=[.56,.58,.56],body=pick([[.
   else {let z=zz+j*.36;faceX(f,.94+j*.09,z,.30,.44,posterMats[(i+j*3)%6],[.95,.94,.89],p.side);}
  }}
  if(p.kind==='shop'&&r>.48&&r<.83){
-  let z=p.z+p.w*.36,x=p.x+p.side*.36;
+  let z=p.z+(p.dense?p.openingWidth*.36:p.w*.36),x=p.x+p.side*.36;
   beam([p.x,2.94,z],[x+p.side*.23,2.94,z],.045,agedSteel,[.78,.76,.69]);box(x,2.31,z,.46,.61,.075,agedSteel,[.74,.71,.64]);for(let side of [-1,1])faceZ(x,2.33,z+side*.047,.43,.56,bladeMats[i%6],[.96,.94,.89],side);
  }
  if((p.kind==='rear'||p.kind==='storage')&&r>.65)markTag(f,p.z-.36,p.side,r>.9?[.42,.23,.19]:[.27,.30,.29]);
@@ -3104,14 +3443,14 @@ function blackBag(){
 function refuseBucket(){
  const col=pick([[.30,.42,.53],[.47,.52,.53],[.60,.60,.53],[.27,.38,.37]]),n=14;
  for(let j=0;j<n;j++){let a=j*6.2831853/n,b=(j+1)*6.2831853/n,m=(a+b)/2,P=(r,y,t)=>[r*Math.cos(t),y,r*Math.sin(t)];
-  quad(plain,P(.145,.015,a),P(.145,.015,b),P(.185,.48,b),P(.185,.48,a),[Math.cos(m),-.13,Math.sin(m)],col);
+  quad(plain,P(.2175,.0225,a),P(.2175,.0225,b),P(.2775,.72,b),P(.2775,.72,a),[Math.cos(m),-.13,Math.sin(m)],col);
  }
- cyl(0,.475,0,.197,.042,col.map(v=>v*1.08),14);box(0,.52,0,.105,.034,.05,plain,col.map(v=>v*.76));
- for(let d of [-1,1])beam([d*.185,.42,-.04],[d*.206,.42,.04],.023,metal,[.47,.49,.47]);
+ cyl(0,.7125,0,.2955,.063,col.map(v=>v*1.08),14);box(0,.78,0,.1575,.051,.075,plain,col.map(v=>v*.76));
+ for(let d of [-1,1])beam([d*.2775,.63,-.06],[d*.309,.63,.06],.0345,metal,[.47,.49,.47]);
 }
 function putRefuse(p,z,kind){
  const x=p.side===1?Math.min(-1.96,p.x+.67):Math.max(1.83,p.x-.64),ang=ri(0,6.283);
- if(extraSlot(x,z,.25,.25,kind,ang,kind==='bag'?blackBag:refuseBucket)){vergeStats[kind==='bag'?'bags':'buckets']++;return true;}return false;
+ if(extraSlot(x,z,kind==='bucket'?.33:.25,kind==='bucket'?.33:.25,kind,ang,kind==='bag'?blackBag:refuseBucket)){vergeStats[kind==='bag'?'bags':'buckets']++;return true;}return false;
 }
 // Main alley: uneven patches near facade seams, curb edges and shallow recesses.
 for(let i=0;i<streetParcels.length;i++){
@@ -3304,6 +3643,376 @@ const gasSetupStats=[];{
  }
  seed=oldSeed;
 }
+
+// v0.38.13: dedicated inhabited under-rail edges, using existing pooled materials.
+// Absolute placement remains stable, independent of the original scene RNG.
+const guardClutterStats={front:0,pockets:0,cars:0,umbrellas:0,grass:0,litter:0,road:0,types:{},placements:[]};
+function vinylUmbrella(){
+ // Closed 1990s clear vinyl umbrella: milky folded pleats, thin ribs, J-handle.
+ // Opaque folded surface approximation; no new transparent draw pass.
+ const lean=.15, P=(x,y,z)=>[x+lean*y/.85,y,z];
+ beam(P(0,.018,0),P(0,.84,0),.012,agedSteel,[.66,.67,.65]);
+ const n=8;
+ for(let i=0;i<n;i++){
+  let a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n,m=(a+b)/2;
+  const ring=(t,y,r)=>P(Math.cos(t)*r,y,Math.sin(t)*r);
+  const tip=ring(a,.13,.012),a0=ring(a,.66,.027),b0=ring(b,.66,.027),ridge=ring(m,.39,.052);
+  quad(plain,tip,ring(b,.13,.012),b0,ridge,[Math.cos(m),0,Math.sin(m)],[.76,.78,.76]);
+  quad(plain,tip,ridge,a0,a0,[Math.cos(a),0,Math.sin(a)],[.58,.62,.61]);
+  beam(tip,a0,.006,agedSteel,[.57,.61,.60]);
+ }
+ beam(P(-.038,.30,0),P(.041,.30,0),.019,utilityEnamel,[.78,.79,.76]);
+ for(let j=0;j<10;j++){
+  let a=j*Math.PI/10,b=(j+1)*Math.PI/10;
+  beam(P(.053-.053*Math.cos(a),.82+.053*Math.sin(a),0),P(.053-.053*Math.cos(b),.82+.053*Math.sin(b),0),.021,plain,[.29,.31,.30]);
+ }
+ beam(P(.106,.82,0),P(.106,.76,0),.021,plain,[.29,.31,.30]);
+}
+{
+ const saved=seed, baseById=new Map(identityParts.filter(p=>p.role==='base').map(p=>[p.id,new Set(p.colliders)]));
+ const overlap=(a,b)=>a[0]<b[1]&&a[1]>b[0]&&a[2]<b[3]&&a[3]>b[2];
+ const inOpenPass=(p,z,hd,x)=>isRiverPass(z,hd+.18)&&!(p.introClosed&&x<2.3);
+ function place(p,x,z,hw,hd,kind,angle,draw,pocket=false,road=false){
+  const b=[x-hw,x+hw,z-hd,z+hd];
+  if(p.side===-1?(b[0]<(road?.88:1.52)||b[1]>10.55):b[1]>-2.77)return false;
+  if(Math.abs(z-p.z)+hd>p.w/2-.12||inOpenPass(p,z,hd,x))return false;
+  const own=baseById.get(p.id);
+  if(collision.some(c=>{
+   // Existing building collision has a 24 cm player safety skirt. Props may
+   // share that skirt, never the actual building; other objects stay disjoint.
+   if(!pocket&&own?.has(c)){
+    const physical=[c[0]+.24,c[1]-.24,c[2]+.24,c[3]-.24];
+    return overlap(b,physical);
+   }
+   return overlap(b,c);
+  }))return false;
+  const before=captureGeometry(),y=p.side===-1?(x>=1.30&&x<=2?.064:.022):.064;
+  if(draw){rotatedProp(x,z,angle,y,draw);contactPatch(x,z,hw+.08,hd+.08,kind==='bike'?.35:.62,y+.005);}
+  collision.push(b);
+  const prop={x,z,kind,b,parentId:p.id};
+  extraProps.push(prop);registerProp(prop,'guard-life',before);
+  guardClutterStats[pocket?'pockets':'front']++;
+  guardClutterStats.types[kind]=(guardClutterStats.types[kind]||0)+1;
+  guardClutterStats.placements.push({id:prop.id,parentId:p.id,x,z,b,kind,pocket,road,angle});
+  if(road)guardClutterStats.road++;
+  if(kind==='umbrella')guardClutterStats.umbrellas++;
+  return prop;
+ }
+ const specs={
+  pot:[.19,.28,pot],bucket:[.33,.33,refuseBucket],bag:[.27,.25,blackBag],
+  bike:[.25,.94,bicycle],motorbike:[.28,.86,motorbike],
+  'extra-sign':[.25,.30,()=>sandwich(Math.floor(ri(0,5)))],
+  vending:[.34,.47,()=>{let i=Math.floor(ri(0,machines.length));vending(rgb(machineColors[i]),machines[i]);}],
+  'washing-machine':[.31,.37,washingMachine], 'street-ac':[.23,.41,condenser],
+  umbrella:[.095,.28,vinylUmbrella]
+ };
+ function frontage(p,kind,preferred){
+  const a=specs[kind],R=plantRandom(plantKey(p.x,0,p.z,1996383+preferred)),sg=p.side;
+  const slot=Number(p.id.split('/')[3]),idx=slot+(p.z<0?3:10);
+  const offsets=(p.w>5?[.34,-.34,.21,-.21]:[.30,-.30,.22,-.22]).map(v=>v*p.w);
+  if(R()<.5)offsets.reverse();
+  for(const dz of offsets){
+   // Keep the entry center free and avoid the existing ground AC/planter.
+   if(sg===-1&&!p.dense&&dz>0&&Math.abs(dz-(p.openingWidth||4)*.34)<a[1]+.35)continue;
+   if(sg===-1&&idx%3===1&&Math.abs(dz+(p.openingWidth||4)*.35)<a[1]+.23)continue;
+   for(const setback of [a[0]+.01,a[0]+.10,a[0]+.22]){
+    const x=p.x+sg*setback,z=p.z+dz;
+    if(place(p,x,z,a[0],a[1],kind,sg===1?-Math.PI/2:Math.PI/2,a[2]))return true;
+   }
+  }
+  return false;
+ }
+ const active=p=>p.z-p.w/2>LOOP_A+12&&p.z+p.w/2<LOOP_B-12&&Math.abs(p.z)>5&&p.z<175;
+ for(const p of streetParcels){
+  if(!active(p)||!['shop','storage','house','rear'].includes(p.kind))continue;
+  seed=plantKey(p.x,0,p.z,1996382);
+  const R=plantRandom(seed),q=R();
+  if(p.side===-1){
+   // Three density bands, with a few untouched bays. Slim items fit dense fronts.
+   if(q<.89){
+    const kinds=p.dense?['pot','umbrella','extra-sign','bucket','bike','bag','vending']:['bike','vending','pot','extra-sign','motorbike','washing-machine','bucket','umbrella'];
+    const count=q<.43?3:q<.76?2:1;
+    for(let i=0;i<count;i++){
+     const kind=kinds[Math.floor(R()*kinds.length)];
+     if(!frontage(p,kind,i))frontage(p,i%2?'umbrella':'pot',i+10);
+    }
+   }
+   for(let j=0;j<(q<.45?3:1);j++){
+    const x=Math.max(1.56,p.x-.24-R()*.18),z=p.z+(R()<.5?-1:1)*(1.35+R()*.62);
+    if(!inOpenPass(p,z,.25,x)&&clearSpot(x,z,.04,.04,.11)){
+     vergeBurst(x,z,vergeY(x),R()<.36);guardClutterStats.grass++;
+     if(R()<.62){randomLitter(x,z+.12,vergeY(x));guardClutterStats.litter++;}
+    }
+   }
+  }
+  // Both shop rows get folded vinyl umbrellas, in irregular small clusters.
+  if(p.kind==='shop'&&R()<.43&&frontage(p,'umbrella',20)&&R()<.31)frontage(p,'umbrella',21);
+ }
+ // The remaining open transverse bays keep the full clear river corridor.
+ // Use their outer side strips for bicycles, vending, plants and refuse.
+ // Park compact cars only in truly free rear service pockets beside the opening.
+ for(const p of streetParcels.filter(p=>p.side===-1&&p.kind==='river'&&active(p))){
+  seed=plantKey(p.x,0,p.z,1996384);
+  const R=plantRandom(seed),rp=riverPassages.find(r=>Math.abs(p.z-r.z)<.2);
+  if(!rp)continue;
+  for(const d of [-1,1]){
+   const z=p.z+d*(rp.w/2+.60);
+   const kind=R()<.46?'bike':R()<.62?'vending':'pot',a=specs[kind];
+   // Bicycle is parked lengthwise along x (perpendicular to the rail).
+   const hw=kind==='bike'?.94:a[0],hd=kind==='bike'?.25:a[1];
+   for(const x of [3.55,5.10,7.30,9.35]){
+    if(place(p,x,z,hw,hd,kind,kind==='bike'?0:Math.PI/2,a[2],true))break;
+   }
+   for(let j=0;j<3;j++){
+    const x=3.15+R()*7.0,zz=p.z+d*(rp.w/2+.48+R()*.30);
+    if(!isRiverPass(zz,.20)&&clearSpot(x,zz,.06,.06,.11)){
+     vergeBurst(x,zz,.024,R()<.55);guardClutterStats.grass++;
+     if(R()<.55){randomLitter(x,zz,.024);guardClutterStats.litter++;}
+    }
+   }
+  }
+  // Behind the adjoining populated bay, outside the transverse path.
+  const neighbors=streetParcels.filter(n=>n.side===-1&&n.kind!=='river'&&!n.introClosed&&Math.abs(n.z-p.z)===BAY&&active(n));
+  if(R()<.86)for(const n of neighbors){
+   const x=9.1,z=n.z;
+   // Reserve full sedan envelope, because the existing life mode can swap models.
+   const parked=place(n,x,z,.97,2.36,'parked-car',Math.PI/2,null,true);
+   if(parked){
+    parkingSlots.push({x,z,angle:Math.PI/2,modelIndex:R()<.55?6:7,id:parked.id,parentId:n.id});
+    guardClutterStats.cars++;break;
+   }
+  }
+ }
+ // After the original street furniture has been placed, use a new seed for
+ // selected utilities that spill onto the roadside. Keep the inner lane clear.
+ for(const p of streetParcels){
+  if(p.side!==-1||!active(p)||!['shop','storage'].includes(p.kind)||p.z>0&&p.z<32)continue;
+  seed=plantKey(p.x,0,p.z,1996385);
+  const R=plantRandom(seed),q=R();
+  // Household objects are accumulated locally, not installed at a common curb line.
+  // Empty bays alternate with small irregular clusters; preserve a traversable lane.
+  // Keep the normal frontage items; thin only the additional roadside utilities.
+  if(q>(p.z<0&&p.z>-65?.66:.48))continue;
+  const kinds=['washing-machine','street-ac','bucket','bag'],n=q<.23?2:1;
+  const anchor=(R()<.5?-1:1)*(.55+R()*.95);
+  for(let j=0;j<n;j++){
+   const kind=kinds[Math.floor(R()*kinds.length)],a=specs[kind];
+   const turn=(R()-.5)*(kind==='bag'||kind==='bucket'?.65:.38),
+         angle=Math.PI/2+turn,cs=Math.abs(Math.cos(turn)),sn=Math.abs(Math.sin(turn)),
+         hw=a[0]*cs+a[1]*sn,hd=a[1]*cs+a[0]*sn;
+   const dz0=anchor+(j===0?0:(j%2?1:-1)*(.55+R()*.65));
+   const offsets=[dz0,dz0+.34,dz0-.42,-anchor+(R()-.5)*.55,1.55,-1.55];
+   // Most utility items sit against the actual shop face, not the white line.
+   // Leave a minority slightly out in the street, with no common placement line.
+   const lo=.885+hw,hi=p.x-hw-.035;
+   if(hi<lo)continue;
+   const tucked=R()<.80;
+   const target=tucked?Math.max(lo,hi-(.015+R()*.15)):
+     Math.max(lo,hi-(.24+R()*.36));
+   const xs=[target,hi,Math.max(lo,hi-.11),Math.max(lo,hi-.23)];
+   // No fallback that pushes a tightly confined wall-side item into the road.
+   if(!tucked)xs.push(Math.max(lo,hi-.42));
+   let done=false;
+   for(const x of xs){
+    for(const dz of offsets){
+     if(place(p,x,p.z+dz,hw,hd,kind,angle,a[2],false,true)){done=true;break;}
+    }
+    if(done)break;
+   }
+  }
+ }
+ seed=saved;
+}
+window.koganechoGuardClutter={summary:()=>({...guardClutterStats,placements:guardClutterStats.placements.map(p=>({...p,b:p.b.slice()}))})};
+
+
+
+// A sparse selection of the already placed roadside utilities interrupts the
+// right-hand white line. Keep the total count and wall-side majority intact.
+const guardLineBreakStats={moved:0,positions:[]};
+{
+ const report=guardClutterStats.placements.filter(p=>p.road).sort((a,b)=>a.z-b.z);
+ const byId=new Map(extraProps.map(p=>[p.id,p]));
+ const records=new Map(identityRecords.map(r=>[r.id,r]));
+ const parts=new Map(identityParts.filter(p=>p.role==='base').map(p=>[p.id,p]));
+ const overlap=(a,b)=>a[0]<b[1]&&a[1]>b[0]&&a[2]<b[3]&&a[3]>b[2];
+ // Line at X=1.26, width 0.10m. A real object reaches beyond the near edge.
+ const cuts=report.filter(p=>p.b[0]<1.15).map(p=>p.z);
+ const R=plantRandom(19963812);
+ const candidates=report.filter(p=>p.b[0]>=1.15).map(p=>({p,tie:R()}));
+ while(cuts.length<14&&candidates.length){
+  // Fill the largest visible gaps first; prefer the dense introductory street
+  // mildly, rather than generating a regular every-N-metres rhythm.
+  const score=({p,tie})=>Math.min(35,...cuts.map(z=>Math.abs(z-p.z)))+(p.z<0&&p.z>-65?5:0)+tie*6;
+  candidates.sort((a,b)=>score(b)-score(a));
+  const {p}=candidates.shift(),prop=byId.get(p.id),rec=records.get(p.id),part=parts.get(p.id);
+  if(!prop||!rec||!part||!collision.includes(prop.b))continue;
+  const b=prop.b;
+  for(const edge of [1.02+R()*.085,1.10,.97]){
+   const dx=edge-b[0],next=[b[0]+dx,b[1]+dx,b[2],b[3]];
+   if(dx>=0||next[0]<.88||collision.some(c=>c!==b&&overlap(next,c)))continue;
+   const newX=prop.x+dx,oldY=prop.x>=1.30&&prop.x<=2?.064:.022,newY=newX>=1.30&&newX<=2?.064:.022;
+   for(const span of part.spans){
+    const v=batches[span.batch].v;
+    for(let i=span.start*11;i<(span.start+span.count)*11;i+=11){v[i]+=dx;v[i+1]+=newY-oldY;}
+   }
+   b[0]=next[0];b[1]=next[1];prop.x=newX;rec.x=newX;p.x=newX;
+   if(p.b!==b){p.b[0]=b[0];p.b[1]=b[1];}
+   guardLineBreakStats.moved++;guardLineBreakStats.positions.push(p.z);cuts.push(p.z);
+   break;
+  }
+ }
+}
+
+// Offset existing opposite-front household furniture without duplicating meshes.
+// Keep stable IDs and original material choices. Move mesh, collision and contact
+// patch as one unit, before chunking or per-lap variant processing.
+const oppositeSetbackStats={moved:0,forward:0,back:0,min:0,max:0};
+{
+ const eligible=new Set(['ac','sign','pot','bike','vending','extra-sign','tended-planter','bag','bucket','washing-machine','umbrella','street-ac','motorbike','shrub','managed-shrub']);
+ const parcels=new Map(streetParcels.filter(p=>p.side===1&&p.kind!=='gap').map(p=>[p.id,p]));
+ const records=new Map(identityRecords.map(r=>[r.id,r]));
+ const parts=new Map(identityParts.filter(p=>p.role==='base').map(p=>[p.id,p]));
+ const overlap=(a,b)=>a[0]<b[1]&&a[1]>b[0]&&a[2]<b[3]&&a[3]>b[2];
+ for(const p of [...propSlots,...extraProps]){
+  const parcel=parcels.get(p.parentId),r=records.get(p.id),part=parts.get(p.id);
+  if(!parcel||!r||!part||!eligible.has(p.kind)||p.x>=0||p.z> -5&&p.z<32||p.z<LOOP_A+14||p.z>LOOP_B-14||!collision.includes(p.b))continue;
+  const R=plantRandom(plantKey(p.x,0,p.z,1996389)),q=R(),b=p.b;
+  if(q<.17)continue; // some objects remain as installed
+  const desire=q<.47?-(.12+R()*.52):.13+R()*.58;
+  for(const dx of [desire,desire*.72,desire*.44,-desire*.5]){
+   if(Math.abs(dx)<.08)continue;
+   const next=[b[0]+dx,b[1]+dx,b[2],b[3]];
+   // Preserve the street's unbroken walking corridor and actual building clearances.
+   if(next[1]>-1.55||next[0]<parcel.x+.025||collision.some(c=>c!==b&&overlap(next,c)))continue;
+   const dy=vergeY(p.x+dx)-vergeY(p.x);
+   for(const span of part.spans){
+    const v=batches[span.batch].v;
+    for(let i=span.start*11;i<(span.start+span.count)*11;i+=11){v[i]+=dx;v[i+1]+=dy;}
+   }
+   b[0]=next[0];b[1]=next[1];p.x+=dx;r.x=p.x;
+   const report=guardClutterStats.placements.find(v=>v.id===p.id);if(report)report.x=p.x;
+   oppositeSetbackStats.moved++;oppositeSetbackStats[dx>0?'forward':'back']++;
+   oppositeSetbackStats.min=Math.min(oppositeSetbackStats.min,dx);
+   oppositeSetbackStats.max=Math.max(oppositeSetbackStats.max,dx);
+   break;
+  }
+ }
+}
+
+
+// Mixed domestic planting: individually tended old pots, larger tubs, low
+// flowerbeds, woody foliage and upright strap leaves. No new texture or draw pass.
+const domesticPlantStats={enlarged:0,added:0,left:0,right:0,line:0,forms:{}};
+function domesticCrown(R,y,h,form,spread=.29){
+ const greens=[[.23,.37,.16],[.32,.43,.22],[.39,.47,.25],[.26,.43,.24],[.48,.49,.27]];
+ const color=()=>greens[Math.floor(R()*greens.length)].map(v=>v*(.88+R()*.21));
+ if(form===0){
+  // Thin irregular woody branches, with leaf clusters at several heights.
+  const lean=(R()-.5)*.14,top=[lean,y+h,0];
+  beam([0,y,0],[lean*.6,y+h*.60,.035],.035,agedSteel,[.42,.38,.29]);
+  beam([lean*.6,y+h*.60,.035],top,.023,agedSteel,[.43,.39,.30]);
+  for(let k=0;k<8;k++){
+   const a=R()*6.283,r=spread*(.4+R()*.45),yy=y+h*(.36+R()*.58),
+    tip=[lean*.5+Math.cos(a)*r,yy,Math.sin(a)*r];
+   beam([lean*.4,Math.max(y,yy-h*.26),0],tip,.012,agedSteel,[.43,.39,.30]);
+   for(let j=0;j<8;j++){
+    const aa=a+(R()-.5)*3.6,ll=.075+R()*.10;
+    plantLeaf(tip[0]+(R()-.5)*.06,tip[1]+(R()-.5)*.10,tip[2]+(R()-.5)*.06,aa,ll,(R()-.45)*.12,.022+R()*.022,color(),1);
+   }
+  }
+ }else if(form===1){
+  // Long narrow leaves, like a potted dracaena / yucca; irregular rosettes.
+  const stem=h*.52;beam([0,y,0],[.035,y+stem,0],.037,agedSteel,[.45,.39,.29]);
+  for(let k=0;k<3;k++)for(let i=0;i<11;i++){
+   const a=i*6.283/11+k*1.2+(R()-.5)*.45;
+   plantLeaf(.035,y+stem+k*h*.115,0,a,spread*(.62+R()*.65),h*(.10+R()*.30)-(k===0?.13:0),.017+R()*.014,color(),0);
+  }
+ }else{
+  // Bushy mixed broadleaves, with a handful of flowering stems.
+  for(let k=0;k<5;k++){
+   const a=R()*6.283,xx=Math.cos(a)*spread*.40,zz=Math.sin(a)*spread*.40,yy=y+h*(.42+R()*.42);
+   beam([xx*.3,y,zz*.3],[xx,yy,zz],.014,agedSteel,[.34,.42,.22]);
+   for(let i=0;i<8;i++)plantLeaf(xx,yy-(R()*.16),zz,R()*6.283,.10+R()*.12,(R()-.30)*.18,.03+R()*.025,color(),1);
+   if(R()<.37){const fy=yy+.09;beam([xx,yy,zz],[xx,fy,zz],.009,solidLeaf,[.37,.45,.22]);for(let i=0;i<5;i++)plantLeaf(xx,fy,zz,i*1.256,.035,.01,.014,[.71,.51,.43],1);}
+  }
+ }
+}
+function bigDomesticPlanter(R,form){
+ const col=[[.51,.47,.40],[.35,.47,.45],[.66,.62,.54],[.51,.35,.26]][Math.floor(R()*4)];
+ let y;
+ if(form===0||form===1){
+  const H=.39+R()*.12,r=.25+R()*.04;
+  roundTube([0,.018,0],[0,H-.045,0],r*.69,r,potGrime,col,14);
+  roundTube([0,H-.065,0],[0,H,0],r+.018,r+.018,potGrime,col.map(v=>v*1.06),14);
+  cyl(0,H-.035,0,r*.87,.015,[.25,.23,.17],14);y=H-.02;
+  domesticCrown(R,y,form===0?.76+R()*.39:.69+R()*.36,form,.25);
+ }else{
+  const W=.81+R()*.10,D=.43,H=.30+R()*.12;
+  // Scuffed pale concrete trough, recessed soil, offset foliage not a hedge.
+  const m=R()<.55?concrete:potGrime;
+  box(0,.018,0,W,H-.045,D,m,col);
+  for(const d of [-1,1]){box(0,H-.055,d*(D/2-.02),W+.025,.065,.045,m,col.map(v=>v*1.05));box(d*W/2,H-.055,0,.045,.065,D,m,col);}
+  ground(0,0,W-.09,D-.09,plain,[.24,.22,.17],H-.04);
+  for(const xx of [-W*.25,W*.21]){const before=batches.map(m=>m.v.length);domesticCrown(R,H-.03,.44+R()*.34,2,.17);
+   for(let j=0;j<batches.length;j++)for(let i=before[j]||0;i<batches[j].v.length;i+=11)batches[j].v[i]+=xx;}
+ }
+}
+{
+ const parcels=new Map(streetParcels.map(p=>[p.id,p])),records=new Map(identityRecords.map(r=>[r.id,r])),
+  parts=new Map(identityParts.filter(p=>p.role==='base').map(p=>[p.id,p]));
+ const overlap=(a,b)=>a[0]<b[1]&&a[1]>b[0]&&a[2]<b[3]&&a[3]>b[2];
+ const occupied=new Set(),last={1:-1000,'-1':-1000};
+ // Break the repeated low-pot silhouettes. Select only one per shop, no new
+ // ground reservation unless the enlarged pot really fits.
+ for(const p of [...propSlots,...extraProps]){
+  const lot=parcels.get(p.parentId),r=records.get(p.id),part=parts.get(p.id);
+  if(!lot||!r||!part||!['pot','tended-planter'].includes(p.kind)||lot.kind==='gap'||lot.kind==='river'||occupied.has(lot.id)||Math.abs(p.z)<7||p.z>0&&p.z<32||p.z<LOOP_A+14||p.z>LOOP_B-14)continue;
+  const R=plantRandom(plantKey(p.x,0,p.z,19963813)),q=R();
+  if(q>.62)continue;
+  const b=p.b,k=1.25+R()*.19,ky=1.32+R()*.23;
+  const next=[p.x+(b[0]-p.x)*k,p.x+(b[1]-p.x)*k,p.z+(b[2]-p.z)*k,p.z+(b[3]-p.z)*k];
+  if(lot.side===1?next[1]>-1.55:next[0]<.885)continue;
+  if(collision.some(c=>c!==b&&overlap(next,c)))continue;
+  const y=vergeY(p.x);
+  for(const span of part.spans){
+   const a=batches[span.batch].v;
+   for(let i=span.start*11;i<(span.start+span.count)*11;i+=11){a[i]=p.x+(a[i]-p.x)*k;a[i+1]=y+(a[i+1]-y)*ky;a[i+2]=p.z+(a[i+2]-p.z)*k;}
+  }
+  for(let i=0;i<4;i++)b[i]=next[i];
+  const before=captureGeometry(),form=Math.floor(R()*3);
+  rotatedProp(p.x,p.z,0,y,()=>domesticCrown(R,.22*ky,.45+R()*.55,form,.18));
+  identityPart(p.id,'base',before);occupied.add(lot.id);domesticPlantStats.enlarged++;
+  domesticPlantStats.forms[form]=(domesticPlantStats.forms[form]||0)+1;
+ }
+ // Additional large containers dispersed across BOTH sides. Prefer the edge
+ // of a facade, not its doorway; some overlap the painted white line.
+ for(const lot of [...streetParcels].sort((a,b)=>a.z-b.z)){
+  if(!['shop','house','rear'].includes(lot.kind)||occupied.has(lot.id)||lot.z<LOOP_A+14||lot.z>LOOP_B-14||Math.abs(lot.z)<7||lot.z>0&&lot.z<32||lot.z-last[lot.side]<9)continue;
+  const R=plantRandom(plantKey(lot.x,0,lot.z,19963814));
+  if(R()>(lot.z<0&&lot.z>-65?.70:.38))continue;
+  const form=Math.floor(R()*3),hw=form===2?.29:.32,hd=form===2?.49:.32,side=lot.side,edge=side===1?-2.12:1.26;
+  const angle=side===1?-Math.PI/2:Math.PI/2;
+  const xs=[edge+side*(R()*.13-.06),edge-side*.20,lot.x+side*(hw+.27)],ds=[-.35,.35,-.23,.23];
+  if(R()<.5)ds.reverse();
+  let placed=false;
+  for(const x of xs){
+   for(const d of ds){
+    const z=lot.z+d*lot.w,b=[x-hw,x+hw,z-hd,z+hd];
+    if(Math.abs(d*lot.w)+hd>lot.w/2-.05||(side===1?b[1]>-1.55||b[0]<lot.x:b[0]<.885||b[1]>lot.x)||side===-1&&isRiverPass(z,hd+.20)||collision.some(c=>overlap(b,c)))continue;
+    const before=captureGeometry(),y=vergeY(x);rotatedProp(x,z,angle,y,()=>bigDomesticPlanter(R,form));
+    contactPatch(x,z,hw+.07,hd+.07,.60,y+.005);collision.push(b);
+    const p={x,z,kind:'large-planter',b,parentId:lot.id};extraProps.push(p);registerProp(p,'domestic-plant',before);
+    domesticPlantStats.added++;domesticPlantStats[side===1?'left':'right']++;
+    if(b[0]<edge-.025&&b[1]>edge+.025)domesticPlantStats.line++;
+    domesticPlantStats.forms[form]=(domesticPlantStats.forms[form]||0)+1;
+    last[side]=lot.z;placed=true;break;
+   }
+   if(placed)break;
+  }
+ }
+}
+
 // Original municipal/utility ironwork, following the narrow street network.
 const streetUtilityStats={manholes:0,meters:0,drains:0,repairs:0};
 {
@@ -3652,7 +4361,7 @@ function drawOpaquePass(kind){
    let found=null;
    const xs=p.kind==='gap'?[-7.2,-8.6,-5.6]:[p.x+.63,-3.24,p.x+.76],d=Math.min(.86,p.w*.29);
    for(const x of xs){for(const dz of [q<.5?-d:d,q<.5?d:-d,0]){
-    const z=p.z+dz,b=[x-.25,x+.25,z-.28,z+.28];
+    const z=p.z+dz,b=q>=.82?[x-.33,x+.33,z-.33,z+.33]:[x-.25,x+.25,z-.28,z+.28];
     if(b[1]>-2.95||[...collision,...accepted].some(c=>b[0]-.05<c[1]&&b[1]+.05>c[0]&&b[2]-.05<c[3]&&b[3]+.05>c[2]))continue;
     found={x,z,b};break;
    }if(found)break;}
@@ -3769,7 +4478,7 @@ function drawOpaquePass(kind){
   for(const b of part.colliders)if((identityLiveColliders.has(b)&&role!==3)||role===2)shapeColliders.set(b,entry);
  }
  // For individual life traces, preserve the lower parcel bits, then add a compact stable mask.
- const lifeKinds=new Set(['sign','vending','pot','bike','extra-sign','motorbike','vending-group','bike-group','bike-edge','tended-planter','bag','bucket','washing-machine','laundry-rack','parked-car']);
+ const lifeKinds=new Set(['sign','vending','pot','bike','extra-sign','motorbike','vending-group','bike-group','bike-edge','tended-planter','bag','bucket','washing-machine','laundry-rack','parked-car','umbrella','street-ac','large-planter']);
  function hashLife(id){let h=2166136261;for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619);return 1+((h>>>0)%31);}
  for(const r of identityRecords){
   if(r.group!=='prop'||!r.parentId||r.locked||!lifeKinds.has(r.kind))continue;
