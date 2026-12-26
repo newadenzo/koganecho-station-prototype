@@ -1,10 +1,10 @@
 # 黄金町 1996 — IDIOLECT
 
-## 現行制作版・公開版：v0.38.13-audio18（環境音響・作者校了）
+## 現行制作版・公開版：v0.38.13-audio18.1（環境音響リリース1.1）
 
-2026-12-26 作者校了・公開承認。映像・空間の基準はv0.38.13。
+2026-12-26 環境音響校了版audio18の公開承認後、iPhoneで報告された列車音の途切れに対する管理修正。映像・空間の基準はv0.38.13。
 - [作品を鑑賞する](https://newadenzo.github.io/koganecho-station-prototype/)
-- [環境音響校了版の固定URL](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.38.13-audio18/)
+- [リリース1.1固定URL](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.38.13-audio18.1/)\n- 列車音：3編成のアクティブHRTF上限を維持、切替の優先度ヒステリシス、仮想再生位相、発車音の継続位置を実装。iPhone実機の改善確認は未完了。\n- [環境音響校了版の固定URL](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.38.13-audio18/)
 - [旧公開版 v0.38.13（音響なし）](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.38.13/)
 - [旧公開版 v0.37.2](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.37.2/)
 - [旧公開版 v0.35.7](https://newadenzo.github.io/koganecho-station-prototype/archive/v0.35.7/)

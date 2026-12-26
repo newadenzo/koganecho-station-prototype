@@ -6003,6 +6003,39 @@ const k96Audio=(()=>{
 
  // Railway observes the continuous unwrapped rail simulation; unlike cars, a train is never copied at tile seams.
  const railVoices=new Map(), railRecords=new Map(), railRetiring=new Set(), MAX_RAIL_VOICES=3;
+ // Release 1.1: virtual transport per physical train; the audible HRTF budget stays at three.
+ // AudioContext time follows the rendered buffer, including the exponential pitch glide.
+ const MAX_RAIL_GRAPH=4; // three active HRTFs plus one short overlap during handoff
+ const railContinuity={starts:0,resumes:0,retires:0,inverterResumes:0,peak:0,graphPeak:0,maxTickGapMs:0};
+ let railLastTick=null;
+ function railPhaseHash(id,salt){
+  let h=(id^salt)>>>0;h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);
+  return ((h^(h>>>16))>>>0)/4294967296;
+ }
+ function railRate(t,rec){return clamp((.72+.016*Math.max(0,t.v))*rec.base,.70,1.13);}
+ function railRecord(t,now,rollDuration){
+  const base=.95+railPhaseHash(t.id,0x6b961226)*.10;
+  const rec={departStop:null,passCounted:false,singing:singingInverter(t),base,rollPhase:railPhaseHash(t.id,0x19961226)*rollDuration,rollAt:now,rollRate:1,rollTarget:1,heard:false,event:null};
+  rec.rollRate=rec.rollTarget=railRate(t,rec);
+  return rec;
+ }
+ function advanceRailPhase(t,rec,now,duration){
+  const dt=Math.max(0,now-rec.rollAt),decay=Math.exp(-dt/.20);
+  rec.rollPhase=(rec.rollPhase+rec.rollTarget*dt+(rec.rollRate-rec.rollTarget)*.20*(1-decay))%duration;
+  rec.rollRate=rec.rollTarget+(rec.rollRate-rec.rollTarget)*decay;
+  rec.rollAt=now;rec.rollTarget=railRate(t,rec);
+ }
+ function observeDeparture(t,rec,frac,now,period,buffer){
+  const previousStop=t.stop-t.dir*period,progress=(t.z-previousStop)*t.dir;
+  const departure=t.local&&t.state==='run'&&t.v>.04&&t.v<8.5&&progress>=-.12&&progress<33;
+  if(!departure||rec.departStop===t.stop)return;
+  const elapsed=Math.max(0,Math.sqrt(2*Math.max(0,progress)/.86));
+  if(elapsed>=8.3)return;
+  rec.departStop=t.stop;
+  if(!rec.singing){rec.event=null;meters.railInverterSkipped++;return;}
+  if(!buffer||elapsed>=buffer.duration-.2){rec.event=null;return;}
+  rec.event={stop:t.stop,startAt:now-elapsed,endAt:now-elapsed+buffer.duration,index:null,heard:false};
+ }
  // Treat this as a rolling-stock trait: about half of individual trains have the singing drive.
  // Audio-only ID hash: stable across station stops, audio toggles and visual random sequences.
  function singingInverter(t){let h=(t.id^0x19961224)>>>0;h=Math.imul(h^(h>>>16),0x7feb352d);h=Math.imul(h^(h>>>15),0x846ca68b);return ((h^(h>>>16))>>>0)<0x80000000;}
@@ -6019,7 +6052,7 @@ const k96Audio=(()=>{
   else if(p.setPosition)p.setPosition(right,rise,-forward);
   else if(p.pan)setGain(p.pan,clamp(right/Math.max(3,Math.hypot(dx,dz,rise)),-.96,.96),.12);
  }
- function newRailVoice(t){
+ function newRailVoice(t,rec){
   const b=buffers.get('train_roll');if(!b)return null;
   const src=ac.createBufferSource(),roll=ac.createGain(),lp=ac.createBiquadFilter(),pos=railPanner(),rumbleLP=ac.createBiquadFilter(),rumble=ac.createGain(),invLP=ac.createBiquadFilter(),invGain=ac.createGain(),invTone=ac.createBiquadFilter(),invDirect=ac.createGain(),out=ac.createGain();
   src.buffer=b;src.loop=true;roll.gain.value=rumble.gain.value=invGain.gain.value=0;out.gain.value=1;
@@ -6043,41 +6076,56 @@ const k96Audio=(()=>{
    }
   }
   out.connect(railBus);
-  src.start(0,randAudio()*b.duration);
-  const r={src,roll,lp,pos,rumbleLP,rumble,invLP,invGain,invTone,invDirect,reflectionNodes,out,inv:null,invIndex:0,base:.95+randAudio()*.10};
-  railVoices.set(t,r);return r;
+  src.playbackRate.value=rec.rollRate;src.start(0,rec.rollPhase);
+  const r={src,roll,lp,pos,rumbleLP,rumble,invLP,invGain,invTone,invDirect,reflectionNodes,out,inv:null,invIndex:0,invEvent:null};
+  if(rec.heard){railContinuity.resumes++;out.gain.value=0;setGain(out.gain,1,.12);}
+  else{rec.heard=true;railContinuity.starts++;}
+  railVoices.set(t,r);railContinuity.peak=Math.max(railContinuity.peak,railVoices.size);railContinuity.graphPeak=Math.max(railContinuity.graphPeak,railVoices.size+railRetiring.size);return r;
  }
  function retireRail(t,r){
-  railVoices.delete(t);railRetiring.add(r);setGain(r.out.gain,0,.065);const stopAt=ac.currentTime+.24;
+  railVoices.delete(t);railRetiring.add(r);railContinuity.retires++;setGain(r.out.gain,0,.065);const stopAt=ac.currentTime+.24;
   if(r.inv){try{r.inv.stop(stopAt);}catch{}}
   r.src.onended=()=>{railRetiring.delete(r);for(const n of [r.src,r.roll,r.lp,r.pos,r.rumbleLP,r.rumble,r.invLP,r.invGain,r.invTone,r.invDirect,...r.reflectionNodes,r.out])try{n.disconnect();}catch{}};
   try{r.src.stop(stopAt);}catch{r.src.onended();}
  }
- function startInverter(t,r,offset,frac){
-  const b=buffers.get('train_inverter');if(!b||offset>=b.duration-.2||r.inv)return false;
+ function startInverter(t,r,event,now,frac){
+  const b=buffers.get('train_inverter'),offset=Math.max(0,now-event.startAt);
+  if(!b||offset>=b.duration-.2||r.inv||r.invEvent===event)return false;
   const src=ac.createBufferSource();src.buffer=b;src.connect(r.invLP);
-  // Pick a real modeled motor car, and keep that same car for the entire departure event.
-  const lastMotor=Math.max(1,2*Math.floor((t.cars-3)/2)+1);
-  r.invIndex=clamp(2*Math.round((frac-1)/2)+1,1,lastMotor);
-  r.inv=src;src.onended=()=>{if(r.inv===src)r.inv=null;src.disconnect();};
-  src.start(0,Math.max(0,offset));meters.railDepartures++;meters.lastRailEvent='inverter';return true;
+  if(event.index===null){const lastMotor=Math.max(1,2*Math.floor((t.cars-3)/2)+1);event.index=clamp(2*Math.round((frac-1)/2)+1,1,lastMotor);}
+  r.invIndex=event.index;r.invEvent=event;r.inv=src;
+  src.onended=()=>{if(r.inv===src)r.inv=null;src.disconnect();};
+  src.start(0,offset);
+  if(event.heard)railContinuity.inverterResumes++;else{event.heard=true;meters.railDepartures++;}
+  meters.lastRailEvent='inverter';return true;
  }
  function updateRail(cx,cz,heading,period,offsetX,railList,observerZ,pose,spacing,rise){
   if(!railList||!pose||!railBus)return;
-  const live=new Set(railList),candidates=[];
+  const live=new Set(railList),candidates=[],now=ac.currentTime;
+  const rollBuffer=buffers.get('train_roll'),invBuffer=buffers.get('train_inverter');
+  if(!rollBuffer)return;
+  if(railLastTick!==null)railContinuity.maxTickGapMs=Math.max(railContinuity.maxTickGapMs,Math.round((now-railLastTick)*1000));
+  railLastTick=now;
   for(const t of railRecords.keys())if(!live.has(t))railRecords.delete(t);
   for(const t of railList){
-   let rec=railRecords.get(t);if(!rec){rec={departStop:null,passCounted:false,singing:singingInverter(t)};railRecords.set(t,rec);}
+   let rec=railRecords.get(t);if(!rec){rec=railRecord(t,now,rollBuffer.duration);railRecords.set(t,rec);}
+   advanceRailPhase(t,rec,now,rollBuffer.duration);
    const frac=clamp((t.z-observerZ)*t.dir/spacing,-.49,t.cars-1+.49),p=pose(t,frac);
    const dx=p.p[0]+p.k*offsetX-cx,dz=p.p[1]+p.k*period-cz,d=Math.hypot(dx,dz,rise);
-   if(d>(railVoices.has(t)?87:82))continue;
-   candidates.push({t,rec,frac,dx,dz,d,score:d-(railVoices.has(t)?4:0)});
+   observeDeparture(t,rec,frac,now,period,invBuffer);
+   if(rec.event&&now>=rec.event.endAt)rec.event=null;
+   const existing=railVoices.get(t);
+   if(d>(existing?87:82))continue;
+   // Keep an already audible train unless another clearly wins. An ongoing
+   // departure phrase gets a stronger priority only while within audible range.
+   const hold=existing?12+(existing.inv&&d<62?12:0):0;
+   candidates.push({t,rec,frac,dx,dz,d,score:d-hold});
   }
   candidates.sort((a,b)=>a.score-b.score);const best=candidates.slice(0,MAX_RAIL_VOICES),keep=new Set(best.map(o=>o.t));
   for(const [t,r] of railVoices)if(!keep.has(t))retireRail(t,r);
   const near=[];
   for(const {t,rec,frac,dx,dz,d} of best){
-   let r=railVoices.get(t);if(!r){if(railRetiring.size>=MAX_RAIL_VOICES)continue;r=newRailVoice(t);}if(!r)continue;
+   let r=railVoices.get(t);if(!r){if(railVoices.size+railRetiring.size>=MAX_RAIL_GRAPH)continue;r=newRailVoice(t,rec);}if(!r)continue;
    const v=Math.max(0,t.v),motion=t.state==='dwell'?0:smooth((v-.1)/3.2)*(.56+.44*clamp(v/18));
    const attenuation=(1-smooth((d-49)/33))/(1+Math.pow(d/14.5,1.62));
    const spread=1/(1+Math.pow(Math.abs(dx)/21,1.5));
@@ -6086,17 +6134,12 @@ const k96Audio=(()=>{
    setGain(r.roll.gain,amount*1.06,.16);
    setGain(r.lp.frequency,clamp(6500/(1+d*.052),850,5700),.18);
    // Rolling texture is pitch-adjusted by actual travel speed; the body envelope follows train length, not a recording timer.
-   setGain(r.src.playbackRate,clamp((.72+.016*v)*r.base,.70,1.13),.20);
+   setGain(r.src.playbackRate,rec.rollTarget,.20);
    const under=1-smooth(Math.abs(dx)/14);
    setGain(r.rumble.gain,motion*attenuation*under*.43,.22);
-   // Actual station departure: next stop advances by one period on departure. Derive elapsed movement from previous stop.
-   const previousStop=t.stop-t.dir*period,progress=(t.z-previousStop)*t.dir;
-   const departure=t.local&&t.state==='run'&&v>.04&&v<8.5&&progress>=-.12&&progress<33;
-   if(departure&&rec.departStop!==t.stop&&!r.inv){
-    const elapsed=Math.max(0,Math.sqrt(2*Math.max(0,progress)/.86));
-    if(!rec.singing){rec.departStop=t.stop;meters.railInverterSkipped++;}
-    else if(elapsed<8.3&&startInverter(t,r,elapsed,frac))rec.departStop=t.stop;
-   }
+   // The departure event belongs to the train, not the HRTF voice. A voice
+   // reacquired during an existing phrase fades in at its continuous position.
+   if(rec.event&&!r.inv)startInverter(t,r,rec.event,now,frac);
    if(r.inv){
     const ip=pose(t,r.invIndex),ix=ip.p[0]+ip.k*offsetX-cx,iz=ip.p[1]+ip.k*period-cz,dist=Math.hypot(ix,iz,rise);
     // Preserve actual motor-car distance for attenuation, but render sound radiated by the
@@ -6117,6 +6160,7 @@ const k96Audio=(()=>{
    near.push({id:t.id,state:t.state,v:+v.toFixed(1),cars:t.cars,d:+d.toFixed(1),dx:+dx.toFixed(1),dz:+dz.toFixed(1),gain:+amount.toFixed(4),under:+under.toFixed(2),inverter:!!r.inv,singing:rec.singing});
   }
   meters.rail=near;meters.railVoices=railVoices.size;meters.railRetiring=railRetiring.size;
+  meters.railVirtual=railRecords.size;meters.railContinuity={...railContinuity};
  }
 
  // Authored fixed acoustic signals, with no change to actual signal or train simulation.
@@ -6503,7 +6547,7 @@ const k96Audio=(()=>{
  }
  async function toggle(){
   if(!Audio){btn.textContent='音 非対応';return;}
-  if(enabled){enabled=false;++epoch;setGain(master.gain,0,.055);for(const v of voices){try{v.stop();}catch{}}voices.clear();for(const [c,t] of trafficVoices)disposeVoice(c,t);meters.traffic=[];meters.trafficVoices=0;for(const [t,r] of railVoices)retireRail(t,r);railRecords.clear();meters.rail=[];meters.railVoices=0;for(const v of crossingVoices.values())retireSignal(v);crossingVoices.clear();for(const v of stationBells.values())retireSignal(v);stationBells.clear();bellKeys.clear();clearLife();clearLampSounds();clearBirds();meters.crossingSpeakers=0;meters.crossingGreen=false;meters.crossingPhase="red";meters.activeBells=0;
+  if(enabled){enabled=false;++epoch;setGain(master.gain,0,.055);for(const v of voices){try{v.stop();}catch{}}voices.clear();for(const [c,t] of trafficVoices)disposeVoice(c,t);meters.traffic=[];meters.trafficVoices=0;for(const [t,r] of railVoices)retireRail(t,r);railRecords.clear();railLastTick=null;meters.rail=[];meters.railVirtual=0;meters.railVoices=0;for(const v of crossingVoices.values())retireSignal(v);crossingVoices.clear();for(const v of stationBells.values())retireSignal(v);stationBells.clear();bellKeys.clear();clearLife();clearLampSounds();clearBirds();meters.crossingSpeakers=0;meters.crossingGreen=false;meters.crossingPhase="red";meters.activeBells=0;
    const e=epoch;setTimeout(()=>{if(!enabled&&e===epoch&&ac.state==='running')ac.suspend().catch(()=>{});},260);audioText();btn.blur();return;}
   const e=++epoch;loading=true;audioText();
   try{if(!ac)init();await ac.resume();await prepare();if(e!==epoch)return;enabled=true;setGain(master.gain,.94,.16);}
