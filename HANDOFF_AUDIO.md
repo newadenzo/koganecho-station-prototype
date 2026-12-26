@@ -1,3 +1,17 @@
+# IDIOLECT — 黄金町1996／環境音響リリース1.1 追補
+
+2026-12-26 JST／制作・公開基準は **v0.38.13-audio18.1**。作者の公開更新指示によるiPhone列車音対策。前版audio18は作者校了原本として固定保存。
+
+- `index.html` と `archive/v0.38.13-audio18.1/index.html` が同一。8,899,540 bytes、SHA-256 `42e8d8326ebe7c60074c9ac9e3b40943ccb9f01611e13c2c9ffe41b31b71112c`、Git blob `9cf5982248fa67b31dd186f93749b6b23c8d83ef`。
+- 列車ごとにAudioContext時刻に基づく仮想走行音位相／発車イベントを管理。3編成のアクティブ音源＋交替時の短時間重複1を上限とし、優先度のヒステリシスで入替を抑制。音源・音色・定位は従来を維持。
+- `window.koganechoAudio.snapshot()` の `railContinuity`（starts/resumes/retires/inverterResumes/peak/graphPeak/maxTickGapMs）と `railVirtual` を診断に使用。最大tick間隔はメインスレッド更新間隔でありDSP音切れそのものではない。
+- モック検証済み、iPhone実機での再評価は未完了。全音が途切れる場合はDSP・描画負荷を別途測定。既存環境音の音質を予防的に落とさない。
+- デモモード・天候自動、生成シンセ未統合。次はフェーズ7、公開開発版は個別承認。
+
+以下は旧版の申し送り。最新基準は上記を優先。
+
+---
+
 # IDIOLECT — 黄金町1996／音響校了・次工程への追加申し送り
 
 2026-12-26 JST／**v0.38.13-audio18 作者校了・公開承認済み**。
