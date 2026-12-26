@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<title>ヌード黄金 試作6号b</title>
+<meta name="claude:search" content="ヌード黄金。曲「黄金町 1996」を鳴らし続ける自動生成シンセの試作。下からドローン、オルガン、サブベース、空気、鉄骨、ダブのスタブ、エレピ、遠くのラッパの8段が約15秒ごとに積み上がって崩れる、4分でひと回りの自動生成の曲。木炭で描いた段々の断面図をさわると好きな場所へ飛べて、段ごとのソロと消音、曲を止めずに型と音色を引き直すボタン、種の数字の打ち込みができる。段ごとにコーラスやフランジャーの掛かりが揺らぎ、入切できる。画面を消しても鳴らし続ける方法を2つから選べる。Generative dub techno, ambient, modal, Web Audio synthesis.">
+<style>
+  :root{color-scheme:dark;--bg:#1b1a19;--pit:#131211;--ash:#e4ddd0;--dust:#9d968a;--line:#3b3733;--lead:#e85a30}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ash);font:16px/1.5 "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP","Noto Sans JP",sans-serif;overflow-x:clip}
+  main{max-width:860px;margin:0 auto;padding:14px 14px 28px}
+  h1{margin:0;font:600 32px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif}
+  h1 small{font-size:15px;font-weight:600;margin-left:8px;color:var(--dust);white-space:nowrap}
+  #now{margin:6px 0 10px;font-size:15px}
+  #dan{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:8px;--row:44px}
+  #zu{grid-row:1;grid-column:1;width:100%;height:calc(var(--row)*8 + 26px);display:block;touch-action:pan-y;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #te{grid-row:1;grid-column:2;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:var(--row);column-gap:4px;align-content:start}
+  button,input{font:inherit;color:inherit;border-radius:3px;border:1px solid var(--line);background:none;min-height:44px}
+  button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;padding:0 14px;white-space:nowrap}
+  #te button{padding:0;font-size:13px;min-height:0;height:38px;align-self:center;color:var(--dust)}
+  #te button[aria-pressed=true]{background:var(--ash);color:var(--pit);border-color:var(--ash);font-weight:600}
+  :focus-visible{outline:2px solid var(--lead);outline-offset:2px}
+  #un{display:flex;align-items:center;gap:14px;margin:12px 0}
+  #play{background:var(--lead);border-color:var(--lead);color:#17100d;font-weight:700;font-size:19px;min-height:58px;width:132px}
+  #time{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;font-weight:600}
+  #time small{font-size:14px;color:var(--dust);font-weight:400}
+  #next{margin-left:auto}
+  #dice{width:100%;min-height:56px;margin:0 0 12px;font-size:18px;font-weight:600;border-color:var(--ash)}
+  #dice:active{background:var(--ash);color:var(--pit)}
+  #veil,#swirl{font-size:15px;color:var(--dust);padding:0 11px}
+  #veil[aria-pressed=true],#swirl[aria-pressed=true]{color:var(--ash);border-color:var(--dust)}
+  #yoko{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+  #gl{font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+  #bg{border-top:1px solid var(--line);margin:0 0 14px;padding:12px 0 0}
+  #bg h2{margin:0 0 8px;font-size:15px;font-weight:600}
+  #way{display:grid;grid-template-columns:1fr 1fr}
+  #way button{padding:0 6px;font-size:15px}
+  #way button:first-child{border-radius:3px 0 0 3px}#way button:last-child{border-radius:0 3px 3px 0;border-left:0}
+  #way button[aria-pressed=true]{background:var(--ash);color:var(--pit);border-color:var(--ash);font-weight:600}
+  #how,#log{margin:8px 0 0;font-size:14px;max-width:44em;font-variant-numeric:tabular-nums}
+  #how{min-height:3em}#log{color:var(--dust)}#log:empty{display:none}
+  button:disabled{opacity:.35;cursor:default}
+  form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  form label{font-size:15px}form button{padding:0 11px;font-size:15px}
+  #seed{width:86px;padding:0 10px;background:var(--pit);font-variant-numeric:tabular-nums}
+  #msg{margin:12px 0 0;color:var(--dust);font-size:14px;max-width:44em}
+  @media(min-width:700px){#dan{--row:52px;grid-template-columns:minmax(0,1fr) 120px}main{padding-top:28px}h1{font-size:44px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>ヌード黄金 <small>試作6号b</small></h1>
+  <p id="now" aria-live="polite"></p>
+  <div id="dan">
+    <canvas id="zu" tabindex="0" role="slider" aria-label="一周の中の位置" aria-valuemin="0" aria-valuemax="240" aria-valuenow="0"></canvas>
+    <div id="te"></div>
+  </div>
+  <div id="un">
+    <button id="play" type="button">鳴らす</button>
+    <div id="time">0:00 <small>/ 4:00</small></div>
+    <button id="next" type="button">次の周へ</button>
+  </div>
+  <button id="dice" type="button">型と音色を引き直す</button>
+  <div id="yoko"><button id="veil" type="button" aria-pressed="true">全体のディレイ：入</button><button id="swirl" type="button" aria-pressed="true">段の揺らぎ：入</button><span id="gl"></span></div>
+  <div id="bg">
+    <h2 id="bgt">画面を消しても鳴らす方法</h2>
+    <div id="way" role="group" aria-labelledby="bgt"><button type="button" value="live" aria-pressed="true">その場で合成</button><button type="button" value="tape" aria-pressed="false">先に書き出す</button></div>
+    <p id="how" aria-live="off"></p>
+    <p id="log" aria-live="polite"></p>
+  </div>
+  <form id="f">
+    <label for="seed">種</label>
+    <input id="seed" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off">
+    <button type="submit">この種で鳴らす</button>
+  </form>
+  <p id="msg">「型と音色を引き直す」は、今の場所のまま、音階と全段を入れ替えます。各段の右の文字が、型の番号と音色の名前です。図をさわると、そこへ飛びます。ソロにした段は、まだ開いていない場所でも聴けます。</p>
+</main>
+<script>
+"use strict";
+/* =====================================================================
+   ヌード黄金  試作6号b（曲：黄金町 1996）
+   下から順に8段の音が積み上がり、てっぺん(ワープ点)で折り返して崩れる。
+   一周240秒。周回ごとに種からモードとパターンを引き直す。
+   音は全部その場で合成。音声ファイルも外部通信もなし。
+
+   2号：曲を止めずに引き直すボタン
+   3号：全段の音色が周ごとに変わる／風を下げた／段ごとの自動ダブ／全体の薄いディレイ／
+        不穏さを抜いて哀愁へ（音階から F と B♭ を外し、オルガンの和音、5度、足取りの拍、鉄骨の調律）
+   4号：風がゆっくり出入り／各段の音量とフィルタのうねり／出来事で鳴るグリッチ（なし・たまに・暴れるが10秒ごとに勝手に変わる）
+        キックは基本64、30秒ごとの引き直しでたまに128
+        種が同じなら、型と音色は3号と同じ
+   5号：明るい音階「灯」と「萌」を足して、周ごとに4つから引く。引き直しボタンも音階ごと引き直す
+        プチ・飛び・粒のノイズを足した。量は 0章の NOISE で変わる。4号で鳴ってへんかったグリッチも直した
+        種が同じなら、型・音色・グリッチの強さ・キックは4号と同じ
+   5号b：音は5号のまま。iPhone で画面を消しても鳴り続けるように、方法を2つ入れた（5.5）
+   6号：一周を240秒(64小節)に。増えた30秒は、8段とも鳴っとるてっぺんに足した。全体のディレイを深くした
+        段ごとに、掛かりが揺らぐエフェクトを足した（0章の SWIRL）。たまにこだまのこだまが膨らむハレーションも起きる（FLARE）。種が同じなら、型と音色と音階は5号と同じ
+   6号b：「その場で合成」のとき、前の周で伸びとった音やこだまが次の周の頭に漏れとったのを直した。種が同じなら中身は6号と同じ
+
+   構成
+     0. 曲           この曲だけの値。速さ、長さ、根音、音階、譜面、音色、エフェクトの割り振りと量。別の企画ではここを差し替える
+     1. 時計と位置   位置0..1 → 何段開くか（歩きに差し替えるときはここ）
+     2. 種と抽選     モードと各段のパターン番号
+     3. 化ける場所   グリッチ、ノイズ、ハレーションがいつ起きるか
+     4. Engine       音源。画面のことは何も知らん
+     5. 進行         時間で歩く人。先読みの予約と周回
+     5.5 画面を消しても鳴らす  無音を添えて流す／先に書き出して流す
+     6. 画面         木炭の断面図とボタン
+   ===================================================================== */
+
+/* ---------- 0. 曲 ----------
+   この曲だけの値は、全部ここに置く。別の企画で使うときは、この章を差し替える。
+   下の 1〜6 は共通の仕組みで、曲のことはここから読む */
+const BPM = 64;                         // 15秒 = ちょうど4小節
+const LAP_BARS = 64;                    // 1周の小節数。64小節で240秒
+const CLIMB = 105;                      // 駅からてっぺんまで登る秒数。残りの30秒は、てっぺんで8段とも鳴らしたまま歩く
+const ORIGIN = 2;                       // ループの頭は2小節目。段が開く瞬間とループの頭が揃う
+const A1 = 55;                          // 根音。ドローンの高さ(Hz)。ほかの段は全部ここから数える
+const NAMES = ["ドローン", "オルガン", "サブベース", "空気", "鉄骨", "ダブのスタブ", "濁ったエレピ", "遠くのラッパ"];
+
+/* 周の音階。根音はどっちもA。2号のエオリアン／フリジアンは、FとB♭が EとAに半音でぶつかって不穏やったので外した。
+   哀 = A B C D E G   遠 = A B D E G（3度が無いので、悲しいとも明るいとも言わん）。違いは C が鳴るかどうかだけ。
+   灯 = A B C♯ E G（長3度の明かりに、ブルースの♭7）   萌 = A B C♯ E F♯（半音も三全音も無い、いちばん素直に明るい並び）
+   譜面は音階の番号で書いてあるので、無い音は隣へ読み替える：5番目(F)は6番目と同じ、遠の2番目(C)はB、灯と萌の3番目(D)はC♯ */
+const MODES = {
+  sorrow: { name: "哀", note: "Cが鳴る", scale: [0, 2, 3, 5, 7, 10, 10] },
+  far:    { name: "遠", note: "Cを抜く", scale: [0, 2, 2, 5, 7, 10, 10] },
+  lamp:   { name: "灯", note: "C♯が鳴る", scale: [0, 2, 4, 4, 7, 10, 10], bright: true },
+  bud:    { name: "萌", note: "C♯とF♯が鳴る", scale: [0, 2, 4, 4, 7, 9, 9], bright: true },
+  phrygian: { name: "フリジアン", note: "2度はB♭", scale: [0, 1, 3, 5, 7, 8, 10] }   // 今は使ってへん。怖い周が欲しなったら drawLap に戻す
+};
+
+const MIX = {                 // level=段の音量  dry=直接音  send=ガード下の響きへ送る量
+  level: [0.115, 0.15, 0.16, 0.09, 0.20, 0.66, 0.34, 1.40],
+  dry:   [1.00, 0.75, 1.00, 0.80, 0.55, 0.75, 0.70, 0.40],
+  send:  [0.10, 0.40, 0.03, 0.35, 0.75, 0.45, 0.55, 1.00]
+};
+const VEIL = 0.20, VEIL_BACK = 0.46;    // 全体のディレイの量と、こだまが戻ってくる割合。5号までは .13 と .30
+
+/* --- 譜面 ---
+   時間の単位は16分音符（1小節=16）。bars がループの長さで、わざと揃えてへん。
+   音の高さは音階の何番目か：0=A 1=2度(B/B♭) 2=C 3=D 4=E 5=F 6=G、7で1オクターブ上、マイナスは下 */
+
+/* 2段目 オルガン [始まり, 長さ, 哀, 遠, 灯, 萌]  ドローンの上で最初に聞こえる音なので、開いた柔らかい重ね方で。
+   灯と萌は、開いてすぐ C♯(2 か -5) が聞こえるようにしてある。これが周の明るさを決める */
+const ORGAN = [
+  { bars: 8,  ev: [[0,56,[-5,-1,1],[-4,-1,1],[-3,1,2],[-5,-1,1]], [64,54,[-3,1,3],[-3,0,3],[-3,-1,1],[-3,0,2]]] },
+  { bars: 8,  ev: [[0,60,[-3,-1,2],[-3,-1,3],[-3,0,2],[-3,-1,2]], [70,48,[-5,1,4],[-4,1,4],[0,2,4],[-5,1,4]]] },
+  { bars: 12, ev: [[0,80,[-1,1,4],[-1,1,4],[0,2,4],[-1,2,4]], [96,76,[-5,1,3],[-4,0,4],[-1,1,4],[-5,-1,1]]] },
+  { bars: 6,  ev: [[0,38,[-5,-1,4],[-4,-1,4],[-5,0,4],[-5,-1,4]], [48,38,[-3,1,3],[-3,0,3],[-3,-1,1],[-3,0,2]]] },
+  { bars: 16, ev: [[0,108,[-5,-1],[-4,-1],[-3,2],[-1,2]], [124,52,[-3,1,4],[-3,1,4],[-3,1,4],[-3,1,4]], [188,58,[-3,0,2],[-4,0,3],[-3,0,2],[-5,0,1]]] },
+  { bars: 10, ev: [[0,70,[-1,1,3,6],[-1,1,3,6],[-3,1,2,4],[-1,1,2,6]], [84,66,[-5,-1,1,4],[-4,0,1,4],[-3,-1,1,4],[-5,0,1,4]]] },
+  { bars: 8,  ev: [[0,120,[-3,-1],[-3,-1],[-3,0],[-3,0]], [2,32,[1],[1],[2],[2]], [34,30,[2],[3],[4],[6]], [66,32,[4],[4],[1],[4]], [98,24,[1],[1],[2],[1]]] },
+  { bars: 20, ev: [[0,94,[-5,1],[-4,1],[-3,2],[-5,1]], [112,80,[-1,1,4],[-1,3,4],[0,2,4],[-1,2,4]], [208,96,[-3,0,2],[-3,0,3],[-3,-1,1],[-3,0,2]]] }
+];
+/* 3段目 サブベース [始まり, 長さ, 音, 強さ]  音は A と E だけ： 0=A1  -1=E1  1=E2 */
+const SUB = [
+  { bars: 2, ev: [[0,6,0,1], [10,3,0,.7], [16,5,0,.95], [27,4,-1,.85]] },
+  { bars: 4, ev: [[0,14,0,1], [22,2,0,.65], [32,10,0,.95], [46,2,1,.5], [49,8,0,.85]] },
+  { bars: 1, ev: [[0,3,0,1], [6,2,0,.65], [11,3,0,.8]] },
+  { bars: 3, ev: [[0,3,0,.8], [3,8,0,1], [19,4,0,.8], [27,6,-1,.9], [38,6,0,.9]] },
+  { bars: 2, ev: [[0,2,0,1], [3,2,0,.6], [14,1.5,0,.7], [16,8,0,.95], [28,2,1,.5]] },
+  { bars: 5, ev: [[0,20,0,1], [26,6,-1,.85], [40,12,0,.95], [58,3,1,.5], [64,8,0,.75]] },
+  { bars: 2, ev: [[0,1.6,0,1], [2,3,0,.65], [16,1.6,0,.95], [18,3,0,.6], [26,4,-1,.6]] },
+  { bars: 4, ev: [[2,9,0,1], [18,6,0,.8], [34,9,0,1], [52,7,-1,.8]] }
+];
+/* 4段目 空気。床＝ずっと吹いとる風（f 高さHz / q 笛っぽさ / rate うねりの速さ / fan 換気扇の回転 / hiss 蒸気）
+   ev＝ひと吹き [始まり, 長さ, 高さHz, 強さ, 左右] */
+const AIR = [
+  { bars: 6,  bed: { f: 440,  q: 1.6, rate: .061, fan: 0,   hiss: .25 }, ev: [[8,14,880,.8,-.6], [44,20,660,.7,.5], [78,10,1320,.5,.1]] },
+  { bars: 5,  bed: { f: 330,  q: 1.6, rate: .047, fan: 6.4, hiss: .15 }, ev: [[20,24,660,.7,.6], [62,9,2200,.5,-.4]] },
+  { bars: 7,  bed: { f: 880,  q: 1.9, rate: .083, fan: 0,   hiss: .10 }, ev: [[4,30,440,.9,.3], [58,26,880,.7,-.7], [100,7,3000,.4,.6]] },
+  { bars: 4,  bed: { f: 660,  q: 1.2, rate: .110, fan: 4.3, hiss: .35 }, ev: [[14,3,2600,.55,-.5], [30,3,2600,.5,.5], [46,12,1100,.7,0]] },
+  { bars: 9,  bed: { f: 220,  q: 1.3, rate: .035, fan: 0,   hiss: .40 }, ev: [[0,40,1320,.6,.7], [70,34,990,.7,-.7], [120,16,660,.8,.2]] },
+  { bars: 3,  bed: { f: 550,  q: .9,  rate: .130, fan: 8.5, hiss: .12 }, ev: [[10,6,1800,.6,.3], [31,14,740,.7,-.3]] },
+  { bars: 8,  bed: { f: 1320, q: 2.0, rate: .053, fan: 0,   hiss: .08 }, ev: [[12,36,660,.8,-.5], [76,20,1760,.5,.5], [104,18,440,.9,0]] },
+  { bars: 5,  bed: { f: 392,  q: 1.5, rate: .072, fan: 2.1, hiss: .30 }, ev: [[6,4,3400,.4,-.7], [11,4,3000,.35,.7], [40,28,784,.8,0]] }
+];
+/* 5段目 鉄骨 [始まり, 種類, 強さ, 回転数(高さ), 左右]
+   beam=桁の胴鳴り  plate=鈍い板  rail=細く残る軋み  bolt=締め具の小さい当たり  thud=橋脚の低い一撃 */
+const IRON = [
+  { bars: 5, ev: [[4,"beam",.8,1,-.2], [36,"plate",.5,1,.5], [66,"thud",.7,1,.1]] },
+  { bars: 3, ev: [[2,"thud",.75,1,0], [12,"bolt",.4,1,.6], [30,"plate",.45,.75,-.4]] },
+  { bars: 7, ev: [[0,"beam",.7,.75,.3], [44,"plate",.5,1,.3], [47,"plate",.28,1,.5], [98,"beam",.75,1,-.3]] },
+  { bars: 4, ev: [[6,"plate",.5,.75,-.5], [38,"thud",.7,1,0], [54,"rail",.25,1.335,.6]] },
+  { bars: 6, ev: [[4,"plate",.45,.89,-.3], [30,"thud",.65,.89,-.1], [58,"beam",.7,1,.2], [84,"bolt",.35,1,-.5]] },
+  { bars: 2, ev: [[3,"bolt",.5,1,-.5], [20,"thud",.65,1,0]] },
+  { bars: 5, ev: [[3,"beam",.65,1,-.3], [38,"thud",.7,1,0], [62,"plate",.4,.89,-.6]] },
+  { bars: 9, ev: [[10,"beam",.8,.89,0], [52,"plate",.5,1,-.4], [56,"bolt",.3,1,.4], [100,"thud",.7,.89,0], [126,"rail",.22,1,-.6]] }
+];
+/* 6段目 ダブのスタブ [始まり, 和音, 長さ, 強さ]  和音は4度を積んだだけ。明るいとも暗いとも言わん */
+const STACKS = {      // 灯は三和音、萌は明るい音だけで4度を積む。並び順は QUARTAL と同じ役
+  lamp: [[0,2,4], [-3,0,2], [1,4,7], [-1,1,4], [-3,-1,1]],     // AC♯E / EAC♯ / BEA / GBE / EGB
+  bud:  [[0,2,4], [-3,0,2], [1,4,7], [-1,1,4], [-5,-1,1]]      // AC♯E / EAC♯ / BEA / F♯BE / C♯F♯B
+};
+const QUARTAL = [[0,3,6], [-3,0,3], [1,4,7], [-1,1,4], [-4,-1,2]];     // ADG / EAD / BEA / GBE / DGC(遠ではDGB)
+const STAB = [
+  { bars: 2, ev: [[3,0,1,1], [19.5,0,.8,.75], [22,1,.8,.6]] },
+  { bars: 3, ev: [[2,0,1,1], [14,0,.6,.55], [26,2,1,.85], [40.5,0,.7,.6]] },
+  { bars: 1, ev: [[2,0,.8,.95], [11,0,.6,.5]] },
+  { bars: 4, ev: [[4,1,1.4,1], [27.5,0,.8,.7], [36,1,1.2,.9], [52,3,1,.7], [54.5,3,.6,.45]] },
+  { bars: 5, ev: [[6,0,1.4,1], [30,4,1.4,.9], [46,0,.7,.55], [58.5,2,1,.8]] },
+  { bars: 2, ev: [[1.5,0,.7,.9], [4.5,0,.7,.6], [17.5,1,.7,.85], [20.5,1,.7,.55]] },
+  { bars: 7, ev: [[3,3,1.4,.95], [21,0,1.2,.9], [44,0,.7,.55], [60,4,1.4,.95], [83,1,1,.8], [98,0,.7,.6]] },
+  { bars: 3, ev: [[6,0,1,1], [9,0,.6,.6], [12,0,.6,.35], [30,2,1.2,.85]] }
+];
+/* 7段目 濁ったエレピ [始まり, 長さ, [音...], 強さ] */
+const EPIANO = [
+  { bars: 5, ev: [[4,14,[4],.9], [11,14,[2,3],.65], [38,18,[0,6],.8], [60,12,[1],.6]] },
+  { bars: 4, ev: [[2,16,[0,4],.75], [22,12,[4],.8], [45,14,[-1,2],.7]] },
+  { bars: 7, ev: [[6,18,[6],.85], [14,16,[4,5],.6], [50,20,[-3,3],.8], [73,12,[2],.65], [79,20,[1],.7], [99,11,[4],.6]] },
+  { bars: 3, ev: [[3,12,[7],.7], [9,14,[4],.8], [28,16,[0,3],.7]] },
+  { bars: 6, ev: [[0,20,[-3,1],.8], [31,14,[2],.75], [34,14,[3],.65], [62,26,[-1,4],.8]] },
+  { bars: 5, ev: [[8,16,[2,6],.75], [28,8,[4],.65], [32,8,[3],.6], [36,24,[0],.85]] },
+  { bars: 4, ev: [[5,24,[5],.75], [9,20,[4],.7], [40,20,[-3,0,1],.75]] },
+  { bars: 6, ev: [[2,10,[4],.75], [8,10,[6],.7], [14,24,[7],.8], [37,12,[3],.65], [56,28,[-1,1],.75]] }
+];
+/* 8段目 遠くのラッパ。15秒しか出んので全部4小節。ひと息ずつ [[始まり, 音, 長さ], ...] */
+const TRUMPET = [
+  { bars: 4, ev: [[[4,4,9],[13,3,2],[15,2,12]], [[37,1,3],[40,0,14]]] },
+  { bars: 4, ev: [[[5,-3,2],[7,0,3],[10,2,15]], [[33,3,3],[36,2,2],[38,1,13]]] },
+  { bars: 4, ev: [[[5,4,22]], [[36,5,2],[38,4,15]]] },
+  { bars: 4, ev: [[[5,7,3],[8,6,2],[10,4,14]], [[34,3,3],[37,4,12]]] },
+  { bars: 4, ev: [[[7,2,2],[9,3,2],[11,4,13]], [[31,6,3],[34,4,18]]] },
+  { bars: 4, ev: [[[5,0,3],[8,1,2],[10,0,17]], [[38,-1,3],[41,0,12]]] },
+  { bars: 4, ev: [[[4,3,12]], [[22,4,2],[24,2,11]], [[42,0,11]]] },
+  { bars: 4, ev: [[[7,6,9],[16,3,2],[18,4,13]], [[39,2,2],[41,1,3],[44,0,9]]] }
+];
+const PATTERNS = [[{ bars: 1, ev: [] }], ORGAN, SUB, AIR, IRON, STAB, EPIANO, TRUMPET];
+
+/* --- 音色と自動ダブ ---
+   音色は全段4種ずつ。同じ血筋の兄弟で、根音と音域は動かさん。lv は兄弟どうしの音量を揃える補正 */
+const TONES = [
+  /* ドローン sine=芯 a/b/e=A1/A2/E3の倍音 glint=[高さ,鋭さ,量] shake=[速さ,深さ] */
+  [ { name: "炭", lv: 1, wave: "coal",   lp: 1,    q: 1.5, sine: .34, a: .30, b: .26, e: .08, det: 1,   glint: [760, 4, 1.7],  shake: 0 },
+    { name: "土管", lv: 0.87, wave: "hollow", lp: 1.3,  q: .5,  sine: .40, a: .34, b: .20, e: .14, det: .6,  glint: [560, 5, 1.6],  shake: 0 },
+    { name: "弓", lv: 1.22, wave: "bowed",  lp: 1.5,  q: 1.5,  sine: .26, a: .26, b: .28, e: .10, det: 1.5, glint: [1050, 6, 1.5], shake: 0 },
+    { name: "変電", lv: 0.84, wave: "hum",    lp: 1.1,  q: 1,   sine: .30, a: .30, b: .30, e: .03, det: .4,  glint: [660, 8, 2.2],  shake: [1.07, .07] } ],
+  /* オルガン wave=波 att=立ち上がり秒 lp=こもり具合 */
+  [ { name: "笛管", lv: 1, wave: "pipe", att: 1.3, lp: 1 }, { name: "足踏み", lv: 1.39, wave: "reed", att: .8, lp: 1.2 },
+    { name: "木管", lv: 0.78, wave: "flute", att: 1.5, lp: 1 }, { name: "硝子", lv: 0.99, wave: "glass", att: 2.0, lp: 1.4 } ],
+  /* サブ h=倍音の量 hl=倍音の明るさ sus=伸び drop=頭の音程落ち */
+  [ { name: "素", lv: 1, h: .42, hl: 900, sus: .55, drop: 1 }, { name: "丸", lv: 1.02, h: .15, hl: 600, sus: .62, drop: 1 },
+    { name: "唸", lv: 0.9, h: .85, hl: 1700, sus: .5, drop: 1 }, { name: "打", lv: 1.37, h: .35, hl: 1000, sus: .28, drop: 1.7 } ],
+  /* 空気 f=高さの倍率 q=絞りの倍率 hiss=蒸気 cut=上の削り */
+  [ { name: "風", lv: 1, f: 1, q: 1, hiss: 1, cut: 3400 }, { name: "遠風", lv: 1.5, f: .5, q: 1, hiss: .4, cut: 1900 },
+    { name: "蒸気", lv: 0.84, f: 1.4, q: .7, hiss: 2, cut: 4200 }, { name: "路地", lv: 1.19, f: .75, q: 1.1, hiss: .5, cut: 2600 } ],
+  /* 鉄骨 rate=大きさ lp=錆び具合 damp=手で押さえた短さ(0=鳴らしっぱなし) */
+  [ { name: "桁", lv: 1, rate: 1, lp: 1, damp: 0 }, { name: "太桁", lv: 0.93, rate: .6674, lp: .8, damp: 0 },
+    { name: "細鋼", lv: 0.92, rate: 1.335, lp: 1.3, damp: 0 }, { name: "錆", lv: 1.24, rate: 1, lp: .6, damp: .22 } ],
+  /* スタブ w=波2枚 q=クセ fc=明るさ dec=長さ */
+  [ { name: "鋸角", lv: 1, w: ["sawtooth", "square"], q: 5, fc: 1, dec: 1 }, { name: "二枚鋸", lv: 1.15, w: ["sawtooth", "sawtooth"], q: 9, fc: .75, dec: 1.5 },
+    { name: "管", lv: 1.26, w: ["reed", "pipe"], q: 2, fc: 1.7, dec: 1.3 }, { name: "角", lv: 0.84, w: ["square", "square"], q: 7, fc: 1.2, dec: .75 } ],
+  /* エレピ m=[比, 濁りの頭, 濁りの残り, 引き] tick=[比, 量] */
+  [ { name: "濁り", lv: 1, m: [1.003, 1.5, .3, .45], tick: [7.01, .26] }, { name: "簧", lv: 1.1, m: [2.002, 1.1, .22, .35], tick: [5.01, .2] },
+    { name: "鈴", lv: 0.94, m: [4.003, .5, .06, .7], tick: [8.02, .1] }, { name: "底", lv: 0.86, m: [.5005, 1.5, .45, .8], tick: [6.02, .15] } ],
+  /* ラッパ eq=ミュートの山谷 cut=明るさ breath=息 */
+  [ { name: "ハーマン", lv: 1, wave: "brass", eq: [820, -4, 1650, 7, 2850, 5], cut: 1, breath: .16 }, { name: "カップ", lv: 0.95, wave: "brass", eq: [650, 3, 1200, 6, 2850, -8], cut: .75, breath: .12 },
+    { name: "素管", lv: 0.43, wave: "mellow", eq: [820, 0, 1650, -3, 2850, -6], cut: .8, breath: .1 }, { name: "息", lv: 0.39, wave: "flute", eq: [820, 0, 1650, 4, 2850, 3], cut: 1, breath: .75 } ]
+];
+/* 風は型によって大きさがばらつくので、型ごとに揃える */
+const AIR_TRIM = [0.86, 1.25, 0.59, 0.87, 1.15, 0.93, 0.46, 1.14];
+
+/* 自動ダブの性格。ドローンとサブベースは濁るので掛けへん
+   thin/fb=ふだんの薄がけと戻り  hi/fbHi=飛ばしたときの上限  last/mid=フレーズの尻と途中で飛ばす確率  win=何秒ぶん飛ばすか */
+const DUB = [null,
+  { thin: 0,   fb: .35, hi: .9,  fbHi: .72, last: .45, mid: .15, win: .9 }, null,
+  { thin: 0,   fb: .30, hi: .8,  fbHi: .62, last: .35, mid: .15, win: .8 },
+  { thin: .4,  fb: .42, hi: 2.4, fbHi: .76, last: .50, mid: .20, win: .25 },
+  { thin: .75, fb: .66, hi: 1.7, fbHi: .84, last: .45, mid: .16, win: .3 },
+  { thin: .5,  fb: .40, hi: 2.0, fbHi: .76, last: .50, mid: .18, win: .5 },
+  { thin: .6,  fb: .40, hi: 1.8, fbHi: .74, last: .75, mid: .30, win: .7 }];
+const TIMES = [[3, 3], [3, 5], [6, 3], [2, 3], [4, 4], [6, 7], [5, 3], [3, 4]];      // 左右のディレイ時間。倍テンポの16分で数えた数
+const RIDE = [0, 1, 0, 1, 1, 1, 1, 0], CUT = [0, .10, .16, 0, 0, .16, .14, 0];         // 音量の上げ下げをする段と、小節の終わりを丸ごと抜く確率
+
+/* --- うねり・揺らぎ・グリッチ・ノイズ・ハレーションの量 ---
+   うねり：段ごとに別々の周期。割り切れん長さにしてあるので、同じ重なりは戻ってこん。出だしの位置は種で決まる
+   vol=音量の揺れ幅  volP=その周期(秒)  tint=フィルタの揺れ幅(セント。1200で1オクターブ)  tintP=その周期 */
+const SWAY = [
+  { vol: .10, volP: 23.3, tint: 1100, tintP: 37.1 }, { vol: .14, volP: 17.1, tint: 1400, tintP: 27.7 },
+  { vol: .04, volP: 31.7, tint: 250,  tintP: 41.3 }, { vol: .16, volP: 19.9, tint: 1000, tintP: 29.9 },
+  { vol: .13, volP: 13.7, tint: 1400, tintP: 25.9 }, { vol: .13, volP: 29.3, tint: 1200, tintP: 18.3 },
+  { vol: .14, volP: 15.1, tint: 1400, tintP: 22.7 }, { vol: .12, volP: 11.9, tint: 1000, tintP: 13.3 }];
+
+/* 揺らぐエフェクト：段ごとに別の種類。掛かりの深さそのものも、breath 秒の周期で行ったり来たりする
+   chorus=少しずらして揺らした音を重ねる  phaser=音の谷がゆっくり動く  flanger=ごく短い遅れを重ねて、しゅわっと動かす  tape=音程がテープみたいに揺れる
+   rate=揺れの速さ(1秒に何回)  span=揺れる範囲(chorus と flanger と tape はミリ秒、phaser はHz)  wet=いちばん深いときの量  still=灯と萌の周で揺れ幅をどこまで残すか */
+const SWIRL = [
+  { kind: "phaser",  rate: .023, span: [260, 1100], wet: .60, breath: 73, still: 1 },
+  { kind: "chorus",  rate: .19,  span: [14, 21],    wet: .75, breath: 47, still: .6 },
+  null,                                                         // サブベースは芯がぼやけるので、掛けへん
+  { kind: "flanger", rate: .057, span: [.6, 5.5],   wet: .60, breath: 61, still: 1 },
+  { kind: "flanger", rate: .13,  span: [.5, 3.2],   wet: .40, breath: 41, still: 1 },
+  { kind: "phaser",  rate: .11,  span: [330, 1900], wet: .85, breath: 53, still: 1 },
+  { kind: "chorus",  rate: .29,  span: [11, 15],    wet: .70, breath: 37, still: .6, pan: [.071, .34] },      // pan=ゆっくりした左右の揺れ [速さ, 幅]
+  { kind: "tape",    rate: .47,  span: [6, 9],      wet: 1,   breath: 31, still: .6 }];
+
+/* 灯と萌の周だけの手当て。drift=音程のヨレをどこまで残すか  beat=2本重ねた音のずれをどこまで残すか
+   open=段ごとにフィルタを開く量(セント)。ドローンとサブは0＝4号のまま */
+const STILL = { drift: .35, beat: .5, open: [0, 1200, 0, 300, 300, 1300, 1200, 600] };
+
+/* グリッチ：時計やなく出来事で鳴る。ダブが飛んだ、段が開いた、段が閉じた、音がひとつ鳴った。
+   [なし, たまに, 暴れる] の順に、出来事ひとつが化ける確率 */
+const GLITCH = { throw: [0, .28, .80], gate: [0, .50, 1], hit: [0, .05, .45] };
+/* 化け方の割合。いちばん多い stutter は、鳴っとる段の音を一瞬つかまえて繰り返す。外から音を持ち込まん */
+const KINDS = [["stutter", .52], ["relay", .14], ["crackle", .13], ["beep", .13], ["crunch", .08]];
+
+/* ノイズ：初期オヴァルや pole のほうを向いた、壊れもんの音。出たり引いたりして、静かな区間も必ず残す。どこで何が鳴るかは種で決まる
+   プチ=傷のあるレコード。乾いた粒と丸い粒が不揃いに弾けて、長いときは同じ傷を何周もなぞる
+   飛び=傷つけたCD。鳴っとる音をつかまえて、音程を残したままつっかえる。長いときは、つかまえる所が次々ずれる
+   粒=鳴っとる音を細かく砕いて左右に散らす
+   一周に一回、深いあたりのどれかひとつは「呼び戻し」：向こう側が一瞬薄れて、響きの付いてへん音が耳元で鳴る。うたた寝から引き戻されるみたいに
+
+   量はここだけ触れば変わる。
+     density  全体の頻度。2で間が半分、.5で倍
+     gap      ノイズとノイズの間の秒数 [最短, 最長]     deep  深いあたり(75〜180秒)での間の縮め方     rest  たまに挟む長い静けさ [確率, 秒数]
+     size     長さの引き方 [確率, 最短秒, 最長秒, 音量]   上から 一瞬・中くらい・数小節
+     fx       掛かり方 [確率, 乾いた量, ディレイとフィルターを通す量]                       thin  呼び戻しで向こう側をどこまで薄めるか */
+const NOISE = { density: 1, from: 14, to: 222, gap: [4, 13], deep: .6, rest: [.2, 11], thin: .25, level: [1.25, 1.65, 1.9],
+  size: [[.38, .4, 1.6, 1], [.37, 2, 6, .8], [.25, 7.5, 17, .75]], fx: [[.4, 1, 0], [.35, .6, .6], [.25, .15, 1]] };
+
+/* ハレーション：段の音がひとつ、長さの違う2台のディレイに放り込まれる。2台は互いに戻し合うので、こだまのこだまが膨らみ、
+   発振の手前か、少し越えたあたりで白く飽和して、また引いていく。起きるか、いつ、どの段から、どこまで膨らむかは種で決まる
+     chance  一周に [0回, 1回, 2回] 起きる割合     peak  戻しのいちばん深いとこ。1を越えると自分で鳴り続けようとする
+     feed 放り込む秒数  swell 膨らむ秒数  hold 飽和したまま居座る秒数  fall 引いていく秒数（どれも [最短, 最長]）
+     time  2台の長さ(16分音符いくつぶん)の組     level  出てくる音量 */
+const FLARE = { chance: [.35, .45, .20], peak: [1.10, 1.28], feed: [1.6, 3.6], swell: [5, 10], hold: [1.5, 5], fall: [6, 10], time: [[3, 2], [3, 5], [2, 1.5], [4, 3]], level: .72 };
+
+/* ---------- 1. 時計と位置 ---------- */
+const BAR = 240 / BPM;                  // 1小節 3.75秒
+const STEP = BAR / 16;                  // 16分音符
+const LAP = BAR * LAP_BARS;             // 1周の秒数
+const SEG = 2 * BAR;                    // 2小節ごとに卓の手を動かす
+const N = 8;                            // 段数
+
+/* 位置 0..1 → てっぺんまでの登り具合 0..1。てっぺんは平らで、ワープ点はそのまんなか。左右対称やから逆走でも同じ形 */
+function arch(pos) { const p = pos - Math.floor(pos); return Math.min(1, Math.min(p, 1 - p) * LAP / CLIMB); }
+
+/* 位置 0..1 → 何段開いとるか 0..8。駅=0、最下段だけ=1、ワープ点=8。
+   歩きに差し替えるときは、ここに渡す位置を時間やなく歩いた距離にするだけ */
+function layersAt(pos) { const d = arch(pos); return d <= 0 ? 0 : 1 + Math.min(N - 1, Math.floor(d * (N - 1) + 0.5 + 1e-9)); }
+
+/* ドローンだけは段やなく位置でなだらかに上下する。駅の前後 約0.6秒 は完全に無音 */
+function droneAt(pos) { const x = Math.min(1, Math.max(0, (arch(pos) - 0.006) / 0.065)); return x * x * (3 - 2 * x); }
+
+/* ---------- 2. 種と抽選 ---------- */
+function rngOf(seed) {                  // 同じ種なら必ず同じ並びになる乱数
+  let a = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) >>> 0;
+  return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function drawLap(seed) {
+  const r = rngOf(seed), mode = ["sorrow", "lamp", "far", "bud"][Math.floor(r() * 4)];      // 4つを同じ確率で。4号で哀やった種は哀か灯、遠やった種は遠か萌になる
+  const pick = PATTERNS.map(p => Math.floor(r() * p.length)), q = rngOf(seed + 5000011);      // 音色は別の乱数で引く。型の番号は2号と同じ種なら同じ
+  return { seed, mode, pick, tone: TONES.map(l => Math.floor(q() * l.length)) };
+}
+/* 次の周の種は今の種から決まる。音階とドローンの音色は必ず入れ替わる */
+function nextSeed(seed) {
+  const now = drawLap(seed); let s = seed, b;
+  do { s = (s + 381967) % 1000000; b = drawLap(s); } while (b.mode === now.mode || b.tone[0] === now.tone[0]);      // 百万と互いに素な歩幅で飛ぶので、長いこと同じ種に戻らん
+  return s;
+}
+
+/* 引き直し。音階は4つから引き直し、全段の型と音色が今と違う種を探してくる */
+function redrawSeed(seed, rnd = Math.random) {
+  const a = drawLap(seed); let s, b;
+  do { s = 1 + Math.floor(rnd() * 999999); b = drawLap(s); } while (b.pick.some((p, i) => i && p === a.pick[i]) || b.tone.some((p, i) => p === a.tone[i]));
+  return s;
+}
+
+/* 低音の段で打つ、布団越しのキックの速さ。低音が開く22.5秒から30秒(8小節)ごとに引き直す。
+   128になるのは4回に1回くらい、続けては出ん。BPM64と15秒の升目はそのまま */
+function pulseAt(seed, sec) {
+  const at = k => rngOf(seed * 43 + k * 97)() < .32; let fast = false;
+  for (let k = 0; k <= Math.floor((sec - 22.5) / 30); k++) fast = !fast && at(k);
+  return fast ? 128 : 64;
+}
+
+/* ---------- 3. いつ何が化けるか ----------
+   グリッチの強さ、ノイズ、ハレーションの置き場所を、種から決める。量は 0 章 */
+/* なし・たまに・暴れる は10秒ごとに種から引き直す。てっぺんほど暴れやすく、駅の前後は必ず「なし」 */
+function glitchState(seed, sec) {
+  const k = Math.floor(sec / 10), d = arch((k * 10 + 5) / LAP), u = rngOf(seed * 59 + k * 211)();
+  return d < .2 ? 0 : u < .55 - .25 * d ? 0 : u < 1 - .30 * d ? 1 : 2;
+}
+const NOISES = ["プチ", "飛び", "粒"];
+function noisesOf(seed) {
+  const r = rngOf(seed * 71 + 5), pick = L => { let u = r(); return L.find(x => (u -= x[0]) < 0) || L[L.length - 1]; }, L = [], deep = t => t > 75 && t < 180, Z = NOISE; let t = Z.from + r() * 14, was = -1;
+  while (t < Z.to - 2) {
+    const S = pick(Z.size), kind = was < 0 || r() < .2 ? Math.floor(r() * 3) : (was + 1 + Math.floor(r() * 2)) % 3, len = Math.min(S[1] + r() * (S[2] - S[1]), Z.to - t), F = pick(Z.fx); was = kind;
+    L.push({ at: t, len, kind, lv: S[3], dry: F[1], wet: F[2], key: seed * 73 + L.length * 607 });
+    t += len + ((Z.gap[0] + r() * (Z.gap[1] - Z.gap[0])) * (deep(t) ? Z.deep : 1) + (r() < Z.rest[0] ? Z.rest[1] : 0) + (len > 7 ? 3 : 0)) / Z.density;
+  }
+  const D = L.filter(x => deep(x.at)), c = D[Math.floor(r() * D.length)]; if (c) Object.assign(c, { call: true, dry: 1, wet: 0, lv: Math.max(c.lv, .9), len: Math.min(Math.max(c.len, 1.2), 3) });
+  return L;
+}
+
+function flaresOf(seed) {
+  const r = rngOf(seed * 97 + 7), F = FLARE, of = ([a, b]) => a + (b - a) * r(), u = r(), n = u < F.chance[0] ? 0 : u < F.chance[0] + F.chance[1] ? 1 : 2, L = [];
+  for (let k = 0; k < n; k++) {                                 // 1回だけの周は、だいたい8段とも鳴っとるあたり。2回の周は前と後ろに分ける
+    const at = n === 2 ? (k ? 126 + 36 * r() : 58 + 24 * r()) : r() < .75 ? 94 + 48 * r() : 56 + 100 * r();
+    L.push({ at, feed: of(F.feed), swell: of(F.swell), hold: of(F.hold), fall: of(F.fall), peak: of(F.peak), time: F.time[Math.floor(r() * F.time.length)], order: r(), side: r() < .5 ? 0 : 1 });
+  }
+  return L;
+}
+const flaring = (seed, sec) => flaresOf(seed).some(x => sec > x.at + 1 && sec < x.at + x.swell + x.hold + x.fall * .6);
+
+/* ---------- 4. 音源 ----------
+   Engine は画面を知らん。AudioContext（録り出すときは OfflineAudioContext）を渡すと動く。
+     new Engine(ctx).connect(ctx.destination)
+     startLap(種, 周の頭の時刻)   抽選して、その周の譜面をセット
+     schedule(ここまで)           その時刻までの音を予約
+     setPosition(位置0..1, 時刻)  段の開け閉め。歩いた位置でも時間でも同じ
+   テンポは時計、編成は位置。この二つは最後まで混ざらん。 */
+const OPEN = 0.85, CLOSE = 0.8;         // 段の開閉の時定数。3倍するとだいたい開ききるまでの秒数
+
+class Engine {
+  constructor(ctx, opt = {}) {
+    this.ctx = ctx; this.lap = null; this.lapT = 0; this.done = 0; this.srcs = [];
+    this.posed = new Set(); this.faded = []; this.drone = null; this.dubs = []; this.mods = []; this.swirl = true; this.rides = []; this.noDub = !!opt.noDub; this.level = []; this.tints = []; this.wild = 0; this.fixed = opt.wild; this.busy = 0; this.user = new Array(N).fill(1); this.force = false; this.pos = 0; this.open = 0;
+    const rnd = this.rnd = rngOf(19961224);
+    this.makeWaves(); this.makeNoise(rnd); this.makeWhim(rnd); this.makeIron(rnd); this.makeSparks(rnd);
+
+    /* 出口：まとめ → ごく軽い歪み → のり → 天井 */
+    const g = v => this.gain(v), bq = (...a) => this.filter(...a);
+    this.sum = g(1.3);
+    const hp = this.mouth = bq("highpass", 30, 0), shelf = bq("highshelf", 4200, 0, -3), warm = this.shaper(x => Math.tanh(x * 1.25) / 1.25);
+    const glue = ctx.createDynamicsCompressor();
+    glue.threshold.value = -16; glue.knee.value = 12; glue.ratio.value = 1.7; glue.attack.value = 0.03; glue.release.value = 0.35;
+    const top = this.shaper(x => { const c = 0.84, k = 0.55, a = Math.abs(x); return Math.sign(x) * (a < k ? a : k + (c - k) * Math.tanh((a - k) / (c - k))); });
+    this.out = g(1);
+    this.dip = g(1); this.sum.connect(this.dip); this.dip.connect(hp); hp.connect(shelf); shelf.connect(warm); warm.connect(glue); glue.connect(top); top.connect(this.out);
+
+    /* 全体に掛けるディレイ。低いとこは送らん。駅では口を閉じて、こだまを次の周へ持ち越さん */
+    { const i = bq("highpass", 380, -3), l = ctx.createDelay(2), r = ctx.createDelay(2), lp = bq("lowpass", 2400, -3), fb = g(VEIL_BACK), mg = ctx.createChannelMerger(2); this.veil = g(VEIL); this.mouthful = g(1);
+      l.delayTime.value = STEP * 1.5; r.delayTime.value = STEP; this.dip.connect(i); i.connect(lp); lp.connect(l); l.connect(r); r.connect(fb); fb.connect(lp); l.connect(mg, 0, 0); r.connect(mg, 0, 1); mg.connect(this.veil); this.veil.connect(this.mouthful); this.mouthful.connect(hp); }
+
+    /* ガード下の響き。重いので1個だけ、全段がここに送る */
+    const room = ctx.createConvolver(); room.buffer = this.makeRoom(rnd);
+    this.wet = g(1); const wetHp = bq("highpass", 60, 0);
+    this.roomIn = g(1); this.roomIn.connect(wetHp); wetHp.connect(room); room.connect(this.wet); this.wet.connect(this.sum);
+
+    /* 段ごとの通り道： 音 → 段のエフェクト(ディレイ込み) → 開閉 → 手元のミュート → 出口と響き
+       ディレイを開閉の手前に置いとるので、閉じると尻尾ごと消える */
+    this.bus = []; this.fx = []; this.gate = []; this.hand = []; this.meter = [];
+    for (let i = 0; i < N; i++) {
+      const fx = g(1), lv = g(MIX.level[i]), gate = g(0), hand = g(1), dry = g(MIX.dry[i]), send = g(MIX.send[i]);
+      this.level.push(lv.gain); this.wire(i, fx, lv);
+      /* 風だけ門を二枚重ねて、気づかんうちに入って気づかんうちに消える */
+      if (i === 3) { this.haze = g(0); lv.connect(this.haze); this.haze.connect(gate); } else lv.connect(gate); gate.connect(hand); hand.connect(dry); dry.connect(this.sum); hand.connect(send); send.connect(this.roomIn);
+      this.fx.push(fx); this.gate.push(gate); this.hand.push(hand);
+      if (opt.meters) { const m = ctx.createAnalyser(); m.fftSize = 1024; hand.connect(m); this.meter.push(m); }
+    }
+    this.newBuses();
+    this.makeAirBed(); this.makeCatcher(); this.makeMill(rnd);
+  }
+  connect(n) { this.out.connect(n); return this; }
+
+  /* --- 小道具 --- */
+  gain(v) { const n = this.ctx.createGain(); n.gain.value = v; return n; }
+  filter(type, f, q, db) { const n = this.ctx.createBiquadFilter(); n.type = type; n.frequency.value = f; n.Q.value = q; if (db) n.gain.value = db; return n; }
+  shaper(f) { const n = this.ctx.createWaveShaper(), k = 4097, c = new Float32Array(k), R = 4; for (let i = 0; i < k; i++) c[i] = f((i / (k - 1) * 2 - 1) * R); const s = this.ctx.createGain(); s.gain.value = 1 / R; n.curve = c; s.connect(n); s.connect = d => (n.connect(d), d); return s; }
+  pan(v) { const p = this.ctx.createStereoPanner(); p.pan.value = v; return p; }
+  /* 規則正しい波やとサイレンみたいに聞こえるとこは、こっちの「気まぐれ」で揺らす。rate＝1秒に何回気が変わるか */
+  wander(rate, depth, param) { const n = this.ctx.createBufferSource(), a = this.gain(depth); n.buffer = this.whim; n.loop = true; n.playbackRate.value = rate * .1; n.connect(a); a.connect(param); n.start(0, this.rnd() * 3); return n; }
+  lfo(rate, depth, param) { const o = this.ctx.createOscillator(), a = this.gain(depth); o.frequency.value = rate; o.connect(a); a.connect(param); o.start(); return o; }
+  hold(o, wave) { typeof wave === "string" && !/^(sine|square|sawtooth|triangle)$/.test(wave) ? o.setPeriodicWave(this[wave]) : typeof wave === "string" ? (o.type = wave) : o.setPeriodicWave(wave); return o; }
+  hz(deg, base) { const s = MODES[this.lap.mode].scale, k = ((deg % 7) + 7) % 7; return base * Math.pow(2, (s[k] + 12 * Math.floor(deg / 7)) / 12); }
+
+  /* --- 材料 --- */
+  makeWaves() {
+    const mk = amp => { const n = 48, re = new Float32Array(n + 1), im = new Float32Array(n + 1); for (let i = 1; i <= n; i++) im[i] = amp(i); return this.ctx.createPeriodicWave(re, im); };
+    /* 炭の波：ノコギリから 5・9・11・13倍音を抜いてある。5倍音は長3度、9倍音は2度に当たって、
+       こもらせて動かすとモードと喧嘩するから。残るのは根音・5度・7度の気配だけ */
+    this.coal = mk(n => [5, 9, 11, 13].some(k => n % k === 0) ? 0 : (n % 7 === 0 ? 0.6 : 1) / n);
+    this.pipe = mk(n => ({ 1: 1, 2: .55, 3: .42, 4: .2, 6: .13, 8: .07 })[n] || 0);
+    this.coalB = mk(n => [5, 7, 9, 11, 13].some(k => n % k === 0) ? 0 : 1 / n);      // 萌の周用。7倍音(低めのG)が F♯ とぶつかるので抜く
+    this.hollowB = mk(n => n % 2 && ![5, 7, 9, 11, 13].some(k => n % k === 0) ? 1.1 / n : 0);
+    this.bowedB = mk(n => [5, 7, 9, 11, 13].some(k => n % k === 0) ? 0 : 1 / Math.pow(n, .82));
+    this.hollow = mk(n => n % 2 && ![5, 9, 11, 13].some(k => n % k === 0) ? 1.1 / n : 0);
+    this.bowed = mk(n => [5, 9, 11, 13].some(k => n % k === 0) ? 0 : (n % 7 === 0 ? .6 : 1) / Math.pow(n, .82));
+    this.hum = mk(n => ({ 1: .8, 2: 1, 3: .3, 4: .8, 6: .35, 8: .5, 12: .2, 16: .25, 24: .1 })[n] || 0);
+    this.reed = mk(n => ({ 1: .7, 2: .8, 3: .7, 4: .55, 6: .4, 7: .15, 8: .3, 12: .15, 16: .1 })[n] || 0);
+    this.flute = mk(n => ({ 1: 1, 2: .12, 3: .22, 4: .05, 6: .03 })[n] || 0);
+    this.glass = mk(n => ({ 1: 1, 3: .06, 4: .28, 8: .1, 12: .05 })[n] || 0);
+    this.mellow = mk(n => Math.pow(n, -1.7));
+    this.brass = mk(n => n < 4 ? [0, .55, .85, 1][n] : Math.pow(3 / n, 1.25));
+  }
+  makeNoise(r) {
+    const sr = this.ctx.sampleRate, n = Math.floor(sr * 9.1), b = this.noise = this.ctx.createBuffer(2, n, sr);
+    for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = r() * 2 - 1; }
+  }
+  makeWhim(r) {            // なめらかな乱数の輪っか。約3.2秒に32個の山谷を、うんと遅く回して使う
+    const sr = this.ctx.sampleRate, n = Math.floor(sr * 3.2), b = this.whim = this.ctx.createBuffer(1, n, sr), d = b.getChannelData(0), k = Array.from({ length: 32 }, () => r() * 2 - 1);
+    for (let i = 0; i < n; i++) { const x = i / n * 32, j = Math.floor(x), f = x - j, e = f * f * (3 - 2 * f); d[i] = k[j % 32] * (1 - e) + k[(j + 1) % 32] * e; }
+  }
+  /* 高架下の響き：向かい合う橋脚で音が往復する（フラッター）＋ 低いとこだけ長く溜まる */
+  makeRoom(r) {
+    const sr = this.ctx.sampleRate, n = Math.floor(sr * 2.1), b = this.ctx.createBuffer(2, n, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c), gap = c ? 0.0379 : 0.0361;          // 往復の間隔。左右でちょっと違う壁
+      let lo = 0, lo2 = 0, mid = 0, next = 0.006 + c * 0.002, k = 0, puls = 0;
+      const kl = 1 - Math.exp(-2 * Math.PI * 190 / sr), km = 1 - Math.exp(-2 * Math.PI * 2300 / sr);
+      for (let i = 0; i < n; i++) {
+        const t = i / sr;
+        if (t >= next) { puls = 1; k++; next = 0.006 + k * gap * (1 + (r() - 0.5) * 0.05); }
+        puls *= Math.exp(-1 / (sr * (0.0022 + 0.006 * t)));                // 往復するたびに滲む
+        const w = r() * 2 - 1;
+        lo += kl * (w - lo); lo2 += kl * (lo - lo2); mid += km * (w - mid);
+        const body = lo2 * 5.5 * Math.exp(-t * 3.0) * Math.min(1, t / 0.03);
+        const wall = (mid - lo) * (0.16 + 1.25 * puls * Math.exp(-t * 1.2)) * Math.exp(-t * 5.2);
+        const hiss = (w - mid) * (0.05 + 0.4 * puls) * Math.exp(-t * 13);
+        d[i] = (body + wall + hiss * 0.5) * Math.min(1, (n - i) / (sr * 0.2));
+      }
+    }
+    return b;
+  }
+  /* 鉄骨：梁のたわみの振動数の並び＋板のばらけた響きを、一本ずつ減衰させて足し合わせて「叩いた音」を作っとく */
+  makeIron(r) {
+    const sr = this.ctx.sampleRate, K = this.iron = {};
+    const kinds = {
+      beam:  { f: 110, len: 2.4, t: .95, cut: 950,  modes: 26, thump: .42, tick: .08, top: 20, slow: .005 },
+      plate: { f: 220, len: 1.2, t: .28, cut: 1700, modes: 28, thump: .18, tick: .15, top: 12, slow: .003 },
+      rail:  { f: 440, len: 3.6, t: 1.0, cut: 1600, modes: 9,  thump: 0,   tick: 0,   top: 6,  slow: .6 },
+      bolt:  { f: 660, len: .6,  t: .11, cut: 3000, modes: 16, thump: .05, tick: .25, top: 7,  slow: .0015 },
+      thud:  { f: 55,  len: 1.4, t: .4,  cut: 330,  modes: 12, thump: .50, tick: .04, top: 14, slow: .007 }
+    };
+    /* 振動数を近くのAかEへ寄せる。低い響きほどきっちり、高いとこは鉄らしいズレを残す */
+    const tame = (f, k) => { const n = 12 * Math.log2(f / A1), o = Math.floor(n / 12) * 12, near = [o, o + 7, o + 12].reduce((a, b) => Math.abs(b - n) < Math.abs(a - n) ? b : a); return A1 * Math.pow(2, (n + (near - n) * k) / 12); };
+    const beam = [1, 2.756, 5.404, 8.933, 13.344, 18.64];
+    for (const [name, k] of Object.entries(kinds)) {
+      const n = Math.floor(sr * k.len), b = this.ctx.createBuffer(2, n, sr), ch = [b.getChannelData(0), b.getChannelData(1)];
+      for (let m = 0; m < k.modes; m++) {
+        const ratio = m < beam.length ? beam[m] : Math.exp(Math.log(1.4) + r() * Math.log(k.top / 1.4));
+        const f = tame(k.f * ratio * (1 + (r() - .5) * .012), ratio < 9 ? .95 : .6); if (f > sr * .42) continue;
+        const amp = Math.pow(ratio, -.45) * (m < beam.length ? 1 : .3 + .5 * r()) * Math.exp(-Math.pow(f / k.cut, 1.1)), tau = k.t * Math.pow(ratio, -.55) * (.7 + .6 * r());
+        for (const side of [0, 1]) for (const twin of [0, 1]) {            // 双子の振動が唸って「じわん」となる
+          const w = 2 * Math.PI * (f + twin * (.4 + 1.6 * r())) / sr, c2 = 2 * Math.cos(w), ph = r() * 6.283, a = amp * (twin ? .55 : 1) * (.6 + .4 * r()), dec = Math.exp(-1 / (sr * tau)), d = ch[side];
+          let y1 = Math.sin(ph - w), y2 = Math.sin(ph - 2 * w), e = a;
+          for (let i = 0; i < n; i++) { const y = c2 * y1 - y2; y2 = y1; y1 = y; d[i] += y * e; e *= dec; if (e < 1e-5) break; }
+        }
+      }
+      let pk = 0; for (const d of ch) for (let i = 0; i < n; i += 3) pk = Math.max(pk, Math.abs(d[i]));
+      let ph = 0, z = 0;
+      for (let i = 0; i < n; i++) {
+        const t = i / sr, up = 1 - Math.exp(-t / k.slow), end = Math.min(1, (n - i) / (n * .35));
+        ph += 2 * Math.PI * (48 + 60 * Math.exp(-t / .03)) / sr; z += .22 * ((r() * 2 - 1) - z);
+        const hit = k.thump * Math.sin(ph) * Math.exp(-t / .11) + k.tick * z * Math.exp(-t / .006);
+        for (const d of ch) d[i] = (d[i] / pk * .8 * up + hit * .8) * end;
+      }
+      K[name] = b;
+    }
+  }
+
+  /* --- 段のエフェクト --- */
+  echo(i, from, to, o) {       // 左右に飛ぶディレイ。輪の中に必ずこもりを挟む。口(thr)の開け閉めと戻り(fb)を自動ダブが動かす
+    const c = this.ctx, D = DUB[i], thr = this.gain(D.thin), inn = this.filter("highpass", o.hp, 0), mg = c.createChannelMerger(2), wet = this.gain(o.wet);
+    const s = [0, 1].map(() => { const d = c.createDelay(3), lp = this.filter("lowpass", o.lp, -3), hp = this.filter("highpass", o.hp * .8, -3), fb = this.gain(D.fb); d.connect(lp); lp.connect(hp); hp.connect(fb); return { d, hp, fb }; });
+    from.connect(thr); thr.connect(inn); inn.connect(s[0].d); s[0].fb.connect(s[1].d); s[1].fb.connect(s[0].d);
+    const cross = (x, own, oth) => { const a = this.gain(1), b = this.gain(.25); x.connect(a); x.connect(b); a.connect(mg, 0, own); b.connect(mg, 0, oth); };
+    cross(s[0].hp, 0, 1); cross(s[1].hp, 1, 0); mg.connect(wet); wet.connect(to);
+    if (!this.wow) { this.wow = [this.gain(1), this.gain(1)]; this.wander(.5, .0011, this.wow[0]); this.wander(.6, .0011, this.wow[1]); }
+    this.wow.forEach((w, k) => w.connect(s[k].d.delayTime));      // テープのヨレ。全部の段で同じテープを使い回す
+    this.dubs[i] = { thr: thr.gain, fb: s.map(x => x.fb.gain), d: s.map(x => x.d.delayTime) };
+  }
+  wire(i, a, z0) {
+    const z = this.gain(1); z.connect(z0); this.rides[i] = z.gain;      // 直接音のフェーダー。ディレイの返りはここを通らんので、抜いてもこだまは残る
+    const bq = (...x) => this.filter(...x), chain = (...n) => { for (let k = 0; k < n.length - 1; k++) n[k].connect(n[k + 1]); };
+    /* 段ごとに別々の速さで音程が ±0.3%（約5セント）ヨレる */
+    const c = this.ctx, d = this.gain(1); (this.drift = this.drift || [])[i] = d;
+    this.wander([.21, .28, .17, .3, .3, .25, .38, .33][i], 4.2, d); this.wander([1.1, .9, .7, 1, 1, 1.2, 1.4, 1.1][i], 1.3, d);
+
+    if (i === 0) chain(this.swirlBox(0, bq("highpass", 38, 0), a), z);
+    else if (i === 1) {                        // オルガン：こもり → 軽い歪み → ゆっくり回るスピーカー
+      const lp = this.tints[1] = this.organLp = bq("lowpass", 560, 4), dr = this.shaper(x => Math.tanh(x * 1.8) / 1.8), hp = bq("highpass", 130, 0), tr = this.gain(.85);
+      chain(a, lp, dr, hp, tr); this.lfo(.78, .13, tr.gain); this.wander(.3, 90, lp.frequency);
+      const mg = c.createChannelMerger(2), l = c.createDelay(.1), r = c.createDelay(.1); l.delayTime.value = .011; r.delayTime.value = .017;
+      this.lfo(.78, .0011, l.delayTime); this.lfo(.67, .0014, r.delayTime); tr.connect(l); tr.connect(r); l.connect(mg, 0, 0); r.connect(mg, 0, 1); const mid = this.gain(.5), mix = this.gain(1); mg.connect(mix); tr.connect(mid); mid.connect(mix); this.swirlBox(1, mix).connect(z);
+      this.echo(1, tr, z0, { lp: 1000, hp: 260, wet: .8 });
+    }
+    else if (i === 2) chain(a, this.shaper(x => Math.tanh(x * 1.6) / 1.6), this.tints[2] = bq("lowpass", 900, -3), z);
+    else if (i === 3) { const lp = this.tints[3] = this.airLp = bq("lowpass", 3400, -3), hp = bq("highpass", 160, -3); chain(a, lp, hp); const m = this.swirlBox(3, hp); m.connect(z); this.echo(3, m, z0, { lp: 1800, hp: 300, wet: .6 }); }
+    else if (i === 4) { const lp = this.tints[4] = bq("lowpass", 1100, 4), hp = bq("highpass", 45, 0); chain(a, lp, hp); const m = this.swirlBox(4, hp); m.connect(z); this.echo(4, m, z0, { lp: 1100, hp: 180, wet: .34 }); }
+    else if (i === 5) { const lp = this.tints[5] = this.stabLp = bq("lowpass", 800, 6), hp = bq("highpass", 170, 0); chain(a, lp, hp); const m = this.swirlBox(5, hp); m.connect(z); this.wander(.13, 200, lp.frequency); this.echo(5, m, z0, { lp: 1500, hp: 260, wet: .85 }); }
+    else if (i === 6) { const lp = this.tints[6] = bq("lowpass", 640, 5), dr = this.shaper(x => Math.tanh(x * 2) / 2), hp = bq("highpass", 120, 0), p = this.pan(0); chain(a, dr, lp, hp, p); this.swirlBox(6, p, null, p.pan).connect(z); this.lfo(.41, .4, p.pan); this.echo(6, hp, z0, { lp: 850, hp: 200, wet: .5 }); }
+    else { const lp = this.tints[7] = bq("lowpass", 1700, 2), hp = bq("highpass", 270, 0); chain(a, lp, hp); const m = this.swirlBox(7, hp); m.connect(z); this.echo(7, m, z0, { lp: 1200, hp: 400, wet: .5 }); }
+  }
+
+  /* --- 鳴りっぱなしの音 --- */
+  makeDrone(t, tau) {          // 周ごとに建て直す。前のドローンとは tau 秒で入れ替わる（駅で替わるときは無音のなか）
+    const c = this.ctx, T = TONES[0][this.lap.tone[0]], own = [], keep = n => (own.push(n), n), old = this.drone, all = this.gain(0);
+    if (old) { old.all.gain.cancelScheduledValues(t); old.all.gain.setTargetAtTime(0, t, tau); for (const n of old.own) try { n.stop(t + tau * 8); } catch (e) {} this.posed.delete(old.lp.frequency); this.faded.push([old.all, t + tau * 8 + .1]); }
+    all.gain.setValueAtTime(0, t); all.gain.setTargetAtTime(T.lv, t, tau); all.connect(this.fx[0]);
+    const wander = (...a) => keep(this.wander(...a)), d2 = this.gain(1); wander(.33, 3.5, d2);              // 半分の発振器だけ別のヨレも足して、唸りの速さが変わり続けるようにする
+    const osc = (w, f, det, lv, pan, dst) => { const o = keep(this.hold(c.createOscillator(), w)), a = this.gain(lv), p = this.pan(pan); o.frequency.value = f; o.detune.value = det * T.det * .55; this.drift[0].connect(o.detune); if (det > 0) d2.connect(o.detune); o.connect(a); a.connect(p); p.connect(dst); o.start(t); };
+    const lp = this.filter("lowpass", 240 * T.lp, T.q + 2.5), lp2 = this.filter("lowpass", 560 * T.lp, 0), breath = this.gain(.8), W = this.clean(T.wave);
+    osc("sine", A1, 0, T.sine, 0, lp2); osc("sine", A1 * 1.5, 0, .10, 0, lp2); osc("sine", A1 * 3, 0, .07, 0, lp2);      // 根音だけやと脅しに聞こえるので、5度のEを静かに添える
+    osc(W, A1, -6, T.a, -.35, lp); osc(W, A1, 5, T.a, .35, lp); osc(W, A1 * 2, -4, T.b, .7, lp); osc(W, A1 * 2, 7, T.b, -.7, lp); osc(W, A1 * 3, 2, T.e, 0, lp);
+    lp.connect(lp2); lp2.connect(breath); breath.connect(all); wander(.12, 90, lp.frequency); wander(.3, .12, breath.gain);
+    if (T.shake) keep(this.lfo(T.shake[0], T.shake[1], breath.gain));
+    /* 倍音がゆっくり浮き沈みする。桁の奥で何かが共鳴しとる感じ。小さいスピーカーではここがドローンの正体 */
+    const [gf, gq, gg] = T.glint, bp = this.filter("bandpass", gf, gq), gl = this.gain(gg), p = this.pan(0);
+    osc(W, A1 * 2, -5, .5, 0, bp); osc(W, A1 * 2, 4, .38, 0, bp); osc(W, A1 * 4, 3, .3, 0, bp);
+    bp.connect(gl); gl.connect(p); p.connect(all); wander(.1, gf * .5, bp.frequency); wander(.15, .6, p.pan); wander(.22, gg * .5, gl.gain);
+    /* 地面の低いうなり */
+    const n = keep(this.loopNoise()), nl = this.filter("lowpass", 95, 0), ng = this.gain(.2); n.connect(nl); nl.connect(ng); ng.connect(breath); wander(.3, .1, ng.gain);
+    this.drone = { all, own, lp, k: T.lp }; this.tints[0] = lp;
+  }
+  loopNoise() { const n = this.ctx.createBufferSource(); n.buffer = this.noise; n.loop = true; n.start(0, this.rnd() * 8); return n; }
+  /* 揺らぐエフェクトの箱。入力 a の音に揺らした音を足して返す。切ると足す量が0になって、元の音だけになる */
+  swirlBox(i, a, before, panTo) {
+    if (before) before.connect(a); const S = SWIRL[i], c = this.ctx, g = v => this.gain(v), [lo, hi] = S.span, out = g(1), wet = g(0), B = this.mods[i] = { S, wet: wet.gain, out: out.gain, lfo: [], amp: [] };
+    const lfo = (rate, amount, ...to) => { const o = c.createOscillator(), d = g(0); o.frequency.value = rate; o.connect(d); to.forEach(p => d.connect(p)); o.start(); B.lfo.push([o.frequency, rate]); B.amp.push([d.gain, amount]); };
+    if (S.kind === "tape") {                                      // 重ねずに、遅れの長さだけを揺らす。遅れそのものは切っても残る(0.0075秒)
+      const d = c.createDelay(.05), mid = (lo + hi) / 2000; d.delayTime.value = mid; a.connect(d); d.connect(out); lfo(S.rate, (hi - lo) / 2000 * .75, d.delayTime); lfo(S.rate * 2.73, (hi - lo) / 2000 * .16, d.delayTime); B.tape = true; return out;
+    }
+    a.connect(out); wet.connect(out);
+    if (S.kind === "chorus") {
+      const mg = c.createChannelMerger(2), l = c.createDelay(.1), r = c.createDelay(.1), mid = (lo + hi) / 2000, w = (hi - lo) / 2000; l.delayTime.value = mid; r.delayTime.value = mid * 1.22;
+      a.connect(l); a.connect(r); l.connect(mg, 0, 0); r.connect(mg, 0, 1); mg.connect(wet); lfo(S.rate, w, l.delayTime); lfo(S.rate * 1.17, -w, r.delayTime);
+    } else if (S.kind === "flanger") {
+      const d = c.createDelay(.05); d.delayTime.value = (lo + hi) / 2000; a.connect(d); d.connect(wet); lfo(S.rate, (hi - lo) / 2000, d.delayTime);
+    } else {                                                      // phaser。低いとこは揺らさん（根音が痩せたり膨れたりするので）
+      let n = this.filter("highpass", lo * .55, -3), to = []; a.connect(n); const f = Math.sqrt(lo * hi);
+      for (let k = 0; k < 4; k++) { const p = this.filter("allpass", f * [.8, 1, 1.25, 1.6][k], .7); try { p.detune.automationRate = "k-rate"; } catch (e) {} to.push(p.detune); n.connect(p); n = p; }
+      lfo(S.rate, 600 * Math.log2(hi / lo), ...to); n.connect(wet);
+    }
+    if (S.pan && panTo) lfo(S.pan[0], S.pan[1], panTo); return out;
+  }
+  /* 掛かりの深さを、その秒の値へ持っていく */
+  spin(k, t, tau) {
+    this.mods.forEach((B, i) => {
+      if (!B) return; const S = B.S, r = rngOf(this.lap.seed * 37 + i * 5077), p = r() * 6.2832, on = this.swirl ? .3 + .7 * (.5 + .5 * Math.sin(6.2832 * k / (S.breath * (.9 + .2 * r())) + p)) : 0, wet = B.tape ? 0 : S.wet * on, keep = this.bright ? S.still : 1;
+      B.wet.setTargetAtTime(wet, t, tau); B.out.setTargetAtTime(1 / Math.sqrt(1 + wet * wet), t, tau);
+      for (const [a, v] of B.amp) a.setTargetAtTime(v * keep * (B.tape ? on : this.swirl ? 1 : 0), t, tau);
+    });
+  }
+  setSwirl(on, t) { this.swirl = on; if (!this.lap) return; this.still(t); this.spin(Math.floor(t - this.lapT), t, .12); }
+  still(t) { for (const B of this.mods) if (B) for (const p of [B.wet, B.out, ...B.amp.map(x => x[0])]) p.cancelScheduledValues(t); }
+  makeAirBed() {
+    const to = this.fx[3], B = this.air = {}, n = this.loopNoise(), n2 = this.loopNoise();
+    B.a = this.filter("bandpass", 440, 3); B.b = this.filter("bandpass", 880, 3); B.fan = this.gain(1); B.out = this.gain(1); B.out.connect(to); B.ga = this.gain(1); B.gb = this.gain(.5);
+    n.connect(B.a); n2.connect(B.b); B.a.connect(B.ga); B.b.connect(B.gb); B.ga.connect(B.fan); B.gb.connect(B.fan); B.fan.connect(B.out);
+    B.h = this.filter("highpass", 3600, 0); B.hg = this.gain(.02); n2.connect(B.h); B.h.connect(B.hg); B.hg.connect(B.out);
+    B.w1 = this.gain(0); B.w2 = this.gain(0); B.w3 = this.gain(0); B.w4 = this.gain(0);
+    B.wob = [this.wander(.2, 1, B.w1), this.wander(.27, 1, B.w2), this.wander(.35, 1, B.w3), this.wander(.3, 1, B.w4)];      // 音程2本と強さ2本、全部ばらばらに揺れる
+    B.w1.connect(B.a.detune); B.w2.connect(B.b.detune); B.w3.connect(B.ga.gain); B.w4.connect(B.gb.gain);
+    B.fo = this.ctx.createOscillator(); B.fd = this.gain(0); B.fo.connect(B.fd); B.fd.connect(B.fan.gain); B.fo.start();
+  }
+  setAirBed(b, t, tau = .05) {
+    const B = this.air, s = (p, v) => p.setTargetAtTime(v, t, tau), k = Math.sqrt(b.q * TONES[3][this.lap.tone[3]].q);      // 細く絞るほど小さくなるぶんを戻す
+    const T = TONES[3][this.lap.tone[3]]; this.airTrim = T.lv * AIR_TRIM[this.lap.pick[3]]; s(B.out.gain, this.airTrim); s(this.airLp.frequency, T.cut * .72);
+    s(B.a.frequency, b.f * T.f); s(B.a.Q, b.q * T.q); s(B.b.frequency, b.f * 2 * T.f); s(B.b.Q, b.q * 1.4 * T.q); s(B.ga.gain, .8 * k); s(B.gb.gain, .3 * k); s(B.w3.gain, .6 * k); s(B.w4.gain, .28 * k);
+    B.wob.forEach((w, i) => s(w.playbackRate, b.rate * [.35, .45, .6, .5][i])); s(B.w1.gain, 300); s(B.w2.gain, 420); s(B.hg.gain, b.hiss * T.hiss * .09);
+    s(B.fo.frequency, b.fan || .5); s(B.fd.gain, b.fan ? .38 : 0); s(B.fan.gain, b.fan ? .75 : 1);
+  }
+
+  /* --- 一発ずつ鳴らす音 --- */
+  src(s, t, end) { s.start(t); s.stop(end); this.srcs.push([s, end, t]); return s; }
+  get bright() { return !!MODES[this.lap.mode].bright; }
+  clean(w) { return this.lap.mode === "bud" && this[w + "B"] ? w + "B" : w; }
+  /* 灯と萌の周の、エレピの重なりを整える：同じ高さに読み替わった音は1つに、灯の C♯とG だけの裸の三全音は E に逃がす */
+  neat(degs) {
+    if (!this.bright) return degs;
+    if (this.lap.mode === "lamp" && degs.some(k => k === 2 || k === 3)) degs = degs.map(k => k === -1 ? -3 : k === 6 ? 4 : k);
+    return degs.filter((k, i) => degs.findIndex(x => this.hz(x, 1) === this.hz(k, 1)) === i);
+  }
+  osc(wave, f, det, i, t, end, to) { const o = this.hold(this.ctx.createOscillator(), wave); o.frequency.value = f; o.detune.value = this.bright ? det * STILL.beat : det; this.drift[i].connect(o.detune); o.connect(to); return this.src(o, t, end); }
+  env(t, pts) { const a = this.gain(0), p = a.gain; p.setValueAtTime(0, t); for (const [kind, at, v, tau] of pts) kind === "to" ? p.linearRampToValueAtTime(v, at) : p.setTargetAtTime(v, at, tau); return a; }
+
+  tone(i) { return TONES[i][this.lap.tone[i]]; }
+  play(i, e, t, v, skip = 0) {
+    [null, this.organ, this.sub, this.puff, this.hitIron, this.stab, this.keys, this.horn][i].call(this, this.bus[i], e, t, v, skip);
+  }
+  organ(to, [, len, ...chords], t, v, skip) {
+    const degs = chords[["sorrow", "far", "lamp", "bud"].indexOf(this.lap.mode)] || chords[0];
+    const d = len * STEP - skip; if (d < 1) return;
+    const T = this.tone(1), a = this.env(t, [["to", t + T.att, .30 * T.lv / Math.sqrt(degs.length)], ["tau", t + Math.max(T.att, d - .4), 0, .6]]); a.connect(to); const soft = this.gain(.45); soft.connect(a);    // 2本目を小さくして、唸っても消えきらんようにする
+    for (const k of degs) { const f = this.hz(k, A1 * 4); this.osc(T.wave, f, -3.5, 1, t, t + d + 3, a); this.osc(T.wave, f, 4, 1, t, t + d + 3, soft); }
+  }
+  sub(to, [, len, n, vel], t, v, skip) {
+    const d = len * STEP - skip; if (d < .25) return;
+    v *= this.tone(2).lv; const T = this.tone(2), f = [A1 * .75, A1, A1 * 1.5][n + 1], a = this.env(t, [["to", t + .022, vel * v * .8], ["tau", t + .03, vel * v * T.sus, T.drop > 1 ? .18 : .5], ["tau", t + Math.max(.08, d - .1), 0, .07]]), e = t + d + .5; a.connect(to);
+    const body = this.osc("sine", f, 0, 2, t, e, a); if (T.drop > 1) { body.frequency.setValueAtTime(f * T.drop, t); body.frequency.setTargetAtTime(f, t, .018); }
+    const h = this.gain(T.h), lp = this.filter("lowpass", 420, 0); lp.frequency.setValueAtTime(T.hl, t); lp.frequency.setTargetAtTime(T.hl * .29, t, .12); h.connect(lp); lp.connect(a);   // 小さいスピーカーでも線が追えるように倍音を少し
+    this.osc(this.clean("coal"), f * 2, 3, 2, t, e, h);
+  }
+  kick(to, t, vel) {                         // 布団越しのキック。拍があると、低音が脅しやなく足取りになる
+    const T = this.tone(2), o = this.ctx.createOscillator(), lp = this.filter("lowpass", 260, 0), a = this.env(t, [["to", t + .006, vel * .62 * T.lv], ["tau", t + .02, 0, .075]]);
+    o.frequency.setValueAtTime(118, t); o.frequency.setTargetAtTime(A1, t, .028); o.connect(a); a.connect(lp); lp.connect(to); this.src(o, t, t + .6);
+  }
+  puff(to, [, len, f, vel, pan], t, v) {
+    f *= Math.sqrt(this.tone(3).f); v *= this.airTrim; const d = Math.max(3.2, len * STEP), n = this.ctx.createBufferSource(), bp = this.filter("bandpass", f, 1.6), p = this.pan(pan), up = d * .48;
+    n.buffer = this.noise; n.loop = true;
+    bp.frequency.setValueAtTime(f * .82, t); bp.frequency.linearRampToValueAtTime(f * 1.1, t + up); bp.frequency.linearRampToValueAtTime(f * .75, t + d);
+    const a = this.env(t, [["to", t + up * .5, vel * v * .3], ["to", t + up, vel * v * 1.1], ["tau", t + up, 0, d * .26]]); n.connect(bp); bp.connect(a); a.connect(p); p.connect(to);
+    n.start(t, (t * 3.7) % 8); n.stop(t + d * 2); this.srcs.push([n, t + d * 2, t]);
+  }
+  hitIron(to, [, kind, vel, rate, pan], t, v) {
+    const T = this.tone(4), n = this.ctx.createBufferSource(), lp = this.filter("lowpass", (900 + 4600 * vel * v) * T.lp, -2), a = this.gain(vel * v * T.lv), p = this.pan(pan);
+    n.buffer = this.iron[kind]; rate *= T.rate; if (this.bright) rate = [.5, .75, 1, 1.5, 2].reduce((a, b) => Math.abs(Math.log(b / rate)) < Math.abs(Math.log(a / rate)) ? b : a);      // 明るい周は、叩いた音が A・E・B にしか転ばんようにする
+    if (T.damp) a.gain.setTargetAtTime(0, t + .05, T.damp); n.playbackRate.value = rate; n.connect(lp); lp.connect(a); a.connect(p); p.connect(to);
+    this.src(n, t, t + n.buffer.duration / rate + .05);
+  }
+  stab(to, [, ch, len, vel], t, v) {
+    const T = this.tone(5), dec = (.1 + .1 * len) * T.dec, a = this.env(t, [["to", t + .004, vel * v * T.lv], ["tau", t + .004, 0, dec]]), lp = this.filter("lowpass", 600, T.q), m = this.gain(.14), e = t + dec * 7;
+    const fc = (700 + 900 * vel) * T.fc; lp.frequency.setValueAtTime(fc * 2.6, t); lp.frequency.setTargetAtTime(fc * .75, t, .06); m.connect(lp); lp.connect(a); a.connect(to);
+    for (const k of (STACKS[this.lap.mode] || QUARTAL)[ch]) { const f = this.hz(k, A1 * 4); this.osc(T.w[0], f, -8, 5, t, e, m); this.osc(T.w[1], f, 7, 5, t, e, m); }
+  }
+  keys(to, [, len, degs, vel], t, v) {
+    const T = this.tone(6); v *= T.lv; degs = this.neat(degs);
+    degs.forEach((k, j) => {
+      const f = this.hz(k, A1 * 4), at = t + j * .028, d = len * STEP, e = at + d + 2, x = vel * v / Math.sqrt(degs.length);
+      const a = this.env(at, [["to", at + .006, x * .55], ["tau", at + .006, x * .1, 1.1], ["tau", at + d, 0, .35]]); a.connect(to);
+      const c1 = this.osc("sine", f, -3, 6, at, e, a), c2 = this.osc("sine", f, 6, 6, at, e, a);
+      const mod = (ratio, i0, i1, tau) => { const g = this.gain(0); g.gain.setValueAtTime(f * ratio * i0, at); g.gain.setTargetAtTime(f * ratio * i1, at, tau); this.osc("sine", f * ratio, 0, 6, at, e, g); g.connect(c1.frequency); g.connect(c2.frequency); };
+      mod(T.m[0], T.m[1] * vel, T.m[2], T.m[3]); mod(T.tick[0], T.tick[1] * vel, 0, .07);        // 胴の濁りと、叩いた瞬間の金気
+    });
+  }
+  horn(to, notes, t, v) {                    // 一息を一本の音でつなぐ。音の変わり目は滑る
+    if (this.bright) notes = notes.reduce((l, [s, k, n]) => { const p = l[l.length - 1]; if (p && this.hz(p[1], 1) === this.hz(k, 1)) p[2] = s + n - p[0]; else l.push([s, k, n]); return l; }, []);      // 同じ高さに読み替わった隣どうしは、吹き直さず伸ばす
+    const T = this.tone(7), c = this.ctx, t0 = t, s0 = notes[0][0], last = notes[notes.length - 1], end = t0 + (last[0] + last[2] - s0) * STEP, stop = end + 1;
+    const o = this.hold(c.createOscillator(), T.wave), fr = o.frequency, a = this.gain(0), lp = this.filter("lowpass", 700, .5), br = a.gain, cut = lp.frequency;
+    br.setValueAtTime(0, t0); cut.setValueAtTime(500 * T.cut, t0);
+    const vib = c.createOscillator(), vd = this.gain(0); vib.frequency.value = 4.7; this.lfoTemp(.6, .5, vib.frequency, t0, stop); vib.connect(vd); vd.connect(o.detune); this.src(vib, t0, stop); vd.gain.setValueAtTime(0, t0);
+    notes.forEach(([s, k, len], j) => {
+      const at = t0 + (s - s0) * STEP, d = len * STEP, f = this.hz(k, A1 * 8), long = d > 1.2;
+      if (!j) { fr.setValueAtTime(f * .962, at); fr.setTargetAtTime(f, at, .045); } else { fr.setTargetAtTime(f, at - .015, .022); br.setTargetAtTime(.55, at - .05, .02); }
+      br.setTargetAtTime(long ? .72 : .8, at + .01, .05); cut.setTargetAtTime((long ? 1500 : 1700) * T.cut, at + .01, .06);
+      vd.gain.setTargetAtTime(0, at, .04);
+      if (long) { br.setTargetAtTime(1, at + d * .22, d * .16); cut.setTargetAtTime(2500 * T.cut, at + d * .22, d * .18); vd.gain.setTargetAtTime(13, at + .45, .5); br.setTargetAtTime(.6, at + d * .6, d * .15); cut.setTargetAtTime(1200 * T.cut, at + d * .6, d * .15); }
+    });
+    br.setTargetAtTime(0, end - .22, .11); cut.setTargetAtTime(500 * T.cut, end - .22, .12); fr.setTargetAtTime(this.hz(last[1], A1 * 8) * .975, end - .16, .1);    // 息が切れて少し落ちる
+    this.drift[7].connect(o.detune);
+    const jit = c.createBufferSource(), jf = this.filter("lowpass", 9, 0), jg = this.gain(260); jit.buffer = this.noise; jit.loop = true; jit.connect(jf); jf.connect(jg); jg.connect(o.detune); this.src(jit, t0, stop);   // 唇のふらつき
+    /* ミュート：真ん中を抜いて、鼻にかかる山を二つ */
+    const E = T.eq, n1 = this.filter("peaking", E[0], 1.2, E[1]), n2 = this.filter("peaking", E[2], 2, E[3]), n3 = this.filter("peaking", E[4], 3, E[5]), m = this.gain(.2 * v * T.lv);
+    o.connect(lp); lp.connect(n1); n1.connect(n2); n2.connect(n3); n3.connect(a); a.connect(m); m.connect(to); this.src(o, t0, stop);
+    const n = c.createBufferSource(), nb = this.filter("bandpass", 1700, .9), ng = this.gain(T.breath); n.buffer = this.noise; n.loop = true; n.connect(nb); nb.connect(ng); ng.connect(a); this.src(n, t0, stop);   // 息の音
+  }
+  lfoTemp(rate, depth, param, t, end) { const o = this.ctx.createOscillator(), a = this.gain(depth); o.frequency.value = rate; o.connect(a); a.connect(param); this.src(o, t, end); }
+
+  /* --- 進行 --- */
+  newBuses() { this.bus = this.fx.map(f => { const b = this.gain(1); b.connect(f); return b; }); }
+  startLap(seed, t0, from = t0, tau) {
+    const was = this.lap, turn = was && !tau && from === t0; if (turn) this.flush(t0);      // 次の周へ入る瞬間は駅の無音。前の周で伸ばしたまま門の裏に隠れとる音を、ここで止める
+    this.lap = drawLap(seed); this.lapT = t0; this.done = from;
+    this.makeDrone(from, tau || .02); this.setAirBed(AIR[this.lap.pick[3]].bed, from, tau && tau * 3); this.calm(from); this.console(from, from + .001, true); this.sway(from, from + .001, tau || .03);
+    this.drift.forEach((d, i) => i && d.gain.setTargetAtTime(this.bright ? STILL.drift : 1, from, .1));      // ドローンのヨレだけは、どの周でもそのまま
+    if (turn || (was && tau && was.mode !== this.lap.mode)) this.hush(from);      // 段ごとのディレイに残ったこだまも、駅で引かせる
+    this.score(); this.flares = flaresOf(seed).map(x => this.spark(x)); { const r = rngOf(seed * 83 + 9); for (const B of this.mods) if (B) { const m = .88 + .24 * r(); for (const [f, v] of B.lfo) f.setTargetAtTime(v * m, from, .1); } }      // 揺れの速さも周ごとに少し変える
+    if (from > t0) for (const i of [1, 2]) this.each(i, from - 100, from, (e, t, v) => this.play(i, e, from, v, from - t));      // 途中から入るとき、伸びとるはずのオルガンと低音を拾い直す
+  }
+  each(i, a, b, fn) {
+    const p = PATTERNS[i][this.lap.pick[i]], L = p.bars * BAR, o = this.lapT + ORIGIN * BAR;
+    for (let k = Math.floor((a - o) / L); k <= Math.floor((b - o) / L); k++) p.ev.forEach((e, j) => {
+      const r = rngOf(this.lap.seed * 31 + i * 7919 + (k + 9) * 131 + j), t = o + k * L + (typeof e[0] === "number" ? e[0] : e[0][0]) * STEP;
+      if (t >= a && t < b && t >= this.lapT) fn(e, t + r() * .012, .9 + r() * .1, j === p.ev.length - 1, r);     // 人の手くらいのズレ。これも種で決まる
+    });
+  }
+  schedule(until) {
+    if (!this.lap || until <= this.done) return;
+    for (let i = 1; i < N; i++) this.each(i, this.done, until, (e, t, v, last, r) => { this.play(i, e, t, v); this.dub(i, e, t, last, r); if (i > 3) this.event("hit", i, t, 3); });
+    this.beat(this.done, until); this.console(this.done, until); this.sway(this.done, until);
+    for (const x of this.flares) if (x.at - .3 >= this.done && x.at - .3 < until) this.flareUp(x);
+    for (const x of this.bits) if (x.at - .45 >= this.done && x.at - .45 < until) this.noisy(x);
+    this.done = until; const now = this.ctx.currentTime; if (this.flare && now > this.flare.off) this.unflare(); if (this.srcs.length > 60) this.srcs = this.srcs.filter(s => s[1] > now);
+  }
+  beat(a, b) {                 // キック。8小節(30秒)ごとの区切りで、基本は64、たまに倍の128
+    const S2 = STEP * 2;
+    for (let k = Math.max(0, Math.ceil((a - this.lapT) / S2)); this.lapT + k * S2 < b; k++) {
+      const fast = pulseAt(this.lap.seed, k * S2 + .01) === 128; if (k & 1 && !fast) continue;
+      this.kick(this.bus[2], this.lapT + k * S2, fast ? k & 1 ? .5 : .85 : 1);
+    }
+  }
+  /* --- 自動ダブ ---  どの一発を飛ばすか、どれだけ戻すか、いつ抜くか。全部その周の種で決まるので、同じ種なら同じダブになる */
+  dub(i, e, t, last, r) {
+    const D = DUB[i], U = this.dubs[i]; if (!D || this.noDub || r() > (last ? D.last : D.mid)) return;
+    let at = t, win = D.win;                             // 既定は音の頭だけを飛ばす
+    if (i === 1) at = t + e[1] * STEP * .75;             // オルガンは伸びとる途中の切れっぱし
+    if (i === 3) at = t + e[1] * STEP * .3;              // 風はいちばん強いとこ
+    if (i === 7) { const z = e[e.length - 1]; at = t + (z[0] + z[2] - e[0][0]) * STEP - .8; }      // ラッパは息の終わり
+    this.event("throw", i, t, 0);
+    const amt = D.hi * (.55 + .45 * r()), back = D.fb + (D.fbHi - D.fb) * (.4 + .6 * r()), keep = BAR * (.75 + 1.25 * r());
+    U.thr.setTargetAtTime(amt, at - .005, .006); U.thr.setTargetAtTime(D.thin, at + win, .05);
+    for (const f of U.fb) { f.setTargetAtTime(back, at, .03); f.setTargetAtTime(D.fb, at + keep, .4); }
+  }
+  /* 卓の手：2小節ごとにフェーダーを動かし、たまに小節の終わりを抜く。8小節ごとにディレイの時間を替える */
+  console(a, b, first) {
+    const o = this.lapT + ORIGIN * BAR;
+    for (let k = Math.floor((a - o) / SEG); k <= Math.floor((b - o) / SEG); k++) {
+      const at = o + k * SEG, t = Math.max(a, at); if ((at < a && !first) || at >= b) continue;
+      for (let i = 1; i < N; i++) {
+        const r = rngOf(this.lap.seed * 17 + i * 6151 + (k + 9) * 389), x = r(), p = this.rides[i], lv = RIDE[i] && !this.noDub ? (x < .42 ? 1 : x < .62 ? .8 : x < .80 ? .6 : 1.2) : 1;
+        p.setTargetAtTime(lv, t, first ? .03 : .3);
+        const cut = at + BAR * (r() < .5 ? 1 : 1.5); if (k & 1 && r() < CUT[i] && cut > a && !this.noDub) { p.setTargetAtTime(0, cut, .012); p.setTargetAtTime(lv, at + SEG - .01, .008); }
+        if (this.dubs[i] && (first || !(k & 3))) { const m = rngOf(this.lap.seed * 13 + i * 3571 + Math.floor(k / 4) * 53), [l, rr] = TIMES[Math.floor(m() * TIMES.length)]; [l, rr].forEach((n, j) => this.dubs[i].d[j].setTargetAtTime(n * STEP / 2, t, first ? .01 : .09)); }
+      }
+    }
+  }
+  /* 音量とフィルタのうねり。1秒ごとに行き先を置いて、なめらかに追いかけさせる */
+  sway(a, b, first) {
+    const L = this.lap, w = (T, P, p) => Math.sin(6.2832 * T / P + p) * .75 + Math.sin(6.2832 * T / (P * .618) + p * 2.3) * .25;
+    for (let k = Math.floor(a - this.lapT); k <= Math.floor(b - this.lapT); k++) {
+      const at = this.lapT + k, t = Math.max(a, at); if ((at < a && !first) || at >= b) continue;
+      this.spin(k, t, first || .7);
+      SWAY.forEach((S, i) => {
+        const r = rngOf(L.seed * 23 + i * 4099), p1 = r() * 6.2832, p2 = r() * 6.2832, m1 = .88 + r() * .24, m2 = .88 + r() * .24, tau = first || .7;
+        this.level[i].setTargetAtTime(MIX.level[i] * (1 + S.vol * w(k, S.volP * m1, p1)), t, tau);
+        this.tints[i].detune.setTargetAtTime(S.tint * w(k, S.tintP * m2, p2) + (this.bright ? STILL.open[i] : 0), t, tau);
+      });
+    }
+  }
+
+  /* --- グリッチ --- */
+  makeSparks(r) {              // 架線の火花と、継電器のカチッ。どっちもその場で計算して作っとく
+    const sr = this.ctx.sampleRate, mk = (sec, f) => { const n = Math.floor(sr * sec), b = this.ctx.createBuffer(1, n, sr), d = b.getChannelData(0); f(d, n); let pk = 0; for (const v of d) pk = Math.max(pk, Math.abs(v)); for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / 200) / pk; return b; };
+    this.crackle = mk(1.1, (d, n) => { let t = 0, z = 0, e = 0; for (let i = 0; i < n; i++) { if (--t <= 0) { e = Math.pow(r(), 2.5); t = sr * (r() < .75 ? .0008 + .006 * r() : .03 + .12 * r()); } e *= .985; z += .45 * ((r() * 2 - 1) * e - z); d[i] = z * (1 - i / n * .6); } });
+    this.relay = mk(.16, (d, n) => { for (const [at, a] of [[0, 1], [.011, .35], [.094, .6]]) { const s = Math.floor(at * sr); for (let i = s; i < n; i++) { const t = (i - s) / sr; d[i] += a * (Math.sin(6.2832 * 1830 * t) * Math.exp(-t / .0035) + .6 * Math.sin(6.2832 * 640 * t) * Math.exp(-t / .009) + .4 * (r() * 2 - 1) * Math.exp(-t / .0009)); } } });
+  }
+  makeCatcher() {              // 段の音を一瞬つかまえて、輪に閉じ込めて繰り返す仕掛け。1台を全段で使い回す
+    const g = v => this.gain(v), c = this.ctx, C = this.catcher = { tap: [], d: c.createDelay(1), loop: g(0), out: g(0) }, soft = this.filter("lowpass", 4600, -3), hp = this.filter("highpass", 180, -3), p = this.pan(0);
+    this.hand.forEach(h => { const t = g(0); h.connect(t); t.connect(C.d); C.tap.push(t.gain); });
+    C.d.connect(C.loop); C.loop.connect(C.d); C.d.connect(hp); hp.connect(soft); soft.connect(C.out); C.out.connect(p); C.pan = p.pan;
+    this.gl = g(1); const dry = g(.8), send = g(.45), roof = this.filter("lowpass", 6000, -3), lid = this.shaper(x => .32 * Math.tanh(x / .32)); p.connect(this.gl); this.gl.connect(lid); lid.connect(roof);      // 上限を決めて、耳を刺さんように上も丸める
+    roof.connect(dry); dry.connect(this.sum); roof.connect(send); send.connect(this.roomIn);
+  }
+  /* 出来事 → 化けるかどうか。駅の近くではほぼ起きず、てっぺんほど起きやすい */
+  event(what, i, t, way) {
+    this.wild = this.fixed === undefined ? glitchState(this.lap.seed, t - this.lapT) : this.fixed;
+    const p = GLITCH[what][this.wild], d = arch(this.pos); if (!p || d < .16 || this.noises.some(x => t > this.lapT + x.at - (x.call ? 4 : .8) && t < this.lapT + x.at + x.len + (x.call ? 4 : .8)) || (what !== "gate" && this.open <= i)) return;
+    const q = Math.ceil((t - this.lapT) / (STEP / 2) - .3), r = rngOf(this.lap.seed * 41 + i * 977 + way * 7001 + (what === "gate" ? 0 : q * 13));
+    if (r() < p * (.25 + .75 * d * d)) this.glitch(what !== "gate" ? t : this.lapT + q * STEP / 2, { from: i, rnd: r });
+  }
+  /* グリッチを一発。3Dの側で建物や電車が鳴らすときも、これを呼ぶだけでええ
+     glitch(時刻, { from: 段の番号, kind: "stutter|relay|crackle|beep|crunch", power: 0..1, rnd: 乱数 }) 全部省略できる */
+  glitch(t, { from, kind, power = 1, rnd = Math.random } = {}) {
+    if (t < this.busy) return; const r = rnd, W = this.wild > 1;
+    if (!kind) { let x = r(); kind = KINDS.find(([, w]) => (x -= w) < 0)?.[0] || "stutter"; }
+    const pan = r() * 1.4 - .7, to = this.pan(pan), src = (b, rate, lv, sec) => { const n = this.ctx.createBufferSource(), a = this.gain(lv * power); n.buffer = b; n.loop = b === this.noise; n.playbackRate.value = rate; n.connect(a); a.connect(to); n.start(t, b === this.noise ? r() * 8 : 0); n.stop(t + sec); this.srcs.push([n, t + sec, t]); return { n, a }; };
+    if (kind !== "stutter") to.connect(this.gl);
+    if (kind === "stutter") {
+      if (from === undefined || from < 1 || from === 2 || from === 3 || this.open <= from) { const L = [5, 1, 4, 6, 7].filter(i => this.open > i); if (!L.length) return; from = L[Math.floor(r() * L.length)]; }
+      const C = this.catcher, w = STEP * [.25, .5, 1 / 3, .75, 1][Math.floor(r() * 5)], shape = Math.floor(r() * 4), n = 3 + Math.floor(r() * (W ? 9 : 6)), S = p => (p.cancelScheduledValues(t), p); let at = t + w;
+      const lv = [1, 1.1, 1, 1, 1.5, 1, 1.1, 1.1][from] * power * .85;
+      S(C.d.delayTime).setValueAtTime(w, t); C.pan.setValueAtTime(pan, t);
+      S(C.tap[from]).setTargetAtTime(1, t, .001); C.tap[from].setTargetAtTime(0, t + w - .004, .001);
+      S(C.loop.gain).setTargetAtTime(.96, t + w * .6, .002);
+      S(C.out.gain).setTargetAtTime(lv, at, .0015);
+      for (let k = 0; k < n; k++) {                                       // 0=そのまま刻む 1=だんだん細かく 2=歯抜け 3=テープが縮む
+        const f = shape === 1 ? (k > n * .66 ? .25 : k > n * .33 ? .5 : 1) : 1, len = Math.max(.028, w * f);
+        if (shape === 1) C.d.delayTime.setValueAtTime(len, at);
+        if (shape === 2 && r() < .4) { C.out.gain.setTargetAtTime(0, at, .0015); C.out.gain.setTargetAtTime(lv, at + len, .0015); }
+        at += len; if (at > t + 1.7) break;
+      }
+      if (shape === 3) { C.d.delayTime.setValueAtTime(w, t + w * 1.5); C.d.delayTime.linearRampToValueAtTime(Math.max(.03, w * (.45 + .3 * r())), at); }
+      C.out.gain.setTargetAtTime(0, at, .012); C.loop.gain.setTargetAtTime(0, at + .06, .005); this.busy = at + .45;
+    } else if (kind === "relay") {
+      const n = 1 + Math.floor(r() * (W ? 4 : 3)); let x = 0; for (let k = 0; k < n; k++) { const b = this.ctx.createBufferSource(), a = this.gain((.20 + .12 * r()) * power); b.buffer = this.relay; b.playbackRate.value = .8 + .5 * r(); b.connect(a); a.connect(to); this.src(b, t + x, t + x + .25); x += STEP / 2 * (1 + Math.floor(r() * 3)); } this.busy = t + x;
+    } else if (kind === "crackle") {
+      const s = src(this.crackle, .7 + .6 * r(), .26 + .12 * r(), 1.4); s.a.gain.setTargetAtTime(0, t + .3 + .6 * r(), .08); this.busy = t + .8;
+    } else if (kind === "beep") {                                           // 橋の下のどこかで鳴っとるポケベル。音はその周の音階から
+      const a = this.gain(0), n = 2 + Math.floor(r() * 3), k1 = [0, 1, 3, 4, 6][Math.floor(r() * 5)], k2 = r() < .4 ? [0, 3, 4][Math.floor(r() * 3)] : k1, s = STEP / (r() < .5 ? 2 : 4), o = this.osc("square", this.hz(k1, A1 * 16), 0, 6, t, t + n * s * 2 + .1, a), lp = this.filter("lowpass", 2600, -3);
+      for (let k = 0; k < n; k++) { const x = t + k * s * (k > 1 && r() < .3 ? 1.5 : 1); o.frequency.setValueAtTime(this.hz(k % 2 ? k2 : k1, A1 * 16), x); a.gain.setTargetAtTime(.036 * power, x, .002); a.gain.setTargetAtTime(0, x + s * .5, .003); }
+      a.connect(lp); lp.connect(to); this.busy = t + n * s + .3;
+    } else {                                                               // 目の粗い雑音を、刻みごとに粗さを変えて
+      const n = 3 + Math.floor(r() * (W ? 8 : 5)), s = STEP / 4, x = src(this.noise, .05, .0001, n * s + .05), G = x.a.gain; for (let k = 0; k < n; k++) { const at = t + k * s; x.n.playbackRate.setValueAtTime(.015 * Math.pow(2, r() * 3.5), at); G.setTargetAtTime(r() < .3 ? 0 : .075 * power * (.5 + .5 * r()), at, .001); } G.setTargetAtTime(0, t + n * s, .004); this.busy = t + n * s + .2;
+    }
+  }
+  /* --- ハレーション --- */
+  makeFlare() {                // 重たい仕掛けなので、起きるときだけ組み立てて、終わったら外す
+    if (this.flare) this.unflare(); const own = [], c = this.ctx, g = v => this.gain(v), inn = this.filter("highpass", 320, -3), out = g(0), mg = c.createChannelMerger(2), lid = this.shaper(x => .5 * Math.tanh(x / .5)), H = this.flare = { tap: [], fb: [], d: [], cut: [], white: [], out: out.gain, own, off: Infinity };
+    this.hand.forEach((h, i) => { const t = g(0); if ([1, 5, 6, 7].includes(i)) { h.connect(t); t.connect(inn); own.push([h, t]); } H.tap.push(t.gain); });      // 低い段と風は入れん
+    /* 音を減らさず滲ませるだけの短い輪。回るたびにこだまの角が取れて、残響になっていく */
+    const smear = (x, sec) => { const v = g(1), d = c.createDelay(.2), y = g(1), a = g(.58), b = g(-.58); d.delayTime.value = sec; x.connect(v); v.connect(d); d.connect(a); a.connect(v); v.connect(b); b.connect(y); d.connect(y); return y; };
+    const leg = [[.0231, .0373], [.0293, .0417]].map(ts => { const d = c.createDelay(2), hp = this.filter("highpass", 300, -3), lp = this.filter("lowpass", 1100, -3), sat = this.shaper(x => .42 * Math.tanh(x / .42)), end = g(1); d.connect(hp); hp.connect(lp); const gl = this.filter("peaking", 1900, .45, 0); lp.connect(gl); smear(smear(gl, ts[0]), ts[1]).connect(sat); H.white.push(gl.gain); sat.connect(end); H.d.push(d.delayTime); H.cut.push(lp.frequency); own.push([this.wander(.45, .0016, d.delayTime)]); return { d, end }; });
+    const even = c.createDynamicsCompressor(); even.threshold.value = -38; even.knee.value = 8; even.ratio.value = 5; even.attack.value = .006; even.release.value = .25; inn.connect(even); even.connect(leg[0].d);
+    /* 戻し方は、2台ぶんを合わせた大きさが変わらん組み合わせ（回転）。これやと、どの高さの音も同じ割合で膨らむ */
+    [[0, 0, .5], [0, 1, .866], [1, 0, -.866], [1, 1, .5]].forEach(([a, b, v]) => { const f = g(0); leg[a].end.connect(f); f.connect(leg[b].d); H.fb.push([f.gain, v]); });
+    [0, 1].forEach(k => { const near = g(1), far = g(.35); leg[k].end.connect(near); leg[k].end.connect(far); near.connect(mg, 0, k); far.connect(mg, 0, 1 - k); });
+    mg.connect(lid); lid.connect(out); out.connect(this.sum); own.push([out]); if (this.onFlare) this.onFlare(out); const room = g(.4); out.connect(room); room.connect(this.roomIn);
+  }
+  unflare() { for (const [a, b] of this.flare.own) try { if (b) a.disconnect(b); else { a.disconnect(); if (a.stop) a.stop(); } } catch (e) {} this.flare = null; }
+  /* 引き金になる一発を捜す。開いとる段のうち、種で決めた順に、6秒以内に鳴り出すもの */
+  spark(x) {
+    const T = this.lapT + x.at, L = [5, 6, 7, 1], k = Math.floor(x.order * 4);
+    for (let j = 0; j < 4; j++) { const i = L[(k + j) % 4]; let hit; this.each(i, T, T + 6, (e, t) => { if (layersAt((t - this.lapT) / LAP) > i && layersAt((t + 2 - this.lapT) / LAP) > i && (hit === undefined || t < hit)) hit = t; }); if (hit !== undefined) return { ...x, at: hit, from: i }; }
+    return { ...x, at: T, from: 1 };
+  }
+  flareUp(x) {
+    this.makeFlare(); const H = this.flare, t = x.at, S = (p, v, at, tau) => p.setTargetAtTime(v, at, tau), up = t + x.swell, down = up + x.hold, end = down + x.fall, back = (v, at, tau) => H.fb.forEach(([p, m]) => S(p, v * m, at, tau));
+    H.d.forEach((p, k) => S(p, x.time[x.side ? 1 - k : k] * STEP - .03, t - .25, .002));
+    S(H.tap[x.from], [0, 1.7, 0, 0, 0, 2, 2.2, 2.2][x.from], t - .02, .01); S(H.tap[x.from], 0, t + x.feed, .25);
+    S(H.out, FLARE.level, t - .02, .02); back(.8, t - .1, .02); back(x.peak, t + x.feed * .5, x.swell / 4); back(.86, down, x.fall / 7); back(0, end, .6);
+    H.cut.forEach(p => { S(p, 1100, t - .2, .02); S(p, 5200, t + .5, x.swell / 2.2); S(p, 620, down, x.fall / 3); });       // 膨らむにつれて白く明るく、引くときはこもりながら
+    H.white.forEach(p => { S(p, 0, t - .2, .02); S(p, 1.7, t + x.feed * .5, x.swell / 3); S(p, -1, down, x.fall / 5); });      // 回るたびに上の帯域がほんの少し勝つので、だんだん白んでいく
+    S(H.out, 0, end, .8); H.off = end + 8;
+  }
+  /* --- ノイズ（プチ・飛び・粒） --- */
+  makeMill(r) {
+    const sr = this.ctx.sampleRate, c = this.ctx, g = v => this.gain(v), mk = f => { const n = Math.floor(sr * .09), b = c.createBuffer(1, n, sr), d = b.getChannelData(0); let pk = 0; f(d); for (const v of d) pk = Math.max(pk, Math.abs(v)); for (let i = 0; i < n; i++) d[i] *= Math.min(1, (n - i) / 300) / pk; return b; };
+    /* 粒の素。前の5つは「プチ」（短く乾いとる）、後ろの3つは「プニ」（低くて丸い、音の高さが少し落ちる） */
+    this.beans = [820, 1150, 1500, 1950, 2500].map(f => mk(d => { const w = 6.2832 * f / sr, q = .0016 + 1.6 / f; for (let i = 0; i < d.length; i++) { const t = i / sr; d[i] = (1 - Math.exp(-t / .00012)) * (Math.sin(w * i) + .5 * Math.sin(w * i * 1.52 + 1)) * Math.exp(-t / q); } }))
+      .concat([210, 290, 400].map(f => mk(d => { let ph = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; ph += 6.2832 * f * (1 + 1.1 * Math.exp(-t / .006)) / sr; d[i] = (1 - Math.exp(-t / .0007)) * Math.sin(ph) * Math.exp(-t / .013); } })));
+    /* 粉挽き：各段の音を4秒ぶん覚えとるテープと、それを好きな所から読む頭が8つ */
+    const M = this.mill = { v: [], n: 0, out: g(1) }, lid = this.shaper(x => .42 * Math.tanh(x / .42)), roof = this.filter("lowpass", 8500, -3), inn = this.filter("highpass", 150, -3);
+    this.hand.forEach((h, i) => { const up = [0, 1.5, 0, 0, 0, 1.6, 1.8, 1.8][i]; if (up) { const t = g(up); h.connect(t); t.connect(inn); } });
+    /* 弱い音も埋もれんように、つかまえる前にならしておく */
+    const even = c.createDynamicsCompressor(), glint = this.filter("highshelf", 900, 0, 12), tape = g(1); even.threshold.value = -44; even.knee.value = 8; even.ratio.value = 6; even.attack.value = .004; even.release.value = .3; inn.connect(glint); glint.connect(even); even.connect(tape);
+    for (let k = 0; k < 8; k++) { const d = c.createDelay(4), a = g(0), p = this.pan(0); tape.connect(d); d.connect(a); a.connect(p); p.connect(M.out); M.v.push({ d: d.delayTime, g: a.gain, p: p.pan }); }
+    this.beanPan = [-.85, -.5, .3, -.3, .5, .85].map(p => { const n = this.pan(p); n.connect(M.out); return n; });
+    /* 出口は二つ。乾いたほうは響きも薄いディレイも通さず耳元へ。掛かるほうは、うねるフィルターを通って左右に飛ぶディレイとガード下へ */
+    const dry = g(0), wet = g(0), f1 = this.filter("lowpass", 1800, 7), f2 = this.filter("lowpass", 2600, 1), hp = this.filter("highpass", 220, -3), soft = this.filter("lowpass", 2600, -3), l = c.createDelay(2), rr = c.createDelay(2), fb = g(.56), mg = c.createChannelMerger(2), room = g(.35);
+    M.out.connect(dry); dry.connect(lid); M.out.connect(wet); wet.connect(f1); f1.connect(f2); f2.connect(lid); f2.connect(hp); hp.connect(l); l.connect(rr); rr.connect(soft); soft.connect(fb); fb.connect(l); l.connect(mg, 0, 0); rr.connect(mg, 0, 1); const back = g(.7); mg.connect(back); back.connect(lid); f2.connect(room); room.connect(this.roomIn);
+    l.delayTime.value = STEP * 1.5; rr.delayTime.value = STEP * 1.5; lid.connect(roof); roof.connect(this.mouth);
+    Object.assign(M, { dry: dry.gain, wet: wet.gain, cut: f1.frequency, fb: fb.gain, l: l.delayTime, r: rr.delayTime, ride: M.out.gain, end: roof });
+  }
+  /* その周のノイズを、2秒前後の小片に割っておく。長いやつは小片のつながり */
+  score() {
+    this.noises = noisesOf(this.lap.seed).map(x => ({ ...x })); this.bits = []; let free = 0;
+    for (const x of this.noises) {
+      const r = rngOf(x.key), n0 = this.bits.length, base = { kind: x.kind, key: x.key, dry: x.dry, wet: x.wet, side: r() < .5 ? -1 : 1, time: [1, 1.5, 1.5, .75, 2][Math.floor(r() * 5)], call: x.call, whole: x.len }; x.at = Math.max(x.at, free);
+      let t = 0; const spin = x.len > 3.5 ? 1.8 : Math.max(.45, Math.min(1.8, x.len)); base.spin = spin;          // 1.8秒＝33回転のレコードの一周
+      if (x.kind && x.call) { const s = this.aim(this.lapT + x.at); x.at = s - this.lapT; }                         // 呼び戻しは空振りさせん
+      while (t < x.len - .05) { const w = Math.min(x.len - t, x.kind === 0 ? spin : x.kind === 1 ? 1 + 1.9 * r() : 2); if (t && w < .3) break; this.bits.push({ ...base, at: this.lapT + x.at + t, len: w, n: this.bits.length - n0 }); t += w; }
+      free = x.at + x.len + 1.2; const N0 = this.bits.length - n0; this.bits.slice(n0).forEach((b, k) => { b.lv = x.lv * NOISE.level[x.kind] * (N0 < 3 ? 1 : Math.min(1, .45 + .3 * k, .4 + .3 * (N0 - 1 - k))); });      // 長いやつは、じわっと入ってじわっと抜ける
+    }
+  }
+  /* 段がはっきり鳴り出す瞬間のうち、T のすぐあとのもの */
+  aim(T) { let hit; for (const i of [5, 6, 7, 1]) { this.each(i, T, T + 4, (e, t) => { if (layersAt((t - this.lapT) / LAP) > i && (hit === undefined || t < hit)) hit = t + (i === 1 ? .8 : .03); }); } return hit === undefined ? T : hit; }
+  /* T より前の1.8秒で、いちばん近い鳴り出し。無ければ少し前の、伸びとる音のまんなか */
+  near(T) { let hit = -1; for (const i of [1, 5, 6, 7]) this.each(i, T - 1.8, T, (e, t) => { if (layersAt((t - this.lapT) / LAP) > i && t > hit) hit = t; }); return hit < 0 ? T - .05 : Math.min(T, hit + .03); }
+  bead(t, len, src, rate, lv, pan, fade) {        // テープの src から len 秒を読む。rate=2 なら1オクターブ上
+    const v = this.mill.v[this.mill.n++ % 8], b = Math.max(.003, t - src), e = b + len * (1 - rate); if (e < .003 || b > 3.9) return;
+    v.d.setValueAtTime(b, t - .001); if (rate !== 1) { v.d.setValueAtTime(b, t); v.d.linearRampToValueAtTime(e, t + len); } v.p.setValueAtTime(pan, t - .001);
+    v.g.setValueAtTime(0, t); v.g.linearRampToValueAtTime(lv, t + fade); v.g.setValueAtTime(lv, t + len - fade); v.g.linearRampToValueAtTime(0, t + len);
+  }
+  bean(t, k, rate, lv, p) { const b = this.ctx.createBufferSource(), a = this.gain(lv); b.buffer = this.beans[k]; b.playbackRate.value = rate; b.connect(a); a.connect(this.beanPan[p]); this.src(b, t, t + .1 / rate); }
+  noisy(x) {
+    const M = this.mill, r = rngOf(x.key + 97 * (x.n + 1)), t = x.at, end = t + x.len, S = (p, v, tau = .01, at = t - .03) => p.setTargetAtTime(v, at, tau);
+    S(M.dry, x.dry); S(M.wet, x.wet); S(M.ride, x.lv, x.n ? .25 : .008); if (!x.n) { S(M.l, STEP * x.time, .001); S(M.r, STEP * x.time * (r() < .5 ? 1 : .667), .001); }
+    for (let s = 0; s < x.len; s += .5 + r()) S(M.cut, 420 * Math.pow(2, r() * 3.2), .08 + .4 * r(), t + s);       // フィルターの行き先を気まぐれに
+    if (x.kind === 0) {
+      /* 傷の並びはノイズひとつの中で共通。周ごとに少し抜けて、少し足される */
+      const q = rngOf(x.key + 11), pick = r => [r() < .32 ? 5 + Math.floor(r() * 3) : Math.floor(r() * 5), .8 + .5 * r(), .3 + .7 * Math.pow(r(), 1.6), r() < .72 ? 0 : r() < .6 ? 1 : 2], hit = (s, [b, rate, a, p]) => this.bean(t + s, b, rate, a * .75 * (b > 4 ? 1.15 : 1), x.side < 0 ? p : 5 - p);
+      for (let s = 0; s < x.spin - .02; s += q() < .6 ? .018 + .07 * q() : .13 + .22 * q()) { const c = pick(q); if (s < x.len && (!x.n || r() > .22)) hit(s, s ? c : [c[0], c[1], 1, c[3]]); }
+      if (x.n) for (let k = Math.floor(r() * 5); k > 0; k--) hit(r() * x.len, pick(r));
+    } else if (x.kind === 1) {
+      /* つなぎ目をぼかして繰り返す。音の高さはそのまま。長さは一節ごとに引き直す */
+      const w = Math.min(x.len * .5, [.12, .16, .21, .27, .34][Math.floor(r() * 5)] * (.92 + .16 * r())), go = x.call ? t + w + .02 : t, src = x.call ? t : this.near(t - w - .03), fd = Math.min(.014, w * .2), n = Math.max(3, Math.round(x.len / w));
+      for (let k = 0; k < n; k++) { const at = go + k * w; if (n > 6 && k && r() < .1) continue; this.bead(at, w + fd, src, 1, .95, x.side * (x.n & 1 ? -.25 : .7), fd); this.bean(at, k % 3, .8, .05, x.side < 0 ? 0 : 5); }
+    } else {
+      /* 同じ一瞬のまわりを、短い粒でばらばらに読み直す。混み具合はゆっくり変わる。たまに1オクターブ上 */
+      const go = x.call ? t + .2 : t, src0 = x.call ? t + .02 : this.near(t - .3), ph = r() * 6.28; let s = 0, k = 0;
+      while (s < x.len) { const len = .035 + .08 * r(), q = r(), rate = q < .24 ? 2 : q < .32 ? .5 : 1, src = src0 + .3 * r() * Math.min(1, .3 + s), at = go + s, thick = .5 + .5 * Math.sin(ph + s * 1.7); if (at - src > len * (rate - 1) + .004) this.bead(at, len, src, rate, (.6 + .4 * r()) * (rate === 2 ? .7 : 1), (k++ & 1 ? 1 : -1) * (.45 + .5 * r()), len * .35); s += (.024 + .035 * r()) * (1 + 2.2 * thick); }
+    }
+    if (x.call && !x.n) { const p = this.dip.gain; p.setTargetAtTime(NOISE.thin, t - .3 + (x.kind ? .15 : 0), .07); p.setTargetAtTime(1, t + x.whole - .3, 1); }      // 向こう側を薄めて、3秒ほどかけて戻す。止めはせん
+  }
+  /* 曲の途中で音階が替わるとき、前の音階のこだまを早めに引かせる。C と C♯ が重なると濁るから */
+  hush(t) { this.dubs.forEach((U, i) => U && U.fb.forEach(f => { f.setTargetAtTime(.05, t + .002, .04); f.setTargetAtTime(DUB[i].fb, t + 1.4, .2); })); }
+  calm(t) {                    // 前の場所で予約したダブの動きを片付ける
+    this.rides.forEach(p => p.cancelScheduledValues(t));
+    this.dubs.forEach((U, i) => { if (!U) return; for (const [p, v] of [[U.thr, DUB[i].thin], [U.fb[0], DUB[i].fb], [U.fb[1], DUB[i].fb]]) { p.cancelScheduledValues(t); p.setTargetAtTime(v, t, .03); } U.d.forEach(p => p.cancelScheduledValues(t)); });
+    this.still(t); if (this.flare) { const H = this.flare; H.off = t + .4; for (const p of [...H.tap, ...H.cut, ...H.white, ...H.d, H.out, ...H.fb.map(f => f[0])]) p.cancelScheduledValues(t); for (const p of [...H.tap, H.out, ...H.fb.map(f => f[0])]) p.setTargetAtTime(0, t, .03); }
+    for (const p of this.level) p.cancelScheduledValues(t); for (const f of this.tints) if (f) f.detune.cancelScheduledValues(t);
+    const C = this.catcher; for (const p of [...C.tap, C.loop.gain, C.out.gain]) { p.cancelScheduledValues(t); p.setTargetAtTime(0, t, .01); } C.d.delayTime.cancelScheduledValues(t); this.busy = t + .3;
+    this.dip.gain.cancelScheduledValues(t); this.dip.gain.setTargetAtTime(1, t, .02);
+    const M = this.mill; for (const p of [M.dry, M.wet, M.ride, M.cut, M.fb]) p.cancelScheduledValues(t); M.dry.setTargetAtTime(0, t, .006); M.wet.setTargetAtTime(0, t, .006); M.fb.setTargetAtTime(0, t, .02); M.fb.setTargetAtTime(.56, t + 1.2, .02);
+    for (const [p, v] of [[M.ride, 1], [M.cut, 1800], [M.l, STEP * 1.5], [M.r, STEP * 1.5]]) p.setTargetAtTime(v, t + .1, .02);      // ノイズの返しも、毎回同じ構えに戻す
+    for (const v of M.v) { for (const p of [v.d, v.g, v.p]) p.cancelScheduledValues(t); v.g.setTargetAtTime(0, t, .006); }
+  }
+  setVeil(on, t) { this.veil.gain.setTargetAtTime(on ? VEIL : 0, t, .08); }
+
+  /* 今鳴っとる音と予約を全部やめる。tau＝消え方。飛ぶときは一瞬、引き直しのときはゆっくり消して次の型と重ねる */
+  flush(t, tau = .02) {
+    this.forget(t); const old = this.bus; this.newBuses();
+    old.forEach((b, i) => b.gain.setTargetAtTime(0, t, i === 2 ? Math.min(tau, .05) : tau));          // 低音だけは重ねると濁るので、すぐ譲る
+    for (const [s, end, at] of this.srcs) if (end > t) try { s.stop(at >= t ? t : Math.min(end, t + tau * 7.5)); } catch (e) {}      // まだ鳴り出してへん音は鳴らさん
+    const now = this.ctx.currentTime; this.faded = this.faded.filter(([b, end]) => end > now || b.disconnect()); for (const b of old) this.faded.push([b, t + tau * 8]);
+    this.srcs = [];
+  }
+  /* 先に予約した開け閉めを取り消す。これをやらんと、飛んだあとに前の場所の予約が割り込む */
+  forget(t) { for (const p of this.posed) { p.cancelScheduledValues(t); p._v = undefined; } }
+  setPosition(pos, t, quick) {           // quick＝飛んだとき用。ゆっくり開けずにすぐ合わせる
+    const n = layersAt(pos), d = arch(pos), set = (p, v, tau) => { if (p._v === undefined || Math.abs(p._v - v) > 1e-4) { p._v = v; this.posed.add(p); p.setTargetAtTime(v, t, tau); } };
+    for (let i = 1; i < N; i++) {
+      const on = this.force && this.user[i] ? 1 : n > i ? 1 : 0, slow = i === 3, tau = quick ? (slow ? .4 : .12) : slow ? (on ? 2.6 : 4.2) : on ? OPEN : CLOSE;
+      set(this.gate[i].gain, on, tau); if (slow) set(this.haze.gain, on, tau);
+    }
+    if (!quick && this.lap && n !== this.open && Math.abs(n - this.open) === 1) this.event("gate", Math.min(n, this.open), t, n > this.open ? 1 : 2);
+    set(this.gate[0].gain, this.force && this.user[0] ? 1 : droneAt(pos), .12); set(this.mouthful.gain, this.force ? 1 : droneAt(pos), .1);
+    /* 登るほど少しだけ明るくなる */
+    const q = Math.round(d * 100) / 100; if (this.drone) set(this.drone.lp.frequency, (170 + 150 * q) * this.drone.k, .5); set(this.organLp.frequency, (430 + 270 * q) * (this.lap ? this.tone(1).lp : 1), .5); set(this.stabLp.frequency, 720 + 560 * q, .5);
+    this.pos = pos; this.open = n;
+  }
+  /* 手元のソロとミュート。ソロのあいだは、まだ開いてない段でも聴ける */
+  setMix(on, solo, t) { this.user = on.slice(); this.force = solo; on.forEach((v, i) => this.hand[i].gain.setTargetAtTime(v ? 1 : 0, t, .03)); this.forget(t); this.setPosition(this.pos, t); }
+}
+
+/* ---------- 5.5 画面を消しても鳴らす ----------
+   iPhone は、画面が消えると Web Audio だけのページを黙らせることがある。そこで道を2つ用意する
+     live  その場で合成したまま、無音の音声ファイルを並べて流して「再生中のページ」やと分かってもらう
+     tape  これから来る周を先に書き出して、ふつうの音声ファイルとして流す。種は同じ順で進むので、中身は自動生成のまま
+   どっちも音源は同じ Engine。音は変わらん */
+const RATE = 44100, ROLL = 2, HAND = .45;                       // ROLL=1本のファイルに何周まで詰めるか  HAND=駅の無音のうち、終わりの何秒でファイルを替えるか
+function wavHead(frames, ch, rate) {
+  const b = new DataView(new ArrayBuffer(44)), s = (at, w) => [...w].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0))), n = frames * ch * 2;
+  s(0, "RIFF"); b.setUint32(4, 36 + n, true); s(8, "WAVEfmt "); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, ch, true); b.setUint32(24, rate, true); b.setUint32(28, rate * ch * 2, true); b.setUint16(32, ch * 2, true); b.setUint16(34, 16, true); s(36, "data"); b.setUint32(40, n, true);
+  return b.buffer;
+}
+const wavURL = (parts, frames, ch, rate) => URL.createObjectURL(new Blob([wavHead(frames, ch, rate), ...parts], { type: "audio/wav" }));
+
+/* 一周ぶんを書き出す。2秒ずつ止めては次の譜面を渡すので、作りかけの音で重くならん。alive が偽になったら投げ出す */
+async function bake(seed, taste, alive, tell) {
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, frames = Math.round(LAP * RATE), c = new OAC(2, frames, RATE), e = new Engine(c); let k = 0;
+  e.connect(c.destination); if (!taste.veil) e.veil.gain.value = 0; e.swirl = taste.swirl;
+  const feed = to => { for (; k * .1 < to - .001 && k * .1 < LAP - .001; k++) { e.setPosition(k * .1 / LAP, k * .1); e.schedule(Math.min((k + 1) * .1, LAP)); } };
+  e.startLap(seed, 0, 0); let steps = 0;
+  if (c.suspend) for (let t = 2; t < LAP; t += 2) try {
+    const p = c.suspend(t); steps++;
+    p.then(() => { if (alive()) { feed(t + 2.6); tell(t / LAP); } else try { e.out.disconnect(); } catch (x) {} c.resume(); }, () => feed(LAP));
+  } catch (x) { break; }
+  feed(steps ? 2.6 : LAP);                                      // 途中で止められんブラウザでは、全部まとめて渡す
+  const b = await c.startRendering(); if (!alive()) return null;
+  const L = b.getChannelData(0), R = b.getChannelData(1), parts = [], size = Math.ceil(frames / 8);
+  for (let a = 0; a < frames; a += size) {
+    const n = Math.min(size, frames - a), d = new Int16Array(n * 2);
+    for (let i = 0; i < n; i++) { const l = L[a + i], r = R[a + i]; d[i * 2] = Math.round(Math.max(-1, Math.min(1, l)) * 32767); d[i * 2 + 1] = Math.round(Math.max(-1, Math.min(1, r)) * 32767); }
+    parts.push(new Blob([d.buffer])); await new Promise(z => setTimeout(z, 0)); if (!alive()) return null;
+  }
+  return { blob: new Blob(parts), frames };
+}
+
+/* 書き出した周を順に流す人。鳴らす側には sound(audio要素) を渡す */
+class Tape {
+  constructor(el, tell) { this.el = el; this.tell = tell; this.gen = 0; this.ready = []; this.file = null; this.base = 0; this.passed = 0; this.now = null; this.took = 75; this.last = 0; this.failed = ""; el.loop = true; }      // loop：終わりまで行くと iPhone が音の席を立ってしまうので、行かせん
+  /* この周から書き出し始める。live() は今その場で鳴っとる周 {seed,no,pos} */
+  start(seed, no, taste, live) {
+    const g = ++this.gen, alive = () => g === this.gen; this.drop(); this.ready = []; this.now = null; this.failed = "";
+    (async () => {
+      let next = { seed, no };
+      while (alive()) {
+        if (!this.file && !this.ready.length) {                  // まだその場の音でつないどるとき。間に合わん周は飛ばして、その次を用意する
+          const h = live(); while (next.no < h.no || (next.no === h.no && (1 - h.pos) * LAP < this.took + 8)) next = { seed: next.no < h.no && next.no + 1 === h.no ? h.seed : nextSeed(next.seed), no: next.no + 1 };
+        }
+        if (this.ready.length >= ROLL) { await new Promise(r => { this.wake = r; }); continue; }
+        const me = this.now = { ...next, done: 0 }, t = Date.now(); let r; if (this.brace) this.brace();
+        try { r = await bake(me.seed, taste, alive, p => { me.done = p; this.tell(); }); } catch (e) { if (alive()) { this.failed = e && e.message || String(e); this.now = null; this.tell(); } return; }
+        if (!alive() || !r) return; this.took = (Date.now() - t) / 1000; this.now = null;
+        this.ready.push({ seed: me.seed, no: me.no, ...r }); next = { seed: nextSeed(me.seed), no: me.no + 1 }; this.tell();
+      }
+    })();
+  }
+  end() { this.gen++; this.now = null; this.ready = []; this.drop(); if (this.wake) this.wake(); }
+  drop() { if (this.file) { URL.revokeObjectURL(this.file.url); this.file = null; } this.base = 0; }
+  get long() { return this.file.laps.length * LAP; }
+  /* 用意できた周を1本のファイルにまとめて掛ける */
+  load(pos = 0) {
+    const laps = this.ready.splice(0, ROLL), old = this.file, el = this.el; if (!laps.length) return Promise.resolve(false);
+    if (old) this.base += el.currentTime || 0; this.file = { laps, again: false, url: wavURL(laps.map(l => l.blob), laps.reduce((n, l) => n + l.frames, 0), 2, RATE) }; this.last = pos * LAP;
+    el.src = this.file.url; el.loop = true; if (pos) { const at = Date.now(), seek = () => { try { el.currentTime = pos * LAP + (Date.now() - at) / 1000; } catch (e) {} }; el.addEventListener("loadedmetadata", seek, { once: true }); }
+    if (old) setTimeout(() => URL.revokeObjectURL(old.url), 4000); if (this.wake) this.wake();
+    const there = pos ? new Promise(z => { el.addEventListener("seeked", z, { once: true }); setTimeout(z, 2500); }) : 0;      // 今の場所まで送り終わってから「掛かった」と返す
+    return Promise.resolve(el.play()).then(() => there).then(() => true);
+  }
+  at() { const t = Math.min(this.long - .001, Math.max(0, this.el.currentTime || 0)), i = Math.min(this.file.laps.length - 1, Math.floor(t / LAP)), l = this.file.laps[i]; return { seed: l.seed, no: l.no, pos: Math.min(.99999, (t - i * LAP) / LAP) }; }
+  get clock() { return this.base + (this.el.currentTime || 0); }
+  seek(seed, pos, no) { const i = this.file ? this.file.laps.findIndex(l => l.seed === seed && l.no === no) : -1; if (i < 0) return false; this.base += this.el.currentTime - (i + pos) * LAP; this.last = this.el.currentTime = (i + pos) * LAP; return true; }
+  /* 駅の無音に差しかかったら、次のファイルへ替える。まだ無ければ同じファイルの頭へ戻って、次の駅を待つ */
+  watch() {
+    if (!this.file || this.el.paused || this.el.seeking) return; const t = this.el.currentTime, was = this.last; this.last = t;
+    const turned = t < 5 && was > this.long - 5; if (turned) { this.base += this.long; this.file.again = true; }
+    const near = this.file.again ? t % LAP > LAP - HAND || Math.floor(t / LAP) !== Math.floor(was / LAP) : t > this.long - HAND;
+    if (Math.floor(t / LAP) !== Math.floor(was / LAP) || turned) this.passed++;
+    if ((near || turned) && this.ready.length) { if (!turned && near && t % LAP > 1) this.passed++; this.load().catch(() => {}); }
+  }
+}
+
+/* ---------- 5. 進行 ----------
+   Walker は「時間どおりに歩く人」。three.js に載せるときは、これの代わりに
+   歩いた位置を eng.setPosition(位置, 時刻) へ渡して、駅に着いたら startLap を呼ぶ */
+class Walker {
+  constructor(ctx, eng, seed, pos, no) { this.ctx = ctx; this.eng = eng; this.no = no; this.jump(seed, pos, no); }
+  jump(seed, pos, no = this.no) {
+    const t = this.ctx.currentTime + 0.1;
+    this.eng.flush(t - 0.06);
+    this.laps = [{ seed, no, t0: t - pos * LAP }]; this.seed = seed; this.no = no;
+    this.eng.startLap(seed, t - pos * LAP, t); this.step = t; this.eng.setPosition(pos, t, true);
+  }
+  /* 位置も周もそのままで、型と音色だけ入れ替える。前の型は1秒ほどかけて退場する */
+  swap(seed) {
+    const t = this.ctx.currentTime + 0.1, l = this.last; this.eng.flush(t, 0.6);
+    this.laps = [...this.laps.slice(0, -1), { seed, no: l.no, t0: l.t0 }]; this.seed = seed;
+    this.eng.startLap(seed, l.t0, Math.max(t, l.t0), 0.4); this.step = t;
+  }
+  get last() { return this.laps[this.laps.length - 1]; }
+  at() {                                                       // 今、耳に届いとる周と位置
+    const t = this.ctx.currentTime - (this.ctx.outputLatency || 0); while (this.laps.length > 1 && this.laps[1].t0 <= t) this.laps.shift();
+    const l = this.laps[0]; return { seed: l.seed, no: l.no, pos: Math.min(0.99999, Math.max(0, (t - l.t0) / LAP)) };
+  }
+  tick(ahead) {
+    const now = this.ctx.currentTime, until = now + ahead;
+    if (this.eng.done < now - 0.3) { const a = this.at(); this.jump(a.seed, a.pos, a.no); }      // 寝とって予約が切れたら、今の場所から拾い直す
+    for (;;) {
+      const l = this.last, end = l.t0 + LAP, to = Math.min(until, end);
+      for (; this.step < to; this.step += 0.1) { this.eng.setPosition((this.step - l.t0) / LAP, this.step); this.eng.schedule(Math.min(this.step + 0.1, end)); }
+      if (until < end) return;
+      const seed = nextSeed(l.seed); this.laps.push({ seed, no: l.no + 1, t0: end }); this.eng.startLap(seed, end); this.step = end; this.no = l.no + 1;
+    }
+  }
+}
+
+/* ---------- 6. 画面 ---------- */
+const $ = id => document.getElementById(id), zu = $("zu"), pen = zu.getContext("2d");
+const still = { seed: 1996, pos: 0, no: 1 };                   // まだ鳴らしてへんときの居場所
+let ctx = null, eng = null, walk = null, fade = null, playing = false, busy = false, sleep = 0, veil = true, swirl = true;
+let mute = new Array(N).fill(false), solo = new Array(N).fill(false);
+const live = () => walk ? walk.at() : still, here = () => tape && tape.file ? tape.at() : live();
+/* 画面を消しても鳴らす方法。live=その場で合成  tape=先に書き出す（作りは 5.5） */
+let way = "live", quiet = null, sound = null, tape = null, hid = null; try { if (localStorage.getItem("koganecho-way") === "tape") way = "tape"; } catch (e) {}
+const say = s => { $("msg").textContent = s; };
+
+function boot(then) {
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}    // iPhoneの消音スイッチ対策
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { say("このブラウザには音を出す仕組みがありません。"); return; }
+    ctx = new AC({ latencyHint: "playback" });
+    const hush = wavURL([new Uint8Array(8000 * 2 * 30)], 8000 * 30, 1, 8000), mk = () => { const a = document.createElement("audio"); a.src = hush; a.loop = true; a.preload = "auto"; a.setAttribute("playsinline", ""); a.hush = hush; return a; };
+    quiet = mk(); sound = mk(); tape = new Tape(sound, tell); tape.brace = () => { if (walk && !tape.file && ctx.state === "running") walk.tick(5); };      // 書き出しの支度で一瞬手がふさがるので、その前に先の分まで予約しとく
+    quiet.addEventListener("timeupdate", tick); sound.addEventListener("timeupdate", tick); quiet.addEventListener("playing", buttons); sound.addEventListener("playing", buttons); for (const a of [quiet, sound]) a.addEventListener("pause", () => setTimeout(lost, 700));
+  }
+  const quietly = a => { const p = a.play(); if (p && p.catch) p.catch(() => {}); };
+  quietly(quiet); if (way === "tape") quietly(sound);            // 指が触れとるうちに両方とも鳴らし始めておく
+  if (!(way === "tape" && tape.file)) { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+  if (eng) return then();
+  busy = true; $("play").textContent = "準備中";
+  setTimeout(() => {                                             // 鉄骨の音を作るのに一瞬かかる
+    try { eng = new Engine(ctx, { meters: true }); } catch (e) { busy = false; shown = ""; label(); say("音源を組み立てられませんでした（" + e.message + "）。この文をそのまま教えてください。"); return; }
+    fade = eng.gain(0); eng.connect(fade); fade.connect(ctx.destination);
+    walk = new Walker(ctx, eng, still.seed, still.pos, still.no); mix(); eng.setVeil(veil, ctx.currentTime); eng.setSwirl(swirl, ctx.currentTime); busy = false; then();
+  }, 30);
+}
+function play() {
+  if (busy) return;
+  boot(() => {
+    clearTimeout(sleep); playing = true;
+    if (!tape.file) { rise(); if (way === "tape" && !tape.now && !tape.ready.length) roll(); }
+    tick(); label(); tell(); buttons();
+  });
+}
+function rise() { clearTimeout(sleep); const t = ctx.currentTime; fade.gain.cancelScheduledValues(t); fade.gain.setTargetAtTime(1, t, 0.08); }
+function sink() { const t = ctx.currentTime; fade.gain.cancelScheduledValues(t); fade.gain.setTargetAtTime(0, t, 0.08); clearTimeout(sleep); sleep = setTimeout(() => ctx.suspend(), 500); }
+function stop() {                                                // 時計ごと止める。次に鳴らすと続きから
+  playing = false; if (!tape.file) sink(); quiet.pause(); sound.pause(); label(); buttons();
+}
+/* イヤホンが抜けたり電話が来たりして、外から止められたとき。勝手に鳴り出さんように、止まったことにする */
+function lost() { if (playing && !document.hidden && (way === "tape" && tape.file ? sound : quiet).paused) stop(); }
+/* tape：この周から書き出しを始める。用意できるまでは、その場の音でつなぐ */
+function roll() { const h = live(); tape.start(h.seed, h.no, { veil, swirl }, live); tell(); }
+/* 書き出した周から離れて、その場の音に戻す。指で触ったときだけ呼ばれる */
+function unroll(seed, pos, no) {
+  const was = !!tape.file; tape.end(); if (was) { sound.src = sound.hush; sound.loop = true; if (playing) { const p = sound.play(); if (p && p.catch) p.catch(() => {}); } }
+  const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); walk.jump(seed, pos, no); if (playing) rise(); else sink();
+}
+function go(seed, pos, no) {
+  if (!walk) Object.assign(still, { seed, pos, no });
+  else if (way === "live") { walk.jump(seed, pos, no); tick(); }
+  else if (!tape.seek(seed, pos, no)) { const same = !tape.file && live().seed === seed && live().no === no; if (same) walk.jump(seed, pos, no); else { unroll(seed, pos, no); roll(); } tick(); }
+  label(); buttons();
+}
+/* その場の音が、書き出した周と同じ周に来とったら乗り換える */
+function board() {
+  if (way !== "tape" || !playing || !tape || tape.file || !tape.ready.length) return; const h = live(), l = tape.ready[0];
+  if (h.no > l.no) { tape.ready.shift(); if (!tape.ready.length && !tape.now) roll(); return; } if (h.no !== l.no || h.seed !== l.seed || h.pos > .995) return;
+  tape.load(h.pos).then(ok => { if (ok) sink(); tell(); buttons(); }, () => { const h = live(); unroll(h.seed, h.pos, h.no); say("書き出した音を鳴らせませんでした。「その場で合成」に切り替えて試してください。"); });
+}
+function tick() {
+  if (!walk) return; if (way === "tape" && tape.file) { tape.watch(); return; }
+  if (ctx.state === "running") walk.tick(document.hidden ? 8 : tape.now ? 2 : 0.35); board();
+}
+setInterval(tick, 50);
+/* 画面を消しとった間に、音の時計がどれだけ進んだかを書き留める。どっちの方法が効いたか、戻ってきたら分かるように */
+const clock = () => tape && tape.file ? tape.clock : ctx ? ctx.currentTime : 0, ms = s => Math.floor(s / 60) + "分" + String(Math.floor(s % 60)).padStart(2, "0") + "秒";
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (playing && ctx) hid = { at: Date.now(), clock: clock(), file: !!tape.file, passed: tape.passed }; tick(); return; }
+  if (hid) {
+    const gone = (Date.now() - hid.at) / 1000, ran = hid.file === !!tape.file ? Math.min(gone, Math.max(0, clock() - hid.clock)) : null, n = tape.passed - hid.passed;
+    if (gone >= 5) $("log").textContent = "画面を離れていた" + ms(gone) + "のうち、" + (ran === null ? "途中で書き出した音に切り替わりました。" : ran > gone - 3 - n ? "最後まで音の時計は進んでいました" + (n && hid.file ? "（周の替わり目を" + n + "回越えました）。" : "。") : "音の時計が進んだのは" + ms(ran) + "でした。") + "（" + WAYS[way] + "）";
+    hid = null;
+  }
+  lost(); if (playing && !tape.file && ctx.state !== "running") ctx.resume().catch(() => {});
+  tick();
+});
+
+/* ロック画面のボタンと曲名 */
+const WAYS = { live: "その場で合成", tape: "先に書き出す" };
+function next() {
+  const h = here(); if (way === "tape" && tape.file) {
+    const i = tape.file.laps.findIndex(l => l.no === h.no), l = tape.file.laps[i + 1]; if (l) { tape.seek(l.seed, 0, l.no); label(); buttons(); return; }
+    if (tape.ready.length) { tape.load().catch(() => {}); label(); buttons(); return; }
+  }
+  go(nextSeed(h.seed), 0, h.no + 1);
+}
+function buttons() {
+  const m = navigator.mediaSession; if (!m) return; const h = here();
+  try { if (window.MediaMetadata) m.metadata = new MediaMetadata({ title: MODES[drawLap(h.seed).mode].name + "の周　種" + h.seed, artist: "ヌード黄金", album: "黄金町 1996" }); m.playbackState = playing ? "playing" : "paused"; } catch (e) {}
+  for (const [k, f] of [["play", play], ["pause", stop], ["nexttrack", next], ["previoustrack", () => { const h = here(); go(h.seed, 0, h.no); }], ["seekbackward", null], ["seekforward", null]]) try { m.setActionHandler(k, f); } catch (e) {}
+  try { if (m.setPositionState) m.setPositionState({ duration: LAP, playbackRate: 1, position: h.pos * LAP }); } catch (e) {}
+}
+function tell() {
+  for (const b of document.querySelectorAll("#way button")) b.setAttribute("aria-pressed", String(b.value === way));
+  for (const b of document.querySelectorAll("#te button")) b.disabled = way === "tape";
+  let s = "その場で音を作りながら鳴らします。鳴らしたら、そのまま画面を消して試してください。";
+  if (way === "tape") {
+    const pc = tape && tape.now ? Math.floor(tape.now.done * 100) + "%" : "";
+    s = !tape || (!playing && !tape.file && !tape.now) ? "これから来る周を先に書き出して、ふつうの音楽ファイルのように鳴らします。用意ができるまで少しかかります。"
+      : tape.failed ? "書き出しに失敗しました（" + tape.failed + "）。「その場で合成」で鳴らしてください。"
+      : tape.file ? "画面を消して大丈夫です。" + (tape.ready.length ? "このあとの" + tape.ready.length + "周も用意できています。" : "") + (pc ? "次の周を書き出し中 " + pc + "。" : "")
+      : tape.ready.length ? "用意ができました。次の駅から、書き出した音に替わります。画面はまだ消さないでください。"
+      : (tape.now && tape.now.no > live().no ? "次の周を" : "この周を") + "書き出しています " + pc + "。画面はまだ消さないでください。";
+  }
+  if ($("how").textContent !== s) $("how").textContent = s;
+}
+for (const b of document.querySelectorAll("#way button")) b.onclick = () => {
+  if (busy || way === b.value) return; const h = here(); way = b.value; try { localStorage.setItem("koganecho-way", way); } catch (e) {}
+  if (walk) {
+    if (way === "live") { unroll(h.seed, h.pos, h.no); sound.pause(); }
+    else { if (solo.includes(true) || mute.includes(true)) { solo.fill(false); mute.fill(false); for (const x of document.querySelectorAll("#te button")) x.setAttribute("aria-pressed", "false"); mix(); } if (playing) { const p = sound.play(); if (p && p.catch) p.catch(() => {}); roll(); } }
+  }
+  tell(); label(); buttons();
+};
+
+function mix() {
+  const any = solo.includes(true), on = solo.map((s, i) => any ? s : !mute[i]);
+  if (eng) eng.setMix(on, any, ctx.currentTime);
+}
+
+/* 段の手元ボタン。上がてっぺん */
+for (let i = N - 1; i >= 0; i--) for (const [word, list] of [["ソロ", solo], ["消音", mute]]) {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = word; b.setAttribute("aria-label", NAMES[i] + "を" + (list === solo ? "ソロ" : "消音")); b.setAttribute("aria-pressed", "false");
+  b.onclick = () => { list[i] = !list[i]; b.setAttribute("aria-pressed", String(list[i])); mix(); };
+  $("te").append(b);
+}
+$("play").onclick = () => playing ? stop() : play();
+$("next").onclick = next;
+$("dice").onclick = () => {                                      // 止まっとったら、今の場所から鳴らし始める
+  if (busy) return; const h0 = here(), was = way === "live" && walk ? walk.last.seed : h0.seed, seed = redrawSeed(was);
+  if (!walk) still.seed = seed; else if (tape.file) { unroll(seed, h0.pos, h0.no); roll(); } else { walk.swap(seed); if (way === "tape") roll(); tick(); }
+  say(MODES[drawLap(seed).mode].name + "の周に引き直しました。ひとつ前の種は " + was + " です。"); if (!playing) play(); label();
+};
+const reroll = () => { if (walk && way === "tape") { const h = here(); if (tape.file) unroll(h.seed, h.pos, h.no); roll(); } };      // 書き出し済みの周は前の設定のままなので、作り直す
+$("veil").onclick = () => { veil = !veil; $("veil").setAttribute("aria-pressed", String(veil)); $("veil").textContent = "全体のディレイ：" + (veil ? "入" : "切"); if (eng) eng.setVeil(veil, ctx.currentTime); reroll(); };
+$("swirl").onclick = () => { swirl = !swirl; $("swirl").setAttribute("aria-pressed", String(swirl)); $("swirl").textContent = "段の揺らぎ：" + (swirl ? "入" : "切"); if (eng) eng.setSwirl(swirl, ctx.currentTime); reroll(); };
+$("f").onsubmit = e => {
+  e.preventDefault(); const v = parseInt($("seed").value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xfee0)), 10);
+  if (!(v >= 0 && v <= 999999)) { say("種は0から999999までの数字で入れてください。"); return; }
+  $("seed").blur(); go(v, 0, 1); play();
+};
+
+let shown = "";
+function label() {
+  const h = here(), m = MODES[drawLap(h.seed).mode], key = [h.seed, h.no, playing, busy].join();
+  const s = Math.floor(h.pos * LAP); $("time").firstChild.nodeValue = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0") + " ";
+  zu.setAttribute("aria-valuenow", s); zu.setAttribute("aria-valuetext", s + "秒、" + layersAt(h.pos) + "段");
+  const gs = "グリッチ：" + ["なし", "たまに", "暴れる"][glitchState(h.seed, h.pos * LAP)] + "　キック：" + pulseAt(h.seed, h.pos * LAP) + (flaring(h.seed, h.pos * LAP) ? "　ハレーション" : ""); if ($("gl").textContent !== gs) $("gl").textContent = gs;
+  if (key === shown) return; shown = key; if (tape) buttons();
+  $("now").textContent = h.no + "周目、" + m.name + "の周（" + m.note + "）、種 " + h.seed;
+  if (document.activeElement !== $("seed")) $("seed").value = h.seed;
+  if (!busy) $("play").textContent = playing ? "止める" : "鳴らす";
+}
+
+/* 断面図：横が一周の時間、縦が段。縦線が今の場所 */
+let W = 0, ROW = 44, art = [], glow = new Array(N).fill(0);
+const span = i => i ? [7.5 + 15 * (i - 1), LAP - 7.5 - 15 * (i - 1)] : [0, LAP];
+const INK = { off: "#4a453f", on: "#e4ddd0" };
+function carve() {                                               // 木炭で帯を描いて紙の目を抜く。大きさが変わったときだけ
+  const box = zu.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1); W = box.width || 280; ROW = ((box.height || 378) - 26) / N;
+  zu.width = Math.round(W * dpr); zu.height = Math.round((ROW * N + 26) * dpr); pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const r = rngOf(8);
+  art = NAMES.map((_, i) => {
+    const [a, b] = span(i).map(t => t / LAP * W), h = ROW - 3, mk = () => { const c = document.createElement("canvas"); c.width = zu.width; c.height = Math.round(ROW * dpr); return c; };
+    const m = mk(), g = m.getContext("2d"); g.scale(dpr, dpr); g.lineCap = "round"; g.strokeStyle = "#000";
+    const n = Math.round(h * 1.5);
+    for (let k = 0; k < n; k++) {                                // 端が丸く膨らんだ帯を、横の擦り線の束で
+      const y = 3 + (h - 6) * k / (n - 1) + r() - .5, u = (y - ROW / 2) / (h / 2), puff = (1 - Math.sqrt(Math.max(0, 1 - u * u * .92))) * Math.min(13, (b - a) * .4), x0 = a + 2 + puff + r() * 3, x1 = b - 2 - puff - r() * 3;
+      g.globalAlpha = .3 + r() * .5; g.lineWidth = 1 + r() * 1.6; g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo((x0 + x1) / 2, y + (r() - .5) * 3, x1, y + (r() - .5) * 1.2); g.stroke();
+    }
+    g.globalCompositeOperation = "destination-out"; const dots = (b - a) * h * .16;
+    for (let k = 0; k < dots; k++) { g.globalAlpha = .15 + r() * .5; g.fillRect(a + r() * (b - a), r() * ROW, .5 + r() * 1.5, .5 + r()); }
+    const tint = col => { const c = mk(), q = c.getContext("2d"); q.drawImage(m, 0, 0); q.globalCompositeOperation = "source-in"; q.fillStyle = col; q.fillRect(0, 0, c.width, c.height); return c; };
+    return { a, b, off: tint(INK.off), on: tint(INK.on) };
+  });
+}
+const wave = new Float32Array(1024);
+function draw() {
+  const h = here(), lap = drawLap(h.seed), n = layersAt(h.pos), any = solo.includes(true);
+  pen.clearRect(0, 0, W, ROW * N + 26); pen.textBaseline = "middle";
+  /* 駅とワープの目印 */
+  pen.font = '13px "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif'; pen.fillStyle = "#9d968a"; const foot = ROW * N + 15;
+  pen.textAlign = "left"; pen.fillText("駅", 0, foot); pen.textAlign = "center"; pen.fillText("ワープ 2:00", W / 2, foot); pen.textAlign = "right"; pen.fillText("駅", W, foot);
+  for (let i = 0; i < N; i++) {
+    const y = ROW * (N - 1 - i), k = art[i], live = any ? solo[i] : !mute[i] && (i ? n > i : droneAt(h.pos) > .02);
+    let lv = 0; if (playing && eng && tape.file) lv = .55; else if (playing && eng) { eng.meter[i].getFloatTimeDomainData(wave); let e = 0; for (let j = 0; j < 1024; j += 2) e += wave[j] * wave[j]; lv = Math.min(1, Math.sqrt(Math.sqrt(e / 512)) * 1.7); }
+    const goal = live ? .5 + .5 * lv : 0; glow[i] += (goal - glow[i]) * (goal > glow[i] ? .25 : .06);
+    pen.globalAlpha = 1; pen.drawImage(k.off, 0, y, W, ROW); pen.globalAlpha = glow[i]; pen.drawImage(k.on, 0, y, W, ROW); pen.globalAlpha = 1;
+    /* 名前と型番。帯の上と外で色を変える */
+    const words = col => { pen.fillStyle = col; pen.font = '600 13px "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif'; pen.textAlign = "left"; pen.fillText(NAMES[i], 8, y + ROW / 2 + 1); pen.textAlign = "right"; pen.font = '13px "Hiragino Sans","Yu Gothic UI","Noto Sans CJK JP",sans-serif'; pen.fillText((i ? lap.pick[i] + 1 + " " : "") + TONES[i][lap.tone[i]].name, W - 8, y + ROW / 2 + 1); };
+    const clip = (x, w, col) => { if (w <= 0) return; pen.save(); pen.beginPath(); pen.rect(x, y, w, ROW); pen.clip(); words(col); pen.restore(); };
+    const out = live ? "#e4ddd0" : "#9d968a"; clip(0, k.a + 5, out); clip(k.b - 5, W - k.b + 5, out); clip(k.a + 5, k.b - k.a - 10, glow[i] > .35 ? "#131211" : "#d6cfc2");
+  }
+  const x = Math.max(1.5, Math.min(W - 1.5, h.pos * W)); pen.fillStyle = "#e85a30"; pen.fillRect(x - 1.25, 0, 2.5, ROW * N + 5);
+}
+function loop() { draw(); label(); requestAnimationFrame(loop); }
+
+/* 図をさわって飛ぶ。縦になぞったときは画面を送るだけ */
+let down = null;
+zu.addEventListener("pointerdown", e => { down = { x: e.clientX, y: e.clientY }; });
+zu.addEventListener("pointercancel", () => { down = null; });
+zu.addEventListener("pointerup", e => {
+  if (!down) return; const dy = Math.abs(e.clientY - down.y); down = null; if (dy > 30) return;
+  const b = zu.getBoundingClientRect(), h = here(); go(h.seed, Math.min(.999, Math.max(0, (e.clientX - b.left) / b.width)), h.no);
+});
+zu.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const h = here(); go(h.seed, Math.min(.999, Math.max(0, h.pos + d / 14)), h.no); });
+new ResizeObserver(() => { carve(); draw(); }).observe(zu);
+
+/* 版が新しくなって読み直されても、種と場所は覚えとく */
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => { const h = here(); return { seed: h.seed, pos: h.pos, no: h.no }; });
+const begin = d => { if (d && d.seed >= 0 && !walk) Object.assign(still, { seed: d.seed, pos: d.pos || 0, no: d.no || 1 }); label(); };
+if (hot && hot.ready) hot.ready(begin);
+carve(); begin(hot && hot.data); tell(); loop();
+</script>
+</body>
+</html>
